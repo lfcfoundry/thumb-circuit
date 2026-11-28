@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.07
+- The speed guard's canvas switch lasts one session only. Each new race tries WebGL2 again, and your Settings choice always saves.
+
 ## v8.06
 - The shadow layer is drawn at the picture's own size (capped at 2x), so the speed guard now lowers its cost too. Shadow edges shift by a few shades. Orchard Ring draws faster in Chromium.
 
