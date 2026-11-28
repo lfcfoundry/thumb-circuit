@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.09
+- Crash flash is drawn by the graphics card when the picture uses WebGL, so crashes should hitch less on Firefox. The look is unchanged.
+
 ## v8.08
 - Boost glow is drawn by the graphics card when the picture uses WebGL. Hitches during boosts should drop on Firefox. The canvas look is unchanged.
 
