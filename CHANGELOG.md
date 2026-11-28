@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.08
+- Boost glow is drawn by the graphics card when the picture uses WebGL. Hitches during boosts should drop on Firefox. The canvas look is unchanged.
+
 ## v8.07
 - The speed guard's canvas switch lasts one session only. Each new race tries WebGL2 again, and your Settings choice always saves.
 
