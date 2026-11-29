@@ -52,6 +52,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 var(--mono);padd
 #strip .r{display:flex;gap:10px;align-items:center}
 #strip .v{background:#ffcf4a;color:#2b1d16;border-radius:6px;padding:2px 8px;font-weight:800;font-size:18px;white-space:nowrap}
 #strip #st2{flex:1;font-weight:600;min-width:0}
+#fp2{position:fixed;right:8px;bottom:8px;z-index:20;font:600 14px/1.2 var(--mono);white-space:nowrap;background:rgba(15,25,40,.92);color:#fff;border:1px solid #5b7aa6;border-radius:8px;padding:6px 10px;pointer-events:none}
 #strip #sl2{color:var(--hero-muted);font:12px/1.3 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #strip .prog{margin:5px 0 3px;background:#26405f}
 #strip button{min-height:48px;background:#c62828;border-color:#c62828;color:#fff}
@@ -65,7 +66,7 @@ body.running header,body.running main{display:none}
 <div style="margin:8px 0 0;font-size:14px"><a id="fresh" href="#">Load the newest copy of this page</a></div>
 <div id="newer"></div></div></header>
 <main><div class="in">
-<div class="bar"><button id="quick" class="primary">Quick run<small>about 2 minutes</small></button><button id="full">Full run<small>about 3 minutes</small></button><button id="long">Long run<small>about 11 minutes</small></button><button id="cmpb">Compare versions<small>about 3 minutes</small></button><button id="hunt">Hitch hunt<small>about 2 minutes</small></button><button id="stop" disabled>Stop<small>keeps results</small></button><button id="copy">Copy results<small>as text</small></button></div>
+<div class="bar"><button id="cmpb" class="primary" style="font-size:20px;min-height:64px;outline:3px solid #ffcf4a">Compare versions<small>START HERE, about 3 minutes, press F11 first</small></button><button id="quick">Quick run<small>about 2 minutes</small></button><button id="full">Full run<small>about 3 minutes</small></button><button id="long">Long run<small>about 11 minutes</small></button><button id="hunt">Hitch hunt<small>about 2 minutes</small></button><button id="stop" disabled>Stop<small>keeps results</small></button><button id="copy">Copy results<small>as text</small></button></div>
 <div class="card"><div id="dev" style="font-weight:600">Reading this computer...</div><div id="mine" class="note" style="margin:4px 0 0"></div></div>
 <div class="card"><div id="st">Ready. Use the window size you normally play in, keep this tab in front, and do not touch the game while it measures.</div><div class="prog"><i id="pb"></i></div><div id="sub"></div></div>
 <div class="score"><div id="t1"><b>-</b><span>frame rate in a real race</span></div><div id="t2"><b>-</b><span>what one frame really costs (full sharpness)</span></div><div id="t3"><b>-</b><span>spare time in each frame</span></div><div id="t4"><b>-</b><span>slow frames in the race (over 50 ms)</span></div></div>
@@ -86,11 +87,11 @@ body.running header,body.running main{display:none}
 <details id="rawd"><summary>Results as text</summary><pre id="out">No results yet.</pre></details>
 </div></main>
 <div id="gw"></div>
-<div id="strip"><div class="r"><span class="v" id="v2">Tester 2.0</span><span id="st2">Starting...</span><button id="stop2">Stop<small>keeps results</small></button></div><div class="prog"><i id="pb2"></i></div><div id="sl2"></div></div>
+<div id="fp2" title="live frames per second, lowest 1% FPS, and frame time">FPS - | lowest 1% - | frame - ms</div><div id="strip"><div class="r"><span class="v" id="v2">Tester 2.0</span><span id="st2">Starting...</span><button id="stop2">Stop<small>keeps results</small></button></div><div class="prog"><i id="pb2"></i></div><div id="sl2"></div></div>
 <script>
 (function(){
 'use strict';
-var VER='2.10',VDATE='2026.11.29.0937';
+var VER='2.11',VDATE='2026.11.29.0951';
 var Q=new URLSearchParams(location.search),GAME=Q.get('game')||'../play/';
 function $(i){return document.getElementById(i)}
 $('ver').firstChild.nodeValue='Tester '+VER;$('vdate').textContent=VDATE;$('v2').textContent='Tester '+VER;
@@ -101,6 +102,12 @@ function log(t){LOG.push(clock()+' '+t);if(LOG.length>400)LOG.splice(0,LOG.lengt
 window.__tsErr=function(m){log('ERROR '+m);if(RES)RES.errors.push(m)};
 addEventListener('error',function(e){window.__tsErr('tester page: '+e.message+' (line '+e.lineno+')')});
 addEventListener('unhandledrejection',function(e){window.__tsErr('tester page: '+(e.reason&&e.reason.message||e.reason))});
+
+/* always-visible live counter: FPS, lowest 1% FPS and frame time, from this page's own screen refreshes */
+(function(){var buf=[],last=0,tx=0;function tick(t){requestAnimationFrame(tick);if(last){buf.push([t,t-last])}last=t;while(buf.length&&t-buf[0][0]>10000)buf.shift();
+ if(t-tx>250&&buf.length>10){tx=t;var d=buf.map(function(x){return x[1]}),n=d.length,span=(buf[n-1][0]-buf[0][0]+buf[0][1])/1000,s=d.slice().sort(function(a,b){return a-b}),p99=s[Math.min(n-1,Math.floor(n*0.99))],cur=d.slice(-30),cm=0;cur.forEach(function(x){cm+=x});cm/=cur.length;
+  var e=document.getElementById('fp2');if(e)e.textContent='FPS '+(n/span).toFixed(0)+' | lowest 1% '+(1000/p99).toFixed(0)+' | frame '+cm.toFixed(1)+' ms'}}
+ requestAnimationFrame(tick)})();
 function say(t,sub){$('st').textContent=t;$('st2').textContent=t;if(sub!==undefined)$('sub').textContent=sub;log(t)}
 function prog(f){var w=Math.max(0,Math.min(100,f*100)).toFixed(1)+'%';$('pb').style.width=w;$('pb2').style.width=w}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -244,8 +251,8 @@ var HHC="(function(){if(window.__tsHH)return 'ok';var g=window.__tsH&&window.__t
 var HSEG=[{k:'aa',t:'Control (nothing changed)'},{k:'fl',t:'Crash without the colored flash at the screen edges'},{k:'fpl',t:'Crash without the soft frame overlay'},{k:'ng',t:'Ground picture sent to the graphics card every other frame'},{k:'np',t:'No dust, sparks, smoke or boost flames'}];
 var PLAIN=0;
 var CMPV=[['v8.13','games/v8.13.html',0,0,0],['v8.20','games/v8.20.html',0,0,0],['v8.20 with the crash slow-motion layer hidden (F3)','games/v8.20-F3.html',0,0,0],['v8.20 with both layout fixes (F2)','games/v8.20-F2.html',0,0,0],['v8.20 with the extra tester features off','games/v8.20.html',1,0,0],['v8.20 at picture size x1.00 from the start','games/v8.20.html',0,1,0],['v8.20 with the speed guard on, as played','games/v8.20.html',0,0,1],['v8.20 with the faster speed guard (F4), guard on','games/v8.20-F4.html',0,0,1],['v8.20 with all fixes together (F5), guard on','games/v8.20-F5.html',0,0,1]],CMPS=7;
-function cmpStat(rows){var t=[],d=0,n=0,e=[];rows.forEach(function(r,k){t=t.concat(r.raw);if(k<3)e=e.concat(r.raw);d=Math.max(d,r.dom)});var secs=rows.length;return {e25:e.filter(function(x){return x>25}).length,en:e.length,fps:secs?t.length/secs:0,med:med(t),p95:pct(t,0.95),mx:t.length?Math.max.apply(null,t):0,o25:t.filter(function(x){return x>25}).length,o50:t.filter(function(x){return x>50}).length,n:t.length,dom:d}}
-function cmpLine(c){var a=c.pass.map(function(x){return x.fps.toFixed(1)}).join(' / ');var all=c.all;return c.n+': '+all.fps.toFixed(1)+' FPS ('+a+' per pass), typical frame '+f1(all.med)+' ms, 95th '+f1(all.p95)+', slowest '+f1(all.mx)+', over 25 ms '+all.o25+' of '+all.n+' frames ('+(all.n?(100*all.o25/all.n).toFixed(1):'0')+'%), over 50 ms '+all.o50+', first 3 s over 25 ms '+all.e25+' of '+all.en+', page elements '+all.dom+', picture size at start x'+c.rs0.toFixed(2)+', at end x'+c.rs.toFixed(2)}
+function cmpStat(rows){var t=[],d=0,n=0,e=[];rows.forEach(function(r,k){t=t.concat(r.raw);if(k<3)e=e.concat(r.raw);d=Math.max(d,r.dom)});var secs=rows.length;return {e25:e.filter(function(x){return x>25}).length,en:e.length,fps:secs?t.length/secs:0,med:med(t),p95:pct(t,0.95),low1:(function(){var p=pct(t,0.99);return p?1000/p:0})(),mx:t.length?Math.max.apply(null,t):0,o25:t.filter(function(x){return x>25}).length,o50:t.filter(function(x){return x>50}).length,n:t.length,dom:d}}
+function cmpLine(c){var a=c.pass.map(function(x){return x.fps.toFixed(1)}).join(' / ');var all=c.all;return c.n+': '+all.fps.toFixed(1)+' FPS ('+a+' per pass), 1% low '+all.low1.toFixed(1)+' FPS, typical frame '+f1(all.med)+' ms, 95th '+f1(all.p95)+', slowest '+f1(all.mx)+', over 25 ms '+all.o25+' of '+all.n+' frames ('+(all.n?(100*all.o25/all.n).toFixed(1):'0')+'%), over 50 ms '+all.o50+', first 3 s over 25 ms '+all.e25+' of '+all.en+', page elements '+all.dom+', picture size at start x'+c.rs0.toFixed(2)+', at end x'+c.rs.toFixed(2)}
 async function cmp(){if(busy)return;busy=true;stopped=false;
  RES={legs:'',kind:'version compare',start:new Date(),rows:[],soak:[],events:[],errors:[],census:null,game:'several',done:false,slow:null,cmp:[]};LOG=[];T0=performance.now();if(ENV){ENV.win=innerWidth+'x'+innerHeight;ENV.dpr=devicePixelRatio||1}
  $('quick').disabled=$('full').disabled=$('long').disabled=$('hunt').disabled=$('cmpb').disabled=true;$('stop').disabled=false;document.body.classList.add('running');prog(0);var tStart=performance.now(),order=CMPV.concat(CMPV.slice().reverse()),tot=order.length*(CMPS+6)+5,keep=GAME;
@@ -309,7 +316,7 @@ function huntFind(bad,ok){var H=RES.hunt;if(!H||!H.length)return;
 /* ---------- results ---------- */
 function driveLine(){var D=RES&&RES.drive;if(!D||!D.t)return 'no driving data';var pc=function(v){return Math.round(v/D.t*100)+'%'};return 'car '+(RES.car||'f1')+', '+D.b+' boosts, '+D.d+' drifts, '+(D.rm||0)+' rams that flipped a rival, '+(D.bu||0)+' bumps, '+(D.sm||0)+' crash slow motions; boosting '+pc(D.bt)+', drifting '+pc(D.dt)+', off the road '+pc(D.ot)+', easing off to wait for the pack '+pc(D.ez)+' of race time; top speed '+(D.top/324).toFixed(2)+'x normal'+(D.er?'; driver error: '+D.er:'')}
 function per(){return 1000/(ENV&&ENV.hz||60)}
-function soakStats(){var all=[];RES.soak.forEach(function(r){all=all.concat(r.raw)});var tot=0;all.forEach(function(x){tot+=x});return {n:all.length,fps:tot?all.length/(tot/1000):0,med:med(all),p95:pct(all,0.95),o50:all.filter(function(x){return x>50}).length,o25:all.filter(function(x){return x>25}).length,mx:all.length?Math.max.apply(null,all):0,u:mean(RES.soak.map(function(r){return r.u})),d:mean(RES.soak.map(function(r){return r.d}))}}
+function soakStats(){var all=[];RES.soak.forEach(function(r){all=all.concat(r.raw)});var tot=0;all.forEach(function(x){tot+=x});return {n:all.length,fps:tot?all.length/(tot/1000):0,med:med(all),p95:pct(all,0.95),low1:(function(){var p=pct(all,0.99);return p?1000/p:0})(),o50:all.filter(function(x){return x>50}).length,o25:all.filter(function(x){return x>25}).length,mx:all.length?Math.max.apply(null,all):0,u:mean(RES.soak.map(function(r){return r.u})),d:mean(RES.soak.map(function(r){return r.d}))}}
 function tile(id,v,ok){var e=$(id);e.className=ok==null?'':ok?'ok':'no';e.querySelector('b').textContent=v}
 function tiles(){if(!RES)return;var s=RES.soak.length?soakStats():null,fr0=RES.rows.filter(function(r){return r.k==='scale'})[0];
  tile('t1',s?s.fps.toFixed(0)+' FPS':'-',s?s.fps>=ENV.hz*0.92:null);
@@ -352,7 +359,7 @@ function report(){if(!RES){$('out').textContent='No results yet.';return ''}var 
  L.push('Browser: '+e.ua);L.push('Computer: '+(e.cores||'?')+' threads'+(e.mem?', memory '+e.mem+' GB+':'')+', window '+e.win+' at '+e.dpr+'x, screen '+e.scr+', refresh '+f1(e.hz)+' Hz');
  L.push('Graphics: '+(e.webgl2?(e.vendor||'')+' / '+(e.renderer||'?')+'; uses graphics card: '+(e.hw?'yes':'NO (software)')+'; card timer: '+(e.timer?'yes':'no')+'; edge smoothing max '+e.samples:'WebGL2 not available'+(e.err?' ('+e.err+')':'')));
  L.push(mineLine(e.mine));
- if(st)L.push('Real race ('+RES.soak.length+' s on '+RES.legs+', guard on, hard driver): '+st.fps.toFixed(1)+' FPS, typical frame '+f1(st.med)+' ms, 95th '+f1(st.p95)+', slowest '+f1(st.mx)+', over 25 ms '+st.o25+', over 50 ms '+st.o50+'; update '+st.u.toFixed(2)+' ms, draw '+st.d.toFixed(2)+' ms a frame');
+ if(st)L.push('Real race ('+RES.soak.length+' s on '+RES.legs+', guard on, hard driver): '+st.fps.toFixed(1)+' FPS, 1% low '+st.low1.toFixed(1)+' FPS, typical frame '+f1(st.med)+' ms, 95th '+f1(st.p95)+', slowest '+f1(st.mx)+', over 25 ms '+st.o25+', over 50 ms '+st.o50+'; update '+st.u.toFixed(2)+' ms, draw '+st.d.toFixed(2)+' ms a frame');
  if(RES.soak.length){var ln=[];for(var i=0;i<RES.soak.length;i+=5){var g=RES.soak.slice(i,i+5),tt=[];g.forEach(function(r){tt=tt.concat(r.raw)});var r0=g[g.length-1];ln.push(g[0].s+'-'+r0.s+'s '+f1(med(tt))+'/'+f1(tt.length?Math.max.apply(null,tt):0)+' x'+r0.rs.toFixed(2)+(r0.gl?'':' CANVAS')+' fx'+r0.fx+' dom'+r0.dom+(r0.heap!=null?' heap'+r0.heap:'')+(g.some(function(r){return r.hid})?' HIDDEN':''))}L.push('Race by 5 s (typical/slowest ms, picture size): '+ln.join('; '))}
  if(RES.hunt&&RES.hunt.length){L.push('Hitch hunt (each change on and off every 2 s in one race, same forced boost and crash in every block, speed guard off):');RES.hunt.forEach(function(r){L.push('- '+huntLine(r))})}
  if(RES.cmp&&RES.cmp.length){L.push('Version compare (same stretch on each version; speed guard off except the legs that say guard on):');RES.cmp.forEach(function(c){L.push('- '+cmpLine(c))})}
