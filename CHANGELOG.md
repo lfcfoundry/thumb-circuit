@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.16
+- Translucent ghost car: a see-through copy of your car races your best-lap spot, under the blue ring. Follows the Ghost setting.
+
 ## v8.15
 - Suburbs polish: Trophy Shelf shows seven rival cups plus the Star; the previously-on recap covers the bonus chapter; sticker book and narrow-phone tour fixes.
 
