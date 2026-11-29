@@ -2,6 +2,12 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.19
+- Rival files: tap a won cup on the Trophy Shelf to open that rival's file (face, quote, your duel record). Menu only.
+
+## v8.18
+- Daily Dash: one goal per day in free-play races; meeting it pays +40 coins once that day.
+
 ## v8.17
 - Cup ceremony: your first duel win drops a cup in with a short confetti fall on the results card. Menu and results only.
 
