@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.20
+- Race him again: the Rival file has a second button that starts that town's duel at once for a rematch. Menu only.
+
 ## v8.19
 - Rival files: tap a won cup on the Trophy Shelf to open that rival's file (face, quote, your duel record). Menu only.
 
