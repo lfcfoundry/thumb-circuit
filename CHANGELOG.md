@@ -2,6 +2,12 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.11
+- Track medals: finish 1st, 2nd, or 3rd on a track for a gold, silver, or bronze medal. Only the best medal per track is kept.
+
+## v8.10
+- Party Laps, a surprise bonus rule each lap before the last (double coins, double boost, or double fans), with a setting to turn it off.
+
 ## v8.09
 - Crash flash is drawn by the graphics card when the picture uses WebGL, so crashes should hitch less on Firefox. The look is unchanged.
 
