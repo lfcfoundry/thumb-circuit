@@ -2,6 +2,12 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.13
+- Stunt Bank: close calls, air landings, smashes, rival rams, and drifting build a chain with a multiplier up to x5. The chain banks at each lap line. Setting to turn it off.
+
+## v8.12
+- Best-lap ghost: a blue ring shows your best lap on this track, with a seconds-ahead or behind tag. Setting to turn it off.
+
 ## v8.11
 - Track medals: finish 1st, 2nd, or 3rd on a track for a gold, silver, or bronze medal. Only the best medal per track is kept.
 
