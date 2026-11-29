@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>Thumb Circuit sample page v8.14</title>
+<title>Thumb Circuit sample page v8.15</title>
 <style>
 html,body{margin:0;height:100%;background:#5a3d30;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:ui-rounded,"Trebuchet MS",Verdana,sans-serif;color:#4a3228}
 #wrap{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -124,7 +124,7 @@ body.slow::after{content:'';position:fixed;inset:0;z-index:2;pointer-events:none
 
 .tb.tour{width:min(78vw,300px);font-size:19px;padding:8px;margin-top:8px;background:linear-gradient(#ffe0ee,#ffb6d2);border-color:#8a2f5a;box-shadow:0 4px 0 #8a2f5a}
 .tstory{font-size:15px;line-height:1.35;background:#fff8e6;border:2px solid #e0c48a;border-radius:12px;padding:8px 10px;margin:6px 0}
-.twn{display:flex;align-items:center;gap:8px;margin:5px 0}.twn>b{width:84px;font-size:15px;text-align:left}.twn.lock>b{opacity:.45}
+.twn{display:flex;align-items:center;gap:8px;margin:5px 0}.twn>b{width:84px;font-size:15px;text-align:left}.twn.lock>b{opacity:.45}@media(max-width:360px){.twn{gap:4px}.twn>b{width:62px;font-size:12px;flex:none}.tch{gap:3px;min-width:0}.tc{min-width:0;font-size:11px}}
 .tch{display:flex;gap:5px;flex:1}.tc{flex:1;font:inherit;font-weight:800;font-size:12px;line-height:1.25;white-space:pre-line;padding:5px 2px;border:2px solid #8a5a2a;border-radius:10px;background:#fff3dc;color:#4a3228;touch-action:manipulation}
 .tc.du{background:#ffe0ee;border-color:#8a2f5a}.tc.sel{box-shadow:0 0 0 3px #ffb23a;background:#ffe38a}.tc.lock{opacity:.4}
 .tgoal{font-size:15px;font-weight:800;margin:8px 0 2px}
@@ -245,7 +245,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 
 .dqc{margin:8px 0;padding:6px;border:2px dashed #c98d4a;border-radius:12px;text-align:left}.dqc b{font-size:13px}
 
-.shf{margin:6px 0;padding:6px;border:2px solid #c98d4a;border-radius:12px;background:#fff1c4}.shf b{font-size:13px}.shr{display:flex;gap:4px;justify-content:space-between;margin:4px 0}.shs{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:bold;opacity:.75}.shs.on{opacity:1}.shb{display:flex;gap:4px;align-items:center;font-size:11px;font-weight:bold}.shi{width:14px;height:18px;border:2px solid #a89a8c;border-radius:3px 3px 8px 8px;background:#e4ddd2;display:block}.shi.on{border-color:#4a3228;background:#e24a3a}
+.shf{margin:6px 0;padding:6px;border:2px solid #c98d4a;border-radius:12px;background:#fff1c4}.shf b{font-size:13px}.shr{display:flex;gap:4px;justify-content:space-between;margin:4px 0}.shs span{max-width:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}.shs{min-width:0;display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:bold;opacity:.75}.shs.on{opacity:1}.shb{display:flex;gap:4px;align-items:center;font-size:11px;font-weight:bold}.shi{width:14px;height:18px;border:2px solid #a89a8c;border-radius:3px 3px 8px 8px;background:#e4ddd2;display:block}.shi.on{border-color:#4a3228;background:#e24a3a}
 </style><script>(function(){try{var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios||(/AppleWebKit/.test(u)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(u)))document.documentElement.classList.add('nobd')}catch(e){}})()</script></head><body class="title">
 <div id="wrap"><canvas id="cv"></canvas><canvas id="glc"></canvas><canvas id="fxc"></canvas><canvas id="pxc"></canvas><div id="fpl"></div></div>
 <div id="hud"><span class="pill" id="lap">LAP 1/2</span><span class="pill" id="coins">COINS 0</span><span class="pill" id="pos">P3</span><span class="meter"><i id="crowd"></i></span><button id="menuBtn" type="button">MENU</button></div>
@@ -272,7 +272,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 <div class="trow2"><button class="tb" id="bHow" type="button">How to play</button><button class="tb" id="bDrv" type="button">Drivers</button><button class="tb" id="bStk" type="button">Stickers</button><button class="tb" id="bSet" type="button">Settings</button></div>
 <div class="lvrow" id="lvRow"></div>
 <p class="best" id="best"></p>
-<p class="legal">Sample v8.14 &middot; Forged by LFC Foundry &middot; MIT License</p>
+<p class="legal">Sample v8.15 &middot; Forged by LFC Foundry &middot; MIT License</p>
 </div>
 </div>
 <div id="panel" style="display:none"><div class="card"><button id="cx" type="button" aria-label="Close">X</button>
@@ -3994,7 +3994,7 @@ function report(){
  var a=Array.prototype.slice.call(frames,0,nf).sort(function(x,y){return x-y}),n=a.length,sum=0;for(var i=0;i<n;i++)sum+=a[i];
  var avg=n?sum/n:0,p95=n?a[Math.floor(n*0.95)]:0,worst=n?a[n-1]:0,fps=avg?1000/avg:0;
  var verdict=fps>=55?'smooth (about 60 FPS)':(fps>=40?'ok, some drops':'choppy');
- var t=['Thumb Circuit sample v8.14 results',
+ var t=['Thumb Circuit sample v8.15 results',
  'Car: '+opt.car+' (paint '+meCol(opt.car).join(' / ')+'), driver: '+pName()+', upgrades engine '+lv('eng')+' tires '+lv('tir')+' turbo '+lv('tur')+' body '+lv('bod')+', wallet '+wallet()+', level '+lvl()+' ('+(save.xp||0)+' XP, +'+xpGain+' this race, rivals x'+rivK().toFixed(2)+'), rivals: '+rivals.map(function(r){return r.pers.name+' ('+r.kind+')'}).join(', '),
  'Turns cost speed '+(opt.scr?'on':'off')+', Bouncy edges '+(opt.bnc?'on':'off')+', Rivals: '+(DIFN[opt.dif]||'Normal')+' (rewards x'+(DIFM[opt.dif]||1)+' for a top 3 finish, bonus coins this race '+difB+'), '+'Steering: '+(opt.steer===1?'1 slide thumb':'2 drag a target')+', thumb reach '+['short','medium','long'][opt.sens|0]+', road help '+(opt.assist?'on':'off (coins and fans x1.5)'),
  'Track: '+TRACKS[curTrk].n+', view: '+(opt.view?'tilted':'top-down')+', time of day: '+TOD[opt.tod].n,
@@ -4853,7 +4853,7 @@ window.__tc.duel=function(tw,won){window.__tc.tourBoxT({first:!!(won&&tw===5),sn
 
 
 // ---- v7.77 story pass 4: Trophy Shelf (working title) and a Previously-on recap card. ----
-var CUPC=['#e24a3a','#7fc24a','#ffb23a','#f27ab0','#5ab4e8','#8a5fd0'];
+var CUPC=['#e24a3a','#7fc24a','#ffb23a','#f27ab0','#5ab4e8','#8a5fd0','#2fb8a8'];
 function cupCv(tw,got){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d'),K='#4a3228';g.lineJoin='round';g.lineWidth=3;g.strokeStyle=got?K:'#a89a8c';
  g.fillStyle=got?'#e8b830':'#d8d0c4';g.beginPath();g.rect(20,50,24,8);g.fill();g.stroke();g.beginPath();g.rect(28,40,8,10);g.fill();g.stroke();
  g.fillStyle=got?CUPC[tw]:'#e4ddd2';g.beginPath();g.moveTo(14,8);g.lineTo(50,8);g.quadraticCurveTo(50,38,32,40);g.quadraticCurveTo(14,38,14,8);g.closePath();g.fill();g.stroke();
@@ -4863,17 +4863,17 @@ function cupCv(tw,got){var c=document.createElement('canvas');c.width=c.height=6
  return c}
 function shelfEl(){var S=tSave(),w=el('div','shf'),row=el('div','shr'),i,n=0;
  w.appendChild(el('b','','Trophy Shelf'));
- for(i=0;i<6;i++){var got=(S.st[i*4+3]||0)>0,s=el('div','shs'+(got?' on':''));if(got)n++;var c=cupCv(i,got);c.style.width=c.style.height='46px';s.appendChild(c);s.appendChild(el('span','',got?TOWNS[i].duel[1].split(' ').pop():'?'));row.appendChild(s)}
- var star=el('div','shs'+(tAt()>=24?' on':'')),sc=cupCv(5,tAt()>=24);sc.style.width=sc.style.height='46px';star.appendChild(sc);star.appendChild(el('span','',tAt()>=24?'Star':'?'));row.appendChild(star);
- w.appendChild(row);var rb=el('div','shb'),m=save.tsm|0,j,k=0;for(j=0;j<6;j++){var on=!!(m&(1<<j)),r=el('i','shi'+(on?' on':''));if(on)k++;rb.appendChild(r)}
- rb.appendChild(el('span','',k+' of 6 story ribbons'));w.appendChild(rb);w.firstChild.textContent='Trophy Shelf: '+n+' of 6 rival cups';return w}
+ for(i=0;i<TOWNS.length;i++){var got=(S.st[i*4+3]||0)>0,s=el('div','shs'+(got?' on':''));if(got)n++;var c=cupCv(i,got);c.style.width=c.style.height='30px';s.appendChild(c);s.appendChild(el('span','',got?TOWNS[i].duel[1].split(' ').pop():'?'));row.appendChild(s)}
+ var star=el('div','shs'+(tAt()>=24?' on':'')),sc=cupCv(5,tAt()>=24);sc.style.width=sc.style.height='30px';star.appendChild(sc);star.appendChild(el('span','',tAt()>=24?'Star':'?'));row.appendChild(star);
+ w.appendChild(row);var rb=el('div','shb'),m=save.tsm|0,j,k=0;for(j=0;j<TOWNS.length;j++){var on=!!(m&(1<<j)),r=el('i','shi'+(on?' on':''));if(on)k++;rb.appendChild(r)}
+ rb.appendChild(el('span','',k+' of '+TOWNS.length+' story ribbons'));w.appendChild(rb);w.firstChild.textContent='Trophy Shelf: '+n+' of '+TOWNS.length+' rival cups';return w}
 var recapDone=0;
-function recapCheck(at,f){if(!f&&(recapDone||pkSkip()||at<1||at>=24||at%4===0))return;recapDone=1;var S=tSave(),tw=at>>2,pv=-1,i;for(i=0;i<6;i++)if((S.st[i*4+3]||0)>0)pv=i;
- var L=[['f','Previously on the Road to the Big Top: '+stx('{you}')+' has '+tStars()+' of 72 stars.']];
+function recapCheck(at,f){if(!f&&(recapDone||pkSkip()||at<1||at>=28||at%4===0))return;recapDone=1;var S=tSave(),tw=at>>2,pv=-1,i;for(i=0;i<TOWNS.length;i++)if((S.st[i*4+3]||0)>0)pv=i;
+ var L=[['f','Previously on the Road to the Big Top: '+stx('{you}')+' has '+tStars()+' of 72 stars'+(at>=24?' and '+tStarsB()+' of 12 bonus stars':'')+'.']];
  if(pv>=0)L.push(['m','I beat '+TOWNS[pv].duel[1]+' in '+TOWNS[pv].n+'.']);else L.push(['m','I am still working on the first duel.']);
  L.push(['f','Now you are in '+TOWNS[tw].n+', race '+((at%4)+1)+(at%4===3?' (the duel against '+TOWNS[tw].duel[1]+')':'')+'. Ready?']);
  setTimeout(function(){sceneShow('Previously on...',L,'Back to the road')},250)}
-window.__tc.prog=function(n){var S=tSave(),i;S.st=[];for(i=0;i<n;i++)S.st[i]=2;save.tsm=n>=24?63:(1<<(n>>2))-1;store();tourCard()};
+window.__tc.prog=function(n){var S=tSave(),i;S.st=[];for(i=0;i<n;i++)S.st[i]=2;save.tsm=n>=28?127:n>=24?63:(1<<(n>>2))-1;store();tourCard()};
 window.__tc.recap=function(){recapCheck(tAt(),1)};
 window.__tc.shelf=function(){var h=document.getElementById('tourList');if(h)h.insertBefore(shelfEl(),h.firstChild)};
 
