@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.17
+- Cup ceremony: your first duel win drops a cup in with a short confetti fall on the results card. Menu and results only.
+
 ## v8.16
 - Translucent ghost car: a see-through copy of your car races your best-lap spot, under the blue ring. Follows the Ghost setting.
 
