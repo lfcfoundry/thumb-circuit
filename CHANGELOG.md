@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.14
+- Suburbs bonus chapter with a new rival, Mayor Maple.
+
 ## v8.13
 - Stunt Bank: close calls, air landings, smashes, rival rams, and drifting build a chain with a multiplier up to x5. The chain banks at each lap line. Setting to turn it off.
 
