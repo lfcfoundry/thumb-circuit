@@ -90,7 +90,7 @@ body.running header,body.running main{display:none}
 <script>
 (function(){
 'use strict';
-var VER='2.7',VDATE='2026.11.28';
+var VER='2.8',VDATE='2026.11.28';
 var Q=new URLSearchParams(location.search),GAME=Q.get('game')||'../play/';
 function $(i){return document.getElementById(i)}
 $('ver').firstChild.nodeValue='Tester '+VER;$('vdate').textContent=VDATE;$('v2').textContent='Tester '+VER;
@@ -196,7 +196,7 @@ async function census(frames){var g=GW.__tsH.gl;if(!g||!gx('glOn()'))return null
 
 /* ---------- the run ---------- */
 async function run(kind){if(busy)return;busy=true;stopped=false;var full=kind==='full',lng=kind==='long';
- RES={legs:'',kind:kind,start:new Date(),rows:[],soak:[],events:[],errors:[],census:null,game:'',done:false,slow:null};LOG=[];T0=performance.now();
+ RES={legs:'',kind:kind,start:new Date(),rows:[],soak:[],events:[],errors:[],census:null,game:'',done:false,slow:null};LOG=[];T0=performance.now();if(ENV){ENV.win=innerWidth+'x'+innerHeight;ENV.dpr=devicePixelRatio||1}
  $('quick').disabled=$('full').disabled=$('long').disabled=$('hunt').disabled=true;$('stop').disabled=false;document.body.classList.add('running');prog(0);
  var plan=full?{soak:90,legs:[['The Suburbs',0],['Orchard Ring',45]],scales:[0,2,1,0.75,0.5],twice:true}:lng?{soak:600,legs:[['Orchard Ring',0]],scales:[0,1,0.5],twice:false}:{soak:45,legs:[['Orchard Ring',0]],scales:[0,1,0.5],twice:false},stepsT=(full?200:lng?670:100),tStart=performance.now();
  function P(){prog((performance.now()-tStart)/1000/stepsT)}
@@ -246,7 +246,7 @@ var HB=2000,HC=4,HCR=900;
 var HBLK="(function(){var H=window.__tsHH;H.block=function(seg,bk){H.seg=seg;H.bk=bk;H.b0=performance.now();boostT=0.7;clearTimeout(H.ct);H.ct=setTimeout(function(){if(st!=='run')return;var r=null,bg=1e9;for(var q=0;q<rivals.length;q++){var d=Math.abs(rivals[q].p-car.p);if(d<bg){bg=d;r=rivals[q]}}var n0=fp.n;fp.last=-99;fpGo(r||rivals[0]);if(fp.n>n0)H.nc[seg]=(H.nc[seg]||0)+1;else{H.nf[seg]=(H.nf[seg]||0)+1;H.miss[bk]=1}},"+HCR+")};H.nc={};H.nf={};H.miss={};return 'ok'})()";
 function hset(HH,k,on){if(k==='ng')HH.ng=on?1:0;if(k==='blur')GW.document.documentElement.classList[on?'add':'remove']('nobd');if(k==='vig')HH.setVig(!on);if(k==='zoom')HH.zoom=on?1:0;if(k==='np')HH.np=on?1:0;if(k==='fl')HH.nfl=on?1:0;if(k==='fpl')GW.document.documentElement.classList[on?'add':'remove']('nofpl')}
 async function hunt(){if(busy)return;busy=true;stopped=false;
- RES={legs:'',kind:'hitch hunt',start:new Date(),rows:[],soak:[],events:[],errors:[],census:null,game:'',done:false,slow:null,hunt:[]};LOG=[];T0=performance.now();
+ RES={legs:'',kind:'hitch hunt',start:new Date(),rows:[],soak:[],events:[],errors:[],census:null,game:'',done:false,slow:null,hunt:[]};LOG=[];T0=performance.now();if(ENV){ENV.win=innerWidth+'x'+innerHeight;ENV.dpr=devicePixelRatio||1}
  $('quick').disabled=$('full').disabled=$('long').disabled=$('hunt').disabled=true;$('stop').disabled=false;document.body.classList.add('running');prog(0);var tStart=performance.now(),tot=HSEG.length*HC*2*HB/1000+15;
  function P(){prog((performance.now()-tStart)/1000/tot)}
  try{log('tester '+VER+' (hitch hunt); '+devLine());log(mineLine(ENV.mine));
