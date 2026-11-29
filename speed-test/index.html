@@ -90,7 +90,7 @@ body.running header,body.running main{display:none}
 <script>
 (function(){
 'use strict';
-var VER='2.8',VDATE='2026.11.28';
+var VER='2.9',VDATE='2026.11.29.0835';
 var Q=new URLSearchParams(location.search),GAME=Q.get('game')||'../play/';
 function $(i){return document.getElementById(i)}
 $('ver').firstChild.nodeValue='Tester '+VER;$('vdate').textContent=VDATE;$('v2').textContent='Tester '+VER;
@@ -167,7 +167,7 @@ async function startRace(tn,hard){tn=tn||'The Suburbs';gx("opt.car='f1';__tsD.on
  for(var a=1;a<=3;a++){say('Starting a race on '+tn+' (try '+a+' of 3)...');gx('opt.trk='+k+';startRace()');var t0=performance.now();
   while(performance.now()-t0<30000){await sleep(200);if(stopped)throw new Error('stopped');if(gx('st')==='run')break}
   if(gx('st')==='run')break;log('race did not start; game screen '+gx('st')+'; buttons showing: '+buttons().join(' | '))}
- if(gx('st')!=='run')throw new Error('the race did not start (game screen: '+gx('st')+')');gx(hard?'demo=false;__tsD.on=1;__tsD.th=0.12':'demo=true');log('race running: '+gx('TRACKS[opt.trk].n')+', '+(hard?'hard driver, ':'')+'car '+gx('opt.car')+', time of day '+gx('opt.tod')+', picture size x'+gx('RS').toFixed(2)+', game draws with '+(gx('glOn()')?'WebGL2':'the canvas look'))}
+ if(gx('st')!=='run')throw new Error('the race did not start (game screen: '+gx('st')+')');gx(hard?'demo=false;__tsD.on=1;__tsD.th=0.12;opt.bmp=1;opt.gho=1;opt.plp=1;opt.sbk=1;opt.fp=1;opt.rib=1;opt.srk=1':'demo=true');log('race running: '+gx('TRACKS[opt.trk].n')+', '+(hard?'hard driver, ':'')+'car '+gx('opt.car')+', time of day '+gx('opt.tod')+', picture size x'+gx('RS').toFixed(2)+', game draws with '+(gx('glOn()')?'WebGL2':'the canvas look'))}
 function buttons(){try{return [].slice.call(GW.document.querySelectorAll('button')).filter(function(b){return b.offsetParent}).map(function(b){return b.textContent.trim().slice(0,18)}).slice(0,10)}catch(e){return []}}
 
 /* ---------- measuring ---------- */
