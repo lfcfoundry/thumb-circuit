@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.15
+- Suburbs polish: Trophy Shelf shows seven rival cups plus the Star; the previously-on recap covers the bonus chapter; sticker book and narrow-phone tour fixes.
+
 ## v8.14
 - Suburbs bonus chapter with a new rival, Mayor Maple.
 
