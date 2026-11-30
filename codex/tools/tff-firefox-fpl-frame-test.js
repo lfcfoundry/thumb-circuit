@@ -1,0 +1,13 @@
+const KIT=process.env.QA_KIT||'/home/user/story-editor/packages/qa-kit/src'; /* QA_KIT = packages/qa-kit/src of a lfcfoundry/story-editor clone */process.env.FIREFOX_PATH=process.env.FIREFOX_PATH||'/home/claude/browsers/firefox/firefox';
+const F=require(KIT+'/bidi.js').firefox;const f=process.argv[2];
+(async()=>{const b=await F.launch({headless:false});const ctx=await b.newContext({viewport:{width:1536,height:960}});const p=await ctx.newPage();
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+await p.goto('file://'+f+'#nopick');await sl(3000);
+await p.evaluate(()=>{window.__tc.gov.on=0;document.getElementById('bRace').click()});
+for(let i=0;i<120;i++){await sl(500);if(await p.evaluate(()=>__tc.st())==='run')break}await sl(3000);
+const meas=async(label,setup)=>{await p.evaluate(setup);await sl(500);const r=await p.evaluate(()=>new Promise(res=>{const a=[];let l=performance.now(),n=0;function f(t){a.push(t-l);l=t;if(++n<60)requestAnimationFrame(f);else{a.shift();a.sort((x,y)=>x-y);res({med:a[a.length>>1].toFixed(1),p90:a[Math.floor(a.length*.9)].toFixed(1),max:a[a.length-1].toFixed(1)})}}requestAnimationFrame(f)}));console.log(label,JSON.stringify(r))};
+await meas('base',()=>{document.getElementById('fpl').className=''});
+await meas('fpl on (blur)',()=>{document.getElementById('fpl').className='on'});
+await meas('fpl on, no blur',()=>{document.documentElement.classList.add('nobd')});
+await meas('base again',()=>{document.getElementById('fpl').className='';document.documentElement.classList.remove('nobd')});
+await b.close();process.exit(0)})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
