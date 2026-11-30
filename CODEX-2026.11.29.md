@@ -11,7 +11,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - `index.html` is the landing page. `README.md`, `CHANGELOG.md` (one plain line per version) and `docs/` hold design notes and decisions.
 
 ## Current state (2026.11.30)
-- No open PRs, no open owner cards, nothing running.
+- At the 5:15 PM Detroit update, there were no open PRs, no open owner cards, and nothing running.
 - **The slowdown is mostly fixed.** v8.21 (live since 2026.11.29) starts races at a smaller picture size, its speed guard reacts to stutter, and it skips the crash blur in Firefox. On the owner's laptop it had 4.4 to 6.8% slow frames, against 10 to 19% on v8.20.
 - **Still open:** even v8.21 drops to 20 to 30 FPS for its worst 1% of frames at full screen on Orchard Ring. That is the next performance job (see "Performance leads").
 - **The owner's real-hardware results are in this repo:** `codex/owner-runs/OWNER-RUNS-2026.11.29.md`, which covers tester versions 2.13 and 2.14 and the decisions taken from them. Only these two runs exist. There is no other owner result to look for.
@@ -91,6 +91,6 @@ Verified against GitHub `main` at `5469223b2861745ffb43d13c9760f0b3acaf85a2`:
 
 - The repository contains `codex/owner-runs/OWNER-RUNS-2026.11.29.md`. It records the owner's tester 2.13 and 2.14 laptop runs and the Ship F7 and Ship v8.22 decisions. The owner confirms these results and decisions are now recorded there; no owner card is open, and v8.22 has been live since this morning.
 - The repository contains the campaign robot under `codex/campaign-robot/`, including `build.py`, `driver.js`, `hard-driver.js`, `camp.js`, `run.js`, `drawn.js`, `grid.js` and its recorded logs. The owner confirms it is set up to run from the repository.
-- The v8.20 baseline exists at `speed-test/games/v8.20.html`. The current v8.22 candidate is `play/index.html`; `speed-test/games/v8.22.html` is not present on this main commit. PR #123 is merged.
+- The v8.20 baseline exists at `speed-test/games/v8.20.html`. The live v8.22 version is `play/index.html`; `speed-test/games/v8.22.html` is not present on this main commit. PR #123 is merged.
 - The prior hold for these missing owner inputs is cleared by the owner's update and the repository files above. This reconciliation changes no game files. Any future game work still needs to follow the current owner-card approval rules and its own task scope.
 - External `/mnt/project-files/...` copies were not independently checked. The current main brief and `codex/` tree inspected for this reconciliation do not name exact external pathnames, so no external file state or location is asserted.
