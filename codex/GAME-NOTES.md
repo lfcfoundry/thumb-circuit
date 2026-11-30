@@ -1,5 +1,5 @@
 # Thumb Circuit game builds: how Codex can help
-Written 2026.11.29 by the game-build thread, paths and state corrected 5:20 PM Detroit (Mon Nov 30). The main file is CODEX-2026.11.29.md at the repo root; read it first.
+Written 2026.11.29 by the game-build thread, paths and state corrected 5:15 PM Detroit (Mon Nov 30). The main file is CODEX-2026.11.29.md at the repo root; read it first.
 Written by the Thumb Circuit game-build thread (Claude). Weekly Claude compute is nearly used up; work stops until Thursday 2026.12.3. Everything below is self-contained.
 
 ## What the product is
