@@ -84,3 +84,13 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 
 ## How to report back
 Add a short .md file under `codex/results/` in a PR, or paste the same text to the owner. Include what you ran (browser and version), the exact numbers, what you could not check, and PR links. Claude reads it on Thursday.
+
+## 2026-11-30 owner-input reconciliation
+
+Verified against GitHub `main` at `5469223b2861745ffb43d13c9760f0b3acaf85a2`:
+
+- The repository contains `codex/owner-runs/OWNER-RUNS-2026.11.29.md`. It records the owner's tester 2.13 and 2.14 laptop runs and the Ship F7 and Ship v8.22 decisions. The owner confirms these results and decisions are now recorded there; no owner card is open, and v8.22 has been live since this morning.
+- The repository contains the campaign robot under `codex/campaign-robot/`, including `build.py`, `driver.js`, `hard-driver.js`, `camp.js`, `run.js`, `drawn.js`, `grid.js` and its recorded logs. The owner confirms it is set up to run from the repository.
+- The v8.20 baseline exists at `speed-test/games/v8.20.html`. The current v8.22 candidate is `play/index.html`; `speed-test/games/v8.22.html` is not present on this main commit. PR #123 is merged.
+- The prior hold for these missing owner inputs is cleared by the owner's update and the repository files above. This reconciliation changes no game files. Any future game work still needs to follow the current owner-card approval rules and its own task scope.
+- External `/mnt/project-files/...` copies were not independently checked. The current main brief and `codex/` tree inspected for this reconciliation do not name exact external pathnames, so no external file state or location is asserted.
