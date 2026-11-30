@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.22
+- Best duel time: winning a duel saves your fastest time against that rival, and the Rival file shows it. Menu and save only.
+
 ## v8.21
 - Smoother start: races begin at a smaller picture size and sharpen once frames stay smooth; the speed guard now reacts to stutter within about a second and remembers the size it settles on; no crash blur in Firefox.
 
