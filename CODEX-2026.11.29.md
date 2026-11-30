@@ -1,6 +1,6 @@
 # Codex notes for Thumb Circuit
 
-Last updated 5:15 PM Detroit (Mon Nov 30). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 5:59 PM Detroit (Mon Nov 30). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
@@ -59,6 +59,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Crash slow motion** (`fpGo`, `fp`, layer `#fpl`): the layer must be hidden between crashes and must never fire during the countdown.
 - **Duel rewards** (`tourEnd()`): stars only go up. The cup, car reward and loss counter apply once, on the first win. Best duel time (v8.22, save field `tour.bt`) is only set on a win and never gets worse.
 - **Menus:** Trophy Shelf, Rival file, "Race him again", and the 320x568 narrow layout.
+- **Settings text:** the Time of day setting says "Big Top Overnight is the one track that slides from day into night", but the changelog says Big Top Overnight became steady night when The Suburbs arrived. One of the two is stale. Check the game and fix the text, which is a visible change, so it needs an owner card.
 - **Saves:** old saves without `rsd` or `tour.bt` must load cleanly.
 - **Tester:** in `speed-test/index.html`, look at `cmp()`, `CMPV` and `CRASH`. A bug would be a staged leg recording 0 crashes on a real device, or a leg compared against the wrong baseline.
 
@@ -67,6 +68,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - 2026.11.29 10:29 AM: the owner tapped "Ship F7", which shipped as v8.21 "smoother start".
 - 2026.11.29, from run 2: keep crash slow motion, because it costs nothing measurable in v8.21.
 - 2026.11.30 8:11 AM: the owner tapped "Ship v8.22 now" for Best duel time.
+- 2026.11.30 evening: the README and landing page were brought up to v8.22 (nine tracks, seven towns, newer features, the known full-screen issue stated plainly). Screenshots were retaken from the live v8.22 at 390 by 844 in Chromium: title, Banana Beach, The Suburbs, Big Top Overnight, campaign, garage, upgrades and drivers. The old v8.01 shots were removed.
 
 ## Known traps
 - The game's page settings block `eval`. The tester adds `'unsafe-eval'` only in its own in-memory copy.

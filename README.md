@@ -14,7 +14,7 @@
 
 ## What it is and how it works
 
-A one-thumb racing game for phones, played in portrait. The car drives itself forward and your thumb steers, so a race is a slide, a tap and a lot of drifting. Win races to earn coins, experience and fans, then spend them in the garage on upgrades, new cars, paint and recruited drivers. The sample has eight tracks, levels that unlock cars, drivers and tracks, and a few stunts and surprises on the road. It is one offline HTML file that saves progress in your browser.
+A one-thumb racing game for phones, played in portrait. The car drives itself forward and your thumb steers, so a race is a slide, a tap and a lot of drifting. Win races to earn coins, experience and fans, then spend them in the garage on upgrades, new cars, paint and recruited drivers. The sample has nine tracks, levels that unlock cars, drivers and tracks, and a few stunts and surprises on the road. It is one offline HTML file that saves progress in your browser.
 
 ## Why it exists
 
@@ -33,9 +33,9 @@ A rewarding, incremental racing loop you can play with a single thumb, in the sa
 
 ## Highlights
 
-| Steer with a slide | Rocket start | Underdog Rocket | Eight tracks |
+| Steer with a slide | Rocket start | Underdog Rocket | Nine tracks |
 |---|---|---|---|
-| Hold your thumb on the screen and slide to steer. The road gives a little help, but it never pulls you to the middle of the lane. | Tap Boost right at the green light for a head start. Tap too early and you lose it. | When you are behind, a pink bar above Boost fills faster. When it is full, double-tap Boost for a short rocket burst. | Meadow, orchard, beach, candy, ice, autumn woods, a figure eight that crosses itself on a bridge, and Big Top Loop, a circus track with a loop-de-loop. |
+| Hold your thumb on the screen and slide to steer. The road gives a little help, but it never pulls you to the middle of the lane. | Tap Boost right at the green light for a head start. Tap too early and you lose it. | When you are behind, a pink bar above Boost fills faster. When it is full, double-tap Boost for a short rocket burst. | Meadow, orchard, beach, candy, ice, autumn woods, a figure eight that crosses itself on a bridge, Big Top Overnight, a circus track with a loop-de-loop raced at night, and The Suburbs, where the sun sets during the race. |
 
 | Under the bridge | Rivals that keep it close | Fan milestones | Changing road surfaces |
 |---|---|---|---|
@@ -49,7 +49,7 @@ A rewarding, incremental racing loop you can play with a single thumb, in the sa
 
 ## Status
 
-**Sample, version 8.22 (test build).** v7.x has passed robot races only so far; it has not had full human testing. The sample is playable and changes often, so small things still move between versions. It now has a campaign, "Road to the Big Top," with six towns. Steering with road help off is still being tuned. The real game build is not started yet. See the [changelog](CHANGELOG.md) for what changed in each version. Only Chromium has been checked for v5.31 and later, so Firefox and WebKit are unverified.
+**Sample, version 8.22 (test build).** The sample is playable and changes often, so small things still move between versions. It has a campaign, "Road to the Big Top," with seven towns, 28 races and duels, a Trophy Shelf and rival files with your best duel time. Free play adds a Daily Dash goal and a ghost car of your best lap. Since v8.21, races start at a picture size your device can hold and sharpen once frames stay smooth. Known issue: at full screen on a slower laptop, about 1 frame in 100 still drops to 20 to 30 FPS on Orchard Ring; lighter edge smoothing is being tested next. Steering with road help off is still being tuned. The real game build is not started yet. See the [changelog](CHANGELOG.md) for what changed in each version. Each release is load-checked in Chromium, Firefox and WebKit; speed is measured on real devices with the [speed tester](https://lfcfoundry.github.io/thumb-circuit/speed-test/).
 
 ## Docs
 
@@ -57,11 +57,13 @@ A rewarding, incremental racing loop you can play with a single thumb, in the sa
 - [Design doc](docs/DESIGN.md): every decision so far, the plan and open questions.
 - [Decisions log](docs/DECISIONS-2026.11.09.md): owner decisions from the sample, in order.
 - [Changelog](CHANGELOG.md): one plain line per version.
+- [Speed tester](speed-test/): measures how smoothly the game runs on your device. Nothing is sent anywhere.
+- [Notes for helpers](CODEX-2026.11.29.md): open work, test tools and rules for anyone helping on this repo.
 - [Throwaway palette sample](docs/art/palette-sample-throwaway.png): three color moods as a rough mockup, not final art.
 
 ## Not built yet
 
-Pit and repair crews, last-corner replay, sponsors and regions, track unlock rules, a copy-paste save code, sound (none is planned), and a hidden speed report and error log.
+Pit and repair crews, last-corner replay, sponsors and regions, track unlock rules, a copy-paste save code, sound (none is planned), and a hidden speed report and error log inside the game.
 
 ## License
 
