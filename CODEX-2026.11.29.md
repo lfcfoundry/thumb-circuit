@@ -1,6 +1,6 @@
 # Codex notes for Thumb Circuit
 
-Last updated 5:59 PM Detroit (Mon Nov 30). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 1:12 AM Detroit (Thu Dec 3). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
@@ -27,7 +27,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
   - `v8.21.html`: the v8.21 baseline.
   - `v8.20-F2.html` to `v8.20-F8.html`: fix candidates. F3 hides the crash layer, F2 also runs Daily Dash once, F4 is a faster guard, F5 is all of these, F6 is a guard that catches stutter plus a smaller start, F7 is F6 with no crash blur in Firefox (this shipped as v8.21), and F8 is F6 with no crash slow motion at all.
   - `v8.20-fix.html`: an older candidate.
-  - `v8.21-M2.html` (2-sample edge smoothing) and `v8.21-M0.html` (no edge smoothing): the next performance legs. Neither is wired into the tester yet.
+  - `v8.22-M2.html` (2-sample edge smoothing) and `v8.22-M0.html` (no edge smoothing): the next performance legs, wired into tester version 2.15.
 - v8.22 is not in `games/`; it is `play/index.html`.
 
 ## How to run and check
@@ -42,7 +42,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Campaign robot:** `python3 codex/campaign-robot/build.py` writes a test copy of `play/index.html` with the driver to `/tmp/tcw/index.html` (set `TCW` to change the folder). Then run `node codex/campaign-robot/camp.js` (all nodes in the fast no-drawing copy) or `node codex/campaign-robot/drawn.js` (the real drawn game). Driver settings that reached 28 of 28 in the fast copy: `{"nd":1,"of":0.4,"nz":1,"la":0.5,"ed":0.55}`.
 
 ## Open work, in priority order
-1. **Steady GPU cost (performance).** Wire `v8.21-M2.html` and `v8.21-M0.html` into the tester's `CMPV` list next to `../play/` (live v8.22) and `games/v8.21.html`. Load-check that build in the three browsers, then hand the owner ONE Compare versions link. Only the owner's laptop can time it.
+1. **Steady GPU cost (performance).** Tester version 2.15 (2026.12.03) runs live v8.22 against `v8.22-M2.html` (2-sample edge smoothing, passes the picture gate) and `v8.22-M0.html` (none, fails the gate at about 84%), three passes each. Waiting on the owner's laptop run. If M2 is clearly smoother, the story thread builds it as the next version for an owner Ship card.
 2. **Campaign robot on the drawn game.** It reached 28 of 28 nodes in the fast copy, but **0 are confirmed on the real drawn game.** Run `drawn.js` on nodes 0, 7, 15, 19, 23 and 27 and report stars, tries and any difference from the fast copy. Nodes 15 and 27 were won about 1 try in 5. If a duel cannot be won, report the node. The rival speed formula is in the duel personality code at `rivals.push`.
 3. **Daily Dash goals.** Only the Win goal has been driven end to end; check the other 7.
 
