@@ -29,7 +29,7 @@ Reading: no v8.13 -> v8.20 regression on this stretch; full-screen x1.75 is too 
 | v8.21 live, crash slow motion staged | 57.4 (58.6 / 56.3) | 30 | 4.4% (35 of 804) | 1 | 6 | x1.25 |
 | F8 (no crash slow motion), crashes staged | 56.1 (56.9 / 55.3) | 30 | 7.9% (62 of 785) | 1 | 0 | x1.25 |
 
-Reading: v8.21 beats v8.20 in normal play (6.8% vs 10.1%, but its two passes differ by 7 FPS) and clearly with crashes (4.4% vs 13.4%). Crash slow motion in v8.21 costs no more than having none (F8), so the feature stays. Still open: 1% low is 20 to 30 FPS in every leg, a steady GPU cost at full screen. Next lead: lower multisampling (speed-test/games/v8.21-M2.html, 2 samples, passes the picture gate; v8.21-M0.html, none, fails the picture gate at about 84%).
+Reading: v8.21 beats v8.20 in normal play (6.8% vs 10.1%, but its two passes differ by 7 FPS) and clearly with crashes (4.4% vs 13.4%). Crash slow motion in v8.21 costs no more than having none (F8), so the feature stays. Still open: 1% low is 20 to 30 FPS in every leg, a steady GPU cost at full screen. Next lead: lower multisampling (speed-test/games/v8.22-M2.html, 2 samples, passes the picture gate; v8.22-M0.html, none, fails the picture gate at about 84%).
 
 ## Decisions taken from these runs
 - 2026.11.29 10:29 AM: owner tapped "Ship F7", which shipped as v8.21 "smoother start" (PR 120).
