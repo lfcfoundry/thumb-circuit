@@ -6,7 +6,7 @@
 
 [**Play the sample**](https://lfcfoundry.github.io/thumb-circuit/play/) · [**About**](https://lfcfoundry.github.io/thumb-circuit/) · [**Source code**](https://github.com/lfcfoundry/thumb-circuit)
 
-![sample v8.22 test](https://img.shields.io/badge/sample-v8.22%20test-informational) ![MIT](https://img.shields.io/badge/MIT-informational) ![free](https://img.shields.io/badge/free-informational) ![no ads, no accounts](https://img.shields.io/badge/no%20ads%20no%20accounts-informational) ![works offline](https://img.shields.io/badge/works%20offline-informational) ![no sound](https://img.shields.io/badge/no%20sound-informational)
+![sample v8.23 test](https://img.shields.io/badge/sample-v8.23%20test-informational) ![MIT](https://img.shields.io/badge/MIT-informational) ![free](https://img.shields.io/badge/free-informational) ![no ads, no accounts](https://img.shields.io/badge/no%20ads%20no%20accounts-informational) ![works offline](https://img.shields.io/badge/works%20offline-informational) ![no sound](https://img.shields.io/badge/no%20sound-informational)
 
 </div>
 
@@ -49,7 +49,7 @@ A rewarding, incremental racing loop you can play with a single thumb, in the sa
 
 ## Status
 
-**Sample, version 8.22 (test build).** The sample is playable and changes often, so small things still move between versions. It has a campaign, "Road to the Big Top," with seven towns, 28 races and duels, a Trophy Shelf and rival files with your best duel time. Free play adds a Daily Dash goal and a ghost car of your best lap. Since v8.21, races start at a picture size your device can hold and sharpen once frames stay smooth. Known issue: at full screen on a slower laptop, about 1 frame in 100 still drops to 20 to 30 FPS on Orchard Ring; lighter edge smoothing is being tested next. Steering with road help off is still being tuned. The real game build is not started yet. See the [changelog](CHANGELOG.md) for what changed in each version. Each release is load-checked in Chromium, Firefox and WebKit; speed is measured on real devices with the [speed tester](https://lfcfoundry.github.io/thumb-circuit/speed-test/).
+**Sample, version 8.23 (test build).** The sample is playable and changes often, so small things still move between versions. It has a campaign, "Road to the Big Top," with seven towns, 28 races and duels, a Trophy Shelf and rival files with your best duel time. Free play adds a Daily Dash goal and a ghost car of your best lap. Since v8.21, races start at a picture size your device can hold and sharpen once frames stay smooth. Known issue: at full screen on a slower laptop, about 1 frame in 100 still drops to 20 to 30 FPS on Orchard Ring; lighter edge smoothing is being tested next. Steering with road help off is still being tuned. The real game build is not started yet. See the [changelog](CHANGELOG.md) for what changed in each version. Each release is load-checked in Chromium, Firefox and WebKit; speed is measured on real devices with the [speed tester](https://lfcfoundry.github.io/thumb-circuit/speed-test/).
 
 ## Docs
 

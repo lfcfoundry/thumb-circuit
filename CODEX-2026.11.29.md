@@ -1,13 +1,13 @@
 # Codex notes for Thumb Circuit
 
-Last updated 1:12 AM Detroit (Thu Dec 3). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 1:14 AM Detroit (Thu Dec 3). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
 ## What this is
 Thumb Circuit is an original top-down racing game for all ages: one-thumb portrait play, a cozy toy look, and no sounds. The whole game is one HTML file, about 700 KB. It has a story campaign called "Road to the Big Top" (towns, 28 nodes, rival duels), a Trophy Shelf, rival files, Daily Dash, medals, a ghost car and more. It is published with GitHub Pages:
-- `play/index.html` is the game, live at https://lfcfoundry.github.io/thumb-circuit/play/. **Live version: v8.22 "Best duel time"** (PR 123, sha256 starts `5dc7e5078be738e6`).
-- `speed-test/index.html` is the speed tester, live at https://lfcfoundry.github.io/thumb-circuit/speed-test/. **Live: tester version 2.14** (PR 121). It loads game copies from `speed-test/games/` (or `../play/`) into a frame, adds timing hooks to its own in-memory copy, drives a race with a hard computer driver and reports FPS. Its status bar always shows a live counter: FPS, lowest 1% FPS and frame time.
+- `play/index.html` is the game, live at https://lfcfoundry.github.io/thumb-circuit/play/. **Live version: v8.23** (corrected Time of day setting text; sha256 starts `f152c41daab8504f`). v8.22 added Best duel time.
+- `speed-test/index.html` is the speed tester, live at https://lfcfoundry.github.io/thumb-circuit/speed-test/. **Live: tester version 2.15** (PR 128). It loads game copies from `speed-test/games/` (or `../play/`) into a frame, adds timing hooks to its own in-memory copy, drives a race with a hard computer driver and reports FPS. Its status bar always shows a live counter: FPS, lowest 1% FPS and frame time.
 - `index.html` is the landing page. `README.md`, `CHANGELOG.md` (one plain line per version) and `docs/` hold design notes and decisions.
 
 ## Current state (2026.11.30)
@@ -59,7 +59,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Crash slow motion** (`fpGo`, `fp`, layer `#fpl`): the layer must be hidden between crashes and must never fire during the countdown.
 - **Duel rewards** (`tourEnd()`): stars only go up. The cup, car reward and loss counter apply once, on the first win. Best duel time (v8.22, save field `tour.bt`) is only set on a win and never gets worse.
 - **Menus:** Trophy Shelf, Rival file, "Race him again", and the 320x568 narrow layout.
-- **Settings text:** the Time of day setting says "Big Top Overnight is the one track that slides from day into night", but the changelog says Big Top Overnight became steady night when The Suburbs arrived. One of the two is stale. Check the game and fix the text, which is a visible change, so it needs an owner card.
+- **Settings text:** fixed in v8.23 (2026.12.03). Check other settings text against the changelog the same way.
 - **Saves:** old saves without `rsd` or `tour.bt` must load cleanly.
 - **Tester:** in `speed-test/index.html`, look at `cmp()`, `CMPV` and `CRASH`. A bug would be a staged leg recording 0 crashes on a real device, or a leg compared against the wrong baseline.
 
@@ -68,6 +68,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - 2026.11.29 10:29 AM: the owner tapped "Ship F7", which shipped as v8.21 "smoother start".
 - 2026.11.29, from run 2: keep crash slow motion, because it costs nothing measurable in v8.21.
 - 2026.11.30 8:11 AM: the owner tapped "Ship v8.22 now" for Best duel time.
+- 2026.12.03 1:13 AM: the owner tapped "Ship v8.23" for the corrected Time of day text.
 - 2026.11.30 evening: the README and landing page were brought up to v8.22 (nine tracks, seven towns, newer features, the known full-screen issue stated plainly). Screenshots were retaken from the live v8.22 at 390 by 844 in Chromium: title, Banana Beach, The Suburbs, Big Top Overnight, campaign, garage, upgrades and drivers. The old v8.01 shots were removed.
 
 ## Known traps
