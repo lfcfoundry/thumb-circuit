@@ -34,3 +34,15 @@ Reading: v8.21 beats v8.20 in normal play (6.8% vs 10.1%, but its two passes dif
 ## Decisions taken from these runs
 - 2026.11.29 10:29 AM: owner tapped "Ship F7", which shipped as v8.21 "smoother start" (PR 120).
 - 2026.11.30 8:11 AM: owner tapped "Ship v8.22 now" for Best duel time, which shipped as PR 123 and is live.
+
+
+## Run 3: tester version 2.15, 2026.12.03 6:36 PM Detroit
+Laptop, Firefox 162, window 1536x960 at 1.25x (full screen), 60 Hz, Radeon R9 200. Orchard Ring, hard driver, 7 s per leg, three passes.
+
+| Leg | FPS (per pass) | 1% low | Slowest | Over 25 ms |
+|---|---|---|---|---|
+| live game v8.23, guard on | 59.7 (59.4 / 59.7 / 60.0) | 60.0 | 83.3 ms | 2 of 1254 |
+| v8.22 M2 (2-sample edges), guard on | 60.0 (60.0 / 60.0 / 60.0) | 60.0 | 16.7 ms | 0 of 1260 |
+| v8.22 M0 (no edge smoothing), guard on | 60.0 (60.1 / 60.0 / 60.0) | 60.0 | 16.7 ms | 0 of 1261 |
+
+Picture size stayed x1.25 throughout. Reading: no real difference. Decision: the owner tapped "Keep current edges".

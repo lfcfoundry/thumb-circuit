@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>Thumb Circuit sample page v8.23</title>
+<title>Thumb Circuit sample page v8.24</title>
 <style>
 html,body{margin:0;height:100%;background:#5a3d30;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:ui-rounded,"Trebuchet MS",Verdana,sans-serif;color:#4a3228}
 #wrap{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -272,7 +272,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 <div class="trow2"><button class="tb" id="bHow" type="button">How to play</button><button class="tb" id="bDrv" type="button">Drivers</button><button class="tb" id="bStk" type="button">Stickers</button><button class="tb" id="bSet" type="button">Settings</button></div>
 <div class="lvrow" id="lvRow"></div>
 <p class="best" id="best"></p>
-<p class="legal">Sample v8.23 &middot; Forged by LFC Foundry &middot; MIT License</p>
+<p class="legal">Sample v8.24 &middot; Forged by LFC Foundry &middot; MIT License</p>
 </div>
 </div>
 <div id="panel" style="display:none"><div class="card"><button id="cx" type="button" aria-label="Close">X</button>
@@ -3997,7 +3997,7 @@ function report(){
  var a=Array.prototype.slice.call(frames,0,nf).sort(function(x,y){return x-y}),n=a.length,sum=0;for(var i=0;i<n;i++)sum+=a[i];
  var avg=n?sum/n:0,p95=n?a[Math.floor(n*0.95)]:0,worst=n?a[n-1]:0,fps=avg?1000/avg:0;
  var verdict=fps>=55?'smooth (about 60 FPS)':(fps>=40?'ok, some drops':'choppy');
- var t=['Thumb Circuit sample v8.23 results',
+ var t=['Thumb Circuit sample v8.24 results',
  'Car: '+opt.car+' (paint '+meCol(opt.car).join(' / ')+'), driver: '+pName()+', upgrades engine '+lv('eng')+' tires '+lv('tir')+' turbo '+lv('tur')+' body '+lv('bod')+', wallet '+wallet()+', level '+lvl()+' ('+(save.xp||0)+' XP, +'+xpGain+' this race, rivals x'+rivK().toFixed(2)+'), rivals: '+rivals.map(function(r){return r.pers.name+' ('+r.kind+')'}).join(', '),
  'Turns cost speed '+(opt.scr?'on':'off')+', Bouncy edges '+(opt.bnc?'on':'off')+', Rivals: '+(DIFN[opt.dif]||'Normal')+' (rewards x'+(DIFM[opt.dif]||1)+' for a top 3 finish, bonus coins this race '+difB+'), '+'Steering: '+(opt.steer===1?'1 slide thumb':'2 drag a target')+', thumb reach '+['short','medium','long'][opt.sens|0]+', road help '+(opt.assist?'on':'off (coins and fans x1.5)'),
  'Track: '+TRACKS[curTrk].n+', view: '+(opt.view?'tilted':'top-down')+', time of day: '+TOD[opt.tod].n,
@@ -4093,7 +4093,7 @@ function ddOn(){return !!(!demo&&tour<0&&!window.__gateRun)}
 function ddTag(t){var e=DD.el||(DD.el=document.getElementById('ddTag'));if(!e)return;if(DD.tx!==t){DD.tx=t;e.textContent=t;e.style.display=t?'block':'none'}}
 function ddReset(){DD.msg='';DD.ok=0;DD.i=ddIdx();DD.dn=ddDone()?1:0;DD.w=-1;ddTag(ddOn()?(ddDone()?'':'TODAY: '+DDL[ddIdx()][0]):'')}
 function ddShow(){if(st!=='run')return;var w=(DD.dn===0&&!finished&&ddOn())?1:0;if(w!==DD.w){DD.w=w;ddTag(w?'TODAY: '+DDL[DD.i][0]:'')}}function ddEval(pl){DD.msg='';DD.ok=0;if(!ddOn()||ddDone())return 0;if(!DDL[ddIdx()][1](pl))return 0;save.dd={d:ddDay(),ok:1};save.ddn=(save.ddn|0)+1;DD.ok=1;DD.msg='Daily Dash done: '+DDL[ddIdx()][0]+'! +40 coins';ddTag('');return 40}
-var MEDN=['','Gold','Silver','Bronze'],medNew=0;function medalOf(k){return (save.med&&save.med[k])||0}function medalSet(pl){medNew=0;if(demo||pl<1||pl>3)return;save.med=save.med||{};var o=save.med[opt.trk]||9;if(pl<o){save.med[opt.trk]=pl;medNew=pl}}function medalEl(k){var m=medalOf(k);if(!m)return null;var e=document.createElement('span');e.className='medc m'+m;e.textContent=MEDN[m];e.title=MEDN[m]+' medal';return e}function medalCount(){var c=[0,0,0,0];for(var k in (save.med||{}))c[save.med[k]]++;return c}function bestLine(){document.getElementById('best').textContent=TRACKS[opt.trk].n+'   '+(save[BK[opt.trk]]?('Best '+save[BK[opt.trk]].toFixed(1)+' s   Wins '+(save.wins||0)+'   Races '+(save.races||0)+(medalOf(opt.trk)?'   Medal '+MEDN[medalOf(opt.trk)]:'')):'No best time yet. Go set one!')+'   Coins '+wallet();lvBar(document.getElementById('lvRow'))}
+var MEDN=['','Gold','Silver','Bronze'],medNew=0;function medalOf(k){return (save.med&&save.med[k])||0}function medalSet(pl){medNew=0;if(demo||pl<1||pl>3)return;save.med=save.med||{};var o=save.med[opt.trk]||9;if(pl<o){save.med[opt.trk]=pl;medNew=pl;save.pod=save.pod||{};save.pod[opt.trk]={c:opt.car,p:pl}}}function medalEl(k){var m=medalOf(k);if(!m)return null;var e=document.createElement('span');e.className='medc m'+m;e.textContent=MEDN[m];e.title=MEDN[m]+' medal. Tap for the podium photo.';e.tabIndex=0;e.setAttribute('role','button');e.style.cursor='pointer';e.addEventListener('click',function(){podium(k)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();podium(k)}});return e}function medalCount(){var c=[0,0,0,0];for(var k in (save.med||{}))c[save.med[k]]++;return c}function bestLine(){document.getElementById('best').textContent=TRACKS[opt.trk].n+'   '+(save[BK[opt.trk]]?('Best '+save[BK[opt.trk]].toFixed(1)+' s   Wins '+(save.wins||0)+'   Races '+(save.races||0)+(medalOf(opt.trk)?'   Medal '+MEDN[medalOf(opt.trk)]:'')):'No best time yet. Go set one!')+'   Coins '+wallet();lvBar(document.getElementById('lvRow'))}
 els.warm=document.getElementById('warm');els.race=document.getElementById('bRace');
 els.race.addEventListener('click',startRace);
 document.getElementById('bGar').addEventListener('click',function(){openCard('garage')});
@@ -4849,6 +4849,12 @@ var EPIL=[['f','The star car is home, {you}, and the whole Fruit Circus is cheer
 function scFace(w,px){return w==='f'?fancyEl(px):w==='m'?(save.pf?pFaceEl(save.pf,px):faceEl(opt.drv,px)):faceEl(w,px)}
 function scLines(L,host){L.forEach(function(p){var d=el('div','itl');d.appendChild(scFace(p[0],52));d.appendChild(el('div','itb',stx(p[1])));host.appendChild(d)})}
 function scBit(k,tw){var b=1<<tw;if((save[k]|0)&b)return false;save[k]=(save[k]|0)|b;store();return true}
+function podium(k){var m=medalOf(k);if(!m)return;var P=(save.pod&&save.pod[k])||{c:opt.car,p:m},S2=Math.min(3,window.devicePixelRatio||1),w=240,h=150,c=document.createElement('canvas'),g;c.width=w*S2;c.height=h*S2;c.style.width='100%';c.style.maxWidth=w+'px';c.style.borderRadius='12px';c.style.display='block';c.style.margin='0 auto 8px';g=c.getContext('2d');g.scale(S2,S2);
+ var sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#8fd0f0');sk.addColorStop(1,'#fff1c4');g.fillStyle=sk;g.fillRect(0,0,w,h);
+ var st=[[1,80,70,'#ffd84a'],[0,52,52,'#dfe3ea'],[2,52,36,'#e0a468']],i,pl=m;
+ for(var ii=0;ii<3;ii++){i=[1,2,0][ii];var q=st[i],x=i===0?85:(i===1?15:155),pos=i===0?1:(i===1?2:3);var y=h-q[2]-6;g.fillStyle=q[3];g.strokeStyle='#4a3a28';g.lineWidth=3;g.fillRect(x,y,70,q[2]);g.strokeRect(x,y,70,q[2]);g.fillStyle='#4a3228';g.font='bold 22px sans-serif';g.textAlign='center';g.fillText(String(pos),x+35,y+30);
+  if(pos===pl){try{var im=carImg(P.c||opt.car,0,1);if(im)g.drawImage(im,x-1,y-62,72,72)}catch(e){}}}
+ sceneShow('Podium: '+TRACKS[k].n,[['m',MEDN[pl]+' medal'+(save[BK[k]]?', best time '+save[BK[k]].toFixed(1)+' s':'')+(pl===1?'. Top of the podium!':'. Beat it to climb the podium.')]],'Back');var cd=document.querySelector('#pk .pkc');if(cd&&cd.children.length>1)cd.insertBefore(c,cd.children[1])}
 function sceneShow(title,L,btn){var o=el('div'),cd=el('div','pkc itc');o.id='pk';o.appendChild(cd);cd.appendChild(el('h2','',title));scLines(L,cd);var b=el('button','pkg',btn||'Continue');b.type='button';b.addEventListener('click',function(){pkClose()});cd.appendChild(b);document.body.appendChild(o)}
 function rivalIntro(tw){if(!RIVI[tw])return;scBit('tsc',tw);sceneShow(TOWNS[tw].n+': meet '+TOWNS[tw].duel[1],RIVI[tw],'To the start line!')}
 function tscCheck(at){var tw=at>>2;if(at<28&&at%4===0&&tw>0&&!pkSkip()&&scBit('tsc',tw))setTimeout(function(){rivalIntro(tw)},250)}
