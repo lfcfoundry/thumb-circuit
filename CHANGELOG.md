@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.24
+- Tap a Gold, Silver or Bronze medal on the Tracks list to see a podium photo with your car on the step you finished.
+
 ## v8.23
 - The Time of day setting now says that Big Top Overnight is night the whole race and The Suburbs drift from dusk toward night.
 

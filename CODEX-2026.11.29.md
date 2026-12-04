@@ -1,16 +1,16 @@
 # Codex notes for Thumb Circuit
 
-Last updated 1:14 AM Detroit (Thu Dec 3). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 7:58 PM Detroit (Thu Dec 3). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
 ## What this is
 Thumb Circuit is an original top-down racing game for all ages: one-thumb portrait play, a cozy toy look, and no sounds. The whole game is one HTML file, about 700 KB. It has a story campaign called "Road to the Big Top" (towns, 28 nodes, rival duels), a Trophy Shelf, rival files, Daily Dash, medals, a ghost car and more. It is published with GitHub Pages:
-- `play/index.html` is the game, live at https://lfcfoundry.github.io/thumb-circuit/play/. **Live version: v8.23** (corrected Time of day setting text; sha256 starts `f152c41daab8504f`). v8.22 added Best duel time.
+- `play/index.html` is the game, live at https://lfcfoundry.github.io/thumb-circuit/play/. **Live version: v8.24** (Podium photo: tap a medal on the Tracks list; sha256 starts `89b2ab802e948229`). v8.23 corrected the Time of day text; v8.22 added Best duel time.
 - `speed-test/index.html` is the speed tester, live at https://lfcfoundry.github.io/thumb-circuit/speed-test/. **Live: tester version 2.15** (PR 128). It loads game copies from `speed-test/games/` (or `../play/`) into a frame, adds timing hooks to its own in-memory copy, drives a race with a hard computer driver and reports FPS. Its status bar always shows a live counter: FPS, lowest 1% FPS and frame time.
 - `index.html` is the landing page. `README.md`, `CHANGELOG.md` (one plain line per version) and `docs/` hold design notes and decisions.
 
-## Current state (2026.11.30)
+## Current state (2026.12.03)
 - No open PRs, no open owner cards, nothing running.
 - **The slowdown is mostly fixed.** v8.21 (live since 2026.11.29) starts races at a smaller picture size, its speed guard reacts to stutter, and it skips the crash blur in Firefox. On the owner's laptop it had 4.4 to 6.8% slow frames, against 10 to 19% on v8.20.
 - **Still open:** even v8.21 drops to 20 to 30 FPS for its worst 1% of frames at full screen on Orchard Ring. That is the next performance job (see "Performance leads").
@@ -28,7 +28,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
   - `v8.20-F2.html` to `v8.20-F8.html`: fix candidates. F3 hides the crash layer, F2 also runs Daily Dash once, F4 is a faster guard, F5 is all of these, F6 is a guard that catches stutter plus a smaller start, F7 is F6 with no crash blur in Firefox (this shipped as v8.21), and F8 is F6 with no crash slow motion at all.
   - `v8.20-fix.html`: an older candidate.
   - `v8.22-M2.html` (2-sample edge smoothing) and `v8.22-M0.html` (no edge smoothing): the next performance legs, wired into tester version 2.15.
-- v8.22 is not in `games/`; it is `play/index.html`.
+- The live version is not in `games/`; it is `play/index.html`.
 
 ## How to run and check
 - There is no build step. Serve the repo root with `python3 -m http.server 8811` and open `/play/` or `/speed-test/`.
@@ -42,7 +42,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Campaign robot:** `python3 codex/campaign-robot/build.py` writes a test copy of `play/index.html` with the driver to `/tmp/tcw/index.html` (set `TCW` to change the folder). Then run `node codex/campaign-robot/camp.js` (all nodes in the fast no-drawing copy) or `node codex/campaign-robot/drawn.js` (the real drawn game). Driver settings that reached 28 of 28 in the fast copy: `{"nd":1,"of":0.4,"nz":1,"la":0.5,"ed":0.55}`.
 
 ## Open work, in priority order
-1. **Steady GPU cost (performance).** Tester version 2.15 (2026.12.03) runs live v8.22 against `v8.22-M2.html` (2-sample edge smoothing, passes the picture gate) and `v8.22-M0.html` (none, fails the gate at about 84%), three passes each. Waiting on the owner's laptop run. If M2 is clearly smoother, the story thread builds it as the next version for an owner Ship card.
+1. **Steady GPU cost (performance): settled for now.** The owner's tester 2.15 run (2026.12.03, laptop Firefox 162, full screen) held 60 FPS with a 60 FPS 1% low on live v8.23, M2 and M0 alike (live: 2 of 1254 frames over 25 ms; M2 and M0: 0). The owner chose to keep the current edges. Only reopen if a new owner run shows a drop. See `codex/owner-runs/OWNER-RUNS-2026.11.29.md`.
 2. **Campaign robot on the drawn game.** It reached 28 of 28 nodes in the fast copy, but **0 are confirmed on the real drawn game.** Run `drawn.js` on nodes 0, 7, 15, 19, 23 and 27 and report stars, tries and any difference from the fast copy. Nodes 15 and 27 were won about 1 try in 5. If a duel cannot be won, report the node. The rival speed formula is in the duel personality code at `rivals.push`.
 3. **Daily Dash goals.** Only the Win goal has been driven end to end; check the other 7.
 
@@ -61,6 +61,8 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Menus:** Trophy Shelf, Rival file, "Race him again", and the 320x568 narrow layout.
 - **Settings text:** fixed in v8.23 (2026.12.03). Check other settings text against the changelog the same way.
 - **Saves:** old saves without `rsd` or `tour.bt` must load cleanly.
+- **Podium photo (v8.24):** gold step must be tallest and in front; check 320 px width, all three medals, and tracks with no medal.
+- **Picture gate script:** `codex/tools/gate8.js` hard-codes `/root/browsers/...`; if the browsers live elsewhere, change that path. Firefox needs `QA_NODE_MODULES` with a `puppeteer` entry pointing at puppeteer-core, and runs under `xvfb-run`. WebKitGTK reads about 99.3% on identical files, so run a same-file control.
 - **Tester:** in `speed-test/index.html`, look at `cmp()`, `CMPV` and `CRASH`. A bug would be a staged leg recording 0 crashes on a real device, or a leg compared against the wrong baseline.
 
 ## Decisions on record
@@ -69,6 +71,8 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - 2026.11.29, from run 2: keep crash slow motion, because it costs nothing measurable in v8.21.
 - 2026.11.30 8:11 AM: the owner tapped "Ship v8.22 now" for Best duel time.
 - 2026.12.03 1:13 AM: the owner tapped "Ship v8.23" for the corrected Time of day text.
+- 2026.12.03 6:38 PM: after tester 2.15, the owner tapped "Keep current edges" (no M2 or M0).
+- 2026.12.03 7:57 PM: the owner said "ship" for v8.24 Podium photo (third build: steps side by side, gold tallest and drawn last).
 - 2026.11.30 evening: the README and landing page were brought up to v8.22 (nine tracks, seven towns, newer features, the known full-screen issue stated plainly). Screenshots were retaken from the live v8.22 at 390 by 844 in Chromium: title, Banana Beach, The Suburbs, Big Top Overnight, campaign, garage, upgrades and drivers. The old v8.01 shots were removed.
 
 ## Known traps
