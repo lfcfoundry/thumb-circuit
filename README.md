@@ -6,7 +6,7 @@
 
 [**Play the sample**](https://lfcfoundry.github.io/thumb-circuit/play/) · [**About**](https://lfcfoundry.github.io/thumb-circuit/) · [**Source code**](https://github.com/lfcfoundry/thumb-circuit)
 
-![sample v8.24 test](https://img.shields.io/badge/sample-v8.24%20test-informational) ![MIT](https://img.shields.io/badge/MIT-informational) ![free](https://img.shields.io/badge/free-informational) ![no ads, no accounts](https://img.shields.io/badge/no%20ads%20no%20accounts-informational) ![works offline](https://img.shields.io/badge/works%20offline-informational) ![no sound](https://img.shields.io/badge/no%20sound-informational)
+![sample v8.24 test](https://img.shields.io/badge/sample-v8.25%20test-informational) ![MIT](https://img.shields.io/badge/MIT-informational) ![free](https://img.shields.io/badge/free-informational) ![no ads, no accounts](https://img.shields.io/badge/no%20ads%20no%20accounts-informational) ![works offline](https://img.shields.io/badge/works%20offline-informational) ![no sound](https://img.shields.io/badge/no%20sound-informational)
 
 </div>
 

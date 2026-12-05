@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.25
+- The Trophy Shelf has a Rematch records page: each rival you have beaten, your best duel time, your stars and a Race again button.
+
 ## v8.24
 - Tap a Gold, Silver or Bronze medal on the Tracks list to see a podium photo with your car on the step you finished.
 
