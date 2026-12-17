@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.29
+- Faster 3D view in every browser, about 12 to 20%: the shadow map is drawn at half its old size. Shadow edges are a little softer.
+
 ## v8.28
 - Trees and bushes in the 3D view stand still instead of swaying. By day, the shadows of trees, houses, fences, stands and other things that never move are drawn once and reused, so each frame only draws shadows for cars, people and other moving things. The shadows look the same.
 
