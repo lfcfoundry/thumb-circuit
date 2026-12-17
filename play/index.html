@@ -2953,10 +2953,8 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
   gl.bindRenderbuffer(gl.RENDERBUFFER,db);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,ms,gl.DEPTH_COMPONENT16,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,db);
   fb.ms={f:f,rb:rb,db:db,w:W,h:H,samples:ms};gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
  // ---- meshes from the same parametric parts the sprite baker uses ----
- // v8.27: each model also gets a lighter copy, about a quarter of the triangles, used only for the shadow mask. Shadows are blurred,
- // so the lighter copy draws the same soft shadow while the shadow passes (two by day, up to four at night) cost far less
- function mGeo(parts,lampMat,tailMat,allFlag,dv){var V=[],C=[],I=[],base=0;
-  parts.forEach(function(pt){var nu=pt.nu||14,nv=pt.nv||18;if(dv>1){nu=nu>6?Math.ceil(nu/dv):nu;nv=nv>6?Math.ceil(nv/dv):nv}var pts=[],i,j,cx=0,cy=0,cz=0,n=(nu+1)*(nv+1);
+ function addMesh(name,parts,lampMat,tailMat,allFlag){if(meshes[name])gl.deleteVertexArray(meshes[name].vao);var V=[],C=[],I=[],base=0;
+  parts.forEach(function(pt){var nu=pt.nu||14,nv=pt.nv||18,pts=[],i,j,cx=0,cy=0,cz=0,n=(nu+1)*(nv+1);
    for(i=0;i<=nu;i++)for(j=0;j<=nv;j++){var q=pt.fn(i/nu,j/nv);pts.push(q);cx+=q[0];cy+=q[1];cz+=q[2]}cx/=n;cy/=n;cz/=n;
    var st=pt.material.stops,s0=st[0],s1=st[Math.floor(st.length/2)],s2=st[st.length-1],flag=allFlag||(pt.material===lampMat?2:(pt.material===tailMat?1:0)),nor=[];
    function at(i,j){return pts[Math.max(0,Math.min(nu,i))*(nv+1)+Math.max(0,Math.min(nv,j))]}
@@ -2970,16 +2968,12 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
    base+=n});
   var nvt=V.length/6,buf=new ArrayBuffer(nvt*36),f32=new Float32Array(buf),u8=new Uint8Array(buf);
   for(var k=0;k<nvt;k++){for(var m=0;m<6;m++)f32[k*9+m]=V[k*6+m];for(m=0;m<12;m++)u8[k*36+24+m]=C[k*12+m]}
-return {buf:buf,I:I,nvt:nvt}}
- function mVao(g,inb){var vao=gl.createVertexArray();gl.bindVertexArray(vao);var vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,g.buf,gl.STATIC_DRAW);
+  var vao=gl.createVertexArray();gl.bindVertexArray(vao);var vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,buf,gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,36,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,36,12);
   gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.UNSIGNED_BYTE,true,36,24);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,3,gl.UNSIGNED_BYTE,true,36,27);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,3,gl.UNSIGNED_BYTE,true,36,30);gl.enableVertexAttribArray(5);gl.vertexAttribPointer(5,1,gl.UNSIGNED_BYTE,false,36,33);
-  gl.bindBuffer(gl.ARRAY_BUFFER,inb);for(var a=0;a<8;a++){gl.enableVertexAttribArray(6+a);gl.vertexAttribPointer(6+a,4,gl.FLOAT,false,128,a*16);gl.vertexAttribDivisor(6+a,1)}
-  var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);var big=g.nvt>65535;gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(g.I):new Uint16Array(g.I),gl.STATIC_DRAW);gl.bindVertexArray(null);return {vao:vao,n:g.I.length,type:big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}
- function addMesh(name,parts,lampMat,tailMat,allFlag){if(meshes[name]){gl.deleteVertexArray(meshes[name].vao);if(meshes[name].svao)gl.deleteVertexArray(meshes[name].svao)}
-  var inb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inb);gl.bufferData(gl.ARRAY_BUFFER,128*16,gl.DYNAMIC_DRAW);
-  var g=mVao(mGeo(parts,lampMat,tailMat,allFlag,1),inb),gs=mVao(mGeo(parts,lampMat,tailMat,allFlag,2),inb);
-  if(meshes[name]){var om=meshes[name];gl.deleteBuffer(om.inb);var oi=ML.indexOf(om);if(oi>=0)ML.splice(oi,1)}meshes[name]={vao:g.vao,svao:gs.vao,sn:gs.n,stype:gs.type,inb:inb,cap:16,n:g.n,type:g.type,tris:g.n/3,list:[],cnt:0,nsil:0};ML.push(meshes[name])}
+  var inb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inb);gl.bufferData(gl.ARRAY_BUFFER,128*16,gl.DYNAMIC_DRAW);for(var a=0;a<8;a++){gl.enableVertexAttribArray(6+a);gl.vertexAttribPointer(6+a,4,gl.FLOAT,false,128,a*16);gl.vertexAttribDivisor(6+a,1)}
+   var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);var big=nvt>65535;gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(I):new Uint16Array(I),gl.STATIC_DRAW);gl.bindVertexArray(null);
+  if(meshes[name]){var om=meshes[name];gl.deleteBuffer(om.inb);var oi=ML.indexOf(om);if(oi>=0)ML.splice(oi,1)}meshes[name]={vao:vao,inb:inb,cap:16,n:I.length,type:big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,tris:I.length/3,list:[],cnt:0,nsil:0};ML.push(meshes[name])}
  var ML=[],IF=new Float32Array(32*64);
  // pack every object's values into its model's instance list: 8 vec4 = pos+scale, rot+sway+lean, wheel, offset+pitch, roll+loop, flash+brake+outline+owner, ink+noshadow, silhouette
  function pack(objs){var i,j,m,o;for(i=0;i<ML.length;i++){ML[i].cnt=0;ML[i].nsil=0}
@@ -2990,7 +2984,7 @@ return {buf:buf,I:I,nvt:nvt}}
    IF[b+16]=Math.cos(rl);IF[b+17]=Math.sin(rl);IF[b+18]=Math.cos(la);IF[b+19]=Math.sin(la);IF[b+20]=o.flash||0;IF[b+21]=o.brake||0;IF[b+22]=o.out||0.55;IF[b+23]=o.own===undefined?-1:o.own;
    IF[b+24]=k[0];IF[b+25]=k[1];IF[b+26]=k[2];IF[b+27]=o.nosh?1:0;if(sl){IF[b+28]=sl[0];IF[b+29]=sl[1];IF[b+30]=sl[2];IF[b+31]=1}else{IF[b+28]=0;IF[b+29]=0;IF[b+30]=0;IF[b+31]=0}}
    gl.bindBuffer(gl.ARRAY_BUFFER,m.inb);if(m.cnt>m.cap){m.cap=m.cnt*2;gl.bufferData(gl.ARRAY_BUFFER,m.cap*128,gl.DYNAMIC_DRAW)}gl.bufferSubData(gl.ARRAY_BUFFER,0,IF,0,m.cnt*32)}}
- function drawAll(sil,sh){for(var i=0;i<ML.length;i++){var m=ML[i];if(!m.cnt||(sil&&!m.nsil))continue;if(sh){gl.bindVertexArray(m.svao);gl.drawElementsInstanced(gl.TRIANGLES,m.sn,m.stype,0,m.cnt)}else{gl.bindVertexArray(m.vao);gl.drawElementsInstanced(gl.TRIANGLES,m.n,m.type,0,m.cnt)}}}
+ function drawAll(sil){for(var i=0;i<ML.length;i++){var m=ML[i];if(!m.cnt||(sil&&!m.nsil))continue;gl.bindVertexArray(m.vao);gl.drawElementsInstanced(gl.TRIANGLES,m.n,m.type,0,m.cnt)}}
  function has(name){return !!meshes[name]}
  function setXF(p,o){var u=p.u,c=Math.cos(o.rot||0),s=Math.sin(o.rot||0);gl.uniform3f(u.uPos,o.x,o.y,o.z||0);gl.uniform2f(u.uRot,c,s);gl.uniform1f(u.uScale,o.s||1.5);gl.uniform1f(u.uSway,o.sway||0);gl.uniform1f(u.uLean,o.lean||0);var w=o.wh;if(w){gl.uniform4f(u.uWh,w[0],w[1],w[2],w[3]);gl.uniform3f(u.uOffs,w[4],w[5],w[6])}else{gl.uniform4f(u.uWh,1,0,1,0);gl.uniform3f(u.uOffs,0,0,0)}var rl=o.roll||0;gl.uniform2f(u.uRoll,Math.cos(rl),Math.sin(rl));gl.uniform1f(u.uPitch,o.pitch||0);var la=o.lp||0;gl.uniform2f(u.uLr,Math.cos(la),Math.sin(la))}
  function drawMesh(o){var m=meshes[o.m];if(!m)return;gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.n,m.type,0)}
@@ -3008,8 +3002,8 @@ return {buf:buf,I:I,nvt:nvt}}
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb.m0.f);gl.viewport(0,0,fb.m0.w,fb.m0.h);scis(F,fb.m0.w,fb.m0.h,0.06);gl.colorMask(true,true,true,true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   common(P.sh,F);u=P.sh.u;gl.uniform2f(u.uSunXY,F.sunXY[0],F.sunXY[1]);
   pack(F.objs);
-  if(F.lamps.length===0){gl.uniform4f(u.uCl,0,0,0,0);gl.colorMask(true,false,false,false);gl.uniform3f(u.uSh,0,0,0);drawAll(false,1);gl.colorMask(false,true,false,false);gl.uniform2f(u.uSunXY,F.sunXY[0]*0.14,F.sunXY[1]*0.14);drawAll(false,1)}
-  else for(var li=0;li<F.lamps.length;li+=2){var L=F.lamps[li],L2=F.lamps[li+1]||L,ch=li>>1;gl.colorMask(ch===0,ch===1,ch===2,ch===3);gl.uniform3f(u.uSh,(L.x+L2.x)/2,(L.y+L2.y)/2,L.z);gl.uniform4f(u.uCl,L.x,L.y,L.own===undefined?-1:L.own,1);gl.uniform2f(u.uCd,L.dx,L.dy);drawAll(false,1)}
+  if(F.lamps.length===0){gl.uniform4f(u.uCl,0,0,0,0);gl.colorMask(true,false,false,false);gl.uniform3f(u.uSh,0,0,0);drawAll(false);gl.colorMask(false,true,false,false);gl.uniform2f(u.uSunXY,F.sunXY[0]*0.14,F.sunXY[1]*0.14);drawAll(false)}
+  else for(var li=0;li<F.lamps.length;li+=2){var L=F.lamps[li],L2=F.lamps[li+1]||L,ch=li>>1;gl.colorMask(ch===0,ch===1,ch===2,ch===3);gl.uniform3f(u.uSh,(L.x+L2.x)/2,(L.y+L2.y)/2,L.z);gl.uniform4f(u.uCl,L.x,L.y,L.own===undefined?-1:L.own,1);gl.uniform2f(u.uCd,L.dx,L.dy);drawAll(false)}
   gl.colorMask(true,true,true,true);
   gl.useProgram(P.blur.p);for(var bi=0;bi<2;bi++){var bs=F.soft*(bi?0.45:1);gl.bindFramebuffer(gl.FRAMEBUFFER,fb.m1.f);gl.uniform2f(P.blur.u.uD,bs/LW,0);blit(P.blur,fb.m0.t);gl.bindFramebuffer(gl.FRAMEBUFFER,fb.m0.f);gl.uniform2f(P.blur.u.uD,0,bs/LH);blit(P.blur,fb.m1.t)}
   // 2. scene: ground, then models with depth
