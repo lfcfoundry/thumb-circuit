@@ -2,6 +2,9 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.27
+- Faster 3D view in every browser: shadows are drawn from one side of each model instead of both. The shadows look the same.
+
 ## v8.26
 - Faster in WebKitGTK (GNOME Web and other Linux WebKit browsers): the track picture is copied into the 3D view without a slow read-back each frame. The speed guard now checks about once a second, drops straight to the smallest picture size or to canvas when frames are very slow, and keeps canvas for the next two races before trying the 3D look again at the size it settled on. Nothing about canvas is saved, so a reload starts in 3D.
 
