@@ -94,7 +94,7 @@ body.running header,body.running main{display:none}
 <script>
 (function(){
 'use strict';
-var VER='2.17',VDATE='2026.12.22.2030';
+var VER='v8.35',VDATE='2026.12.22.2045'; // tester version = the game build it ships with; bump both together
 var Q=new URLSearchParams(location.search),GAME=Q.get('game')||'../play/';
 function $(i){return document.getElementById(i)}
 $('ver').firstChild.nodeValue='Tester '+VER;$('vdate').textContent=VDATE;$('v2').textContent='Tester '+VER;
@@ -256,7 +256,7 @@ var HHC="(function(){if(window.__tsHH)return 'ok';var g=window.__tsH&&window.__t
 var HSEG=[{k:'aa',t:'Control (nothing changed)'},{k:'fl',t:'Crash without the colored flash at the screen edges'},{k:'fpl',t:'Crash without the soft frame overlay'},{k:'ng',t:'Ground picture sent to the graphics card every other frame'},{k:'np',t:'No dust, sparks, smoke or boost flames'}];
 var PLAIN=0;
 var CMPV=[['live game, speed guard on as played','../play/',0,0,1],['v8.22 with lighter edge smoothing (M2), guard on','games/v8.22-M2.html',0,0,1],['v8.22 with no edge smoothing (M0), guard on','games/v8.22-M0.html',0,0,1]],CMPS=7;(function(){var l=Q.get('legs');if(l){var k=l.split(',').map(Number);CMPV=CMPV.filter(function(v,i){return k.indexOf(i)>=0})}var c=Q.get('cmp');if(c)CMPV=c.split('|').filter(Boolean).map(function(s){var a=s.split('~');return [a[0],a[1],0,0,a[2]==='0'?0:1]})})();var CMPT=Q.get('trk')||'Orchard Ring',CMPW=Q.get('what')||'';
-// 2.17: in compare mode, say plainly at the top what is being compared, what changed, and which build is running now.
+// v8.35: in compare mode, say plainly at the top what is being compared, what changed, and which build is running now.
 function cmpInfo(){if(!Q.get('cmp'))return;var m=document.querySelector('main .in');if(!m||document.getElementById('cmpInfo'))return;var d=document.createElement('div');d.id='cmpInfo';
  d.style.cssText='margin:0 0 14px;padding:14px 16px;border:3px solid #ffcf4a;border-radius:14px;background:#fff8e0;color:#3a2a18;font-size:17px;line-height:1.4';
  var h=document.createElement('b');h.style.cssText='display:block;font-size:20px;margin-bottom:4px';h.textContent='Comparing '+CMPV.map(function(v){return v[0]}).join(' against ')+' on '+CMPT;d.appendChild(h);

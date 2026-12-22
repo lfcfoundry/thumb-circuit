@@ -6,7 +6,7 @@ Short, plain lines. Each version is one playable sample page in `play/`.
 - Coins, stars and bolts glow softly on the road, and a sparkle glints off them now and then, so they are easier to spot.
 - On the final lap, a checkered flag waves beside the finish line, faster once you finish.
 - Crossing the finish fires confetti cannons from both sides of the line.
-- Speed tester 2.17: when comparing, a box at the top says which builds are being compared, on which track, what is new, and which build is running right now. The version line names the builds too. If results are sent back to the computer that served the page, the page now says so.
+- The speed tester now carries the build's version number (Tester v8.35), so the two always match. When comparing, a box at the top says which builds are being compared, on which track, what is new, and which build is running right now. The version line names the builds too. If results are sent back to the computer that served the page, the page now says so.
 
 ## v8.34
 - Boosting now starts with a burst of rings and sparks, and two glowing trails stream from your taillights while it lasts.
