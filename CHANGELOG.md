@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.30
+- About twice as fast in WebKitGTK with a graphics card (29 to 57 FPS on Orchard Ring): the track picture stays in graphics memory again. Other browsers are unchanged.
+- Speed tester 2.16: can compare any builds, pick the track, and send results back to the computer that served the page.
+
 ## v8.29
 - Faster 3D view in every browser, about 12 to 20%: the shadow map is drawn at half its old size. Shadow edges are a little softer.
 
