@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>Thumb Circuit sample page v8.31</title>
+<title>Thumb Circuit sample page v8.32</title>
 <style>
 html,body{margin:0;height:100%;background:#5a3d30;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:ui-rounded,"Trebuchet MS",Verdana,sans-serif;color:#4a3228}
 #wrap{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -273,7 +273,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 <div class="trow2"><button class="tb" id="bHow" type="button">How to play</button><button class="tb" id="bDrv" type="button">Drivers</button><button class="tb" id="bStk" type="button">Stickers</button><button class="tb" id="bSet" type="button">Settings</button></div>
 <div class="lvrow" id="lvRow"></div>
 <p class="best" id="best"></p>
-<p class="legal">Sample v8.31 &middot; Forged by LFC Foundry &middot; MIT License</p>
+<p class="legal">Sample v8.32 &middot; Forged by LFC Foundry &middot; MIT License</p>
 </div>
 </div>
 <div id="panel" style="display:none"><div class="card"><button id="cx" type="button" aria-label="Close">X</button>
@@ -2947,7 +2947,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ok=false;lost=true});cv.addEventListener('webglcontextrestored',function(){lost=false;restore()});
    ok=true}catch(e){info=String(e.message||e);ok=false}return ok}
  var lost=false,restore=function(){};
- function resize(lw,lh,rs){ // v8.31: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
+ function resize(lw,lh,rs){ // v8.32: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
   LW=lw;LH=lh;RS=rs;W=lw*rs;H=lh*rs;cv.width=W;cv.height=H;
   for(var k in fb){if(fb[k].f)gl.deleteFramebuffer(fb[k].f);if(fb[k].t)gl.deleteTexture(fb[k].t);if(fb[k].rb)gl.deleteRenderbuffer(fb[k].rb);if(fb[k].db)gl.deleteRenderbuffer(fb[k].db)}
   var mk=0.5*Math.min(2,Math.max(1,rs)),mw=Math.round(lw*mk),mh=Math.round(lh*mk);fb.m0=target(mw,mh);fb.m1=target(mw,mh);SC.ok=false;SC.pad=Math.round(Math.min(mw,mh)*0.25);SC.mw=mw;SC.mh=mh;SC.cw=mw+SC.pad*2;SC.ch=mh+SC.pad*2;SC.on=Math.max(SC.cw,SC.ch)<=(gl.getParameter(gl.MAX_TEXTURE_SIZE)||0);if(SC.on){fb.c0=targetRG(SC.cw,SC.ch);fb.c1=targetRG(SC.cw,SC.ch);SC.a=fb.c0;SC.b=fb.c1}fb.scene=target(W,H);var bw=Math.max(8,W>>2),bh=Math.max(8,H>>2);fb.b0=target(bw,bh);fb.b1=target(bw,bh);
@@ -3084,7 +3084,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
  var w=A.WH;w.hatch=[w.hatch[0]*1.08,[w.hatch[1][0]*0.82,w.hatch[1][1]*0.82]].concat(w.hatch.slice(2));w.sedan=[w.sedan[0]*0.94,[w.sedan[1][0]*1.2,w.sedan[1][1]*1.2]].concat(w.sedan.slice(2))})();
 // v8.26: WebKitGTK and WPE copy a graphics-memory 2D canvas into WebGL2 by reading it back first, every frame; a canvas kept in plain memory skips that
 var wkLinux=(function(){var u=navigator.userAgent;return /AppleWebKit/.test(u)&&!/Chrome|Chromium|CriOS|Android|iPhone|iPad|Macintosh/.test(u)&&/Linux|X11|BSD|WPE/.test(u)})();
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.31: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.32: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
 var mini=document.getElementById('mini'),mctx=mini.getContext('2d'),gauge=document.getElementById('gauge'),gctx=gauge.getContext('2d');
 var W=360,VW=360,H=640,SC=3,dpr=1,RW=97,LAPS=2,L=0,WX=null;
 function rw(i){return WX?RW+WX[i]:RW}
@@ -3249,6 +3249,19 @@ function wallBounce(c,Nx,Ny){var vo=c.vx*Nx+c.vy*Ny;if(vo<=0)return 0;if(!opt.bn
 function pplZones(){PPL.length=0;var i,o;if(SHORT.length)for(i=scen.length-1;i>=0;i--)if((scen[i].k===8||scen[i].k===9)&&scDist(scen[i].x,scen[i].y)<170)scen.splice(i,1);for(i=0;i<scen.length;i++){o=scen[i];if(o.k===8)PPL.push([o.x-13,o.y+2,o.x+13,o.y+2,13]);else if(o.k===9)PPL.push([o.x-o.tx*22+o.ox*7,o.y-o.ty*22+o.oy*7,o.x+o.tx*22+o.ox*7,o.y+o.ty*22+o.oy*7,15])}
  var nx=T.nx[0],ny=T.ny[0],tx=-ny,ty=nx;for(i=-1;i<2;i+=2){var cx=T.x[0]+nx*i*(RW+84+34)+tx*30,cy=T.y[0]+ny*i*(RW+84+34)+ty*30;PPL.push([cx-tx*30,cy-ty*30,cx+tx*30,cy+ty*30,26])}}
 function pplHit(c){var hit=false;for(var i=0;i<PPL.length;i++){var z=PPL[i],ax=z[2]-z[0],ay=z[3]-z[1],t=clamp(((c.x-z[0])*ax+(c.y-z[1])*ay)/(ax*ax+ay*ay),0,1),px=z[0]+ax*t,py=z[1]+ay*t,dx=c.x-px,dy=c.y-py,d=Math.hypot(dx,dy),R=z[4]+11;if(d<R){if(d<0.01){dx=1;dy=0;d=1}dx/=d;dy/=d;c.x=px+dx*R;c.y=py+dy*R;wallBounce(c,-dx,-dy);hit=true}}return hit}
+
+// v8.32 Trackside: up to two extra grandstands on the longest straights and sponsor boards along the straights.
+function tsPlace(){var i,j,runs=[],s=-1,ok=function(k){return Math.abs(T.cu[k])<1/1400&&!nearBr(k)};
+ for(i=0;i<N;i++){if(ok(i)){if(s<0)s=i}else if(s>=0){runs.push([s,i-1]);s=-1}}if(s>=0)runs.push([s,N-1]);
+ runs.sort(function(a,b){return (b[1]-b[0])-(a[1]-a[0])});var put=0,used=[];
+ for(j=0;j<runs.length&&put<2;j++){var r=runs[j];if(r[1]-r[0]<46)break;var m=(r[0]+r[1])>>1;if(Math.min(m,N-m)<60)m=r[0]+((r[1]-r[0])*3>>2);if(Math.min(m,N-m)<50)continue;
+  for(var at=0;at<2;at++){var sg=(hash(m*7+at)<0.5?-1:1)*(at?-1:1),lat=rw(m)+150,x=T.x[m]+T.nx[m]*sg*lat,y=T.y[m]+T.ny[m]*sg*lat,fine=riverDist(x,y)>80;
+   for(var k=0;k<N&&fine;k+=3)if(Math.hypot(x-T.x[k],y-T.y[k])<lat-6)fine=0;
+   for(k=0;k<used.length&&fine;k++)if(Math.hypot(x-used[k][0],y-used[k][1])<400)fine=0;
+   if(!fine)continue;scen=scen.filter(function(o){return Math.hypot(o.x-x,o.y-y)>78||o.k===2&&o.hm});scen.push({x:x,y:y,k:11,rot:T.tg[m]+(sg>0?Math.PI/2:-Math.PI/2),v:m,f:0});used.push([x,y]);put++;break}}
+ for(j=0;j<runs.length;j++){var r2=runs[j];if(r2[1]-r2[0]<24)continue;for(i=r2[0]+8;i<=r2[1]-8;i+=26){if(Math.min(i,N-i)<30)continue;var s2=hash(i*13+5)<0.5?-1:1,l2=rw(i)+70,bx=T.x[i]+T.nx[i]*s2*l2,by=T.y[i]+T.ny[i]*s2*l2,cl=1;
+  for(k=0;k<scen.length&&cl;k++){var q=scen[k];if(q.k>=4&&Math.abs(q.x-bx)<40&&Math.abs(q.y-by)<40)cl=0;if(q.k===11&&Math.hypot(q.x-bx,q.y-by)<110)cl=0}
+  if(cl&&riverDist(bx,by)>40)scen.push({x:bx,y:by,k:12,rot:T.tg[i]+(s2>0?Math.PI/2:-Math.PI/2),v:Math.floor(hash(i*3+11)*4),f:0})}}}
 function placeProps(){var i,last=-99;
  for(i=0;i<N;i+=1){if(nearBr(i))continue;var c=T.cu[i],ac=Math.abs(c);
   if(ac>1/520&&i-last>=3&&(i%3===0)){var sg=c>0?-1:1,lat=sg*(rw(i)+94);scen.push({x:T.x[i]+T.nx[i]*lat,y:T.y[i]+T.ny[i]*lat,k:4,v:0,f:0});last=i;
@@ -3256,7 +3269,7 @@ function placeProps(){var i,last=-99;
   if(ac>1/330&&ac>=Math.abs(T.cu[wrapI(i-1)])&&ac>=Math.abs(T.cu[wrapI(i+1)])&&ac>1/230){var sg2=c>0?-1:1,j=wrapI(i-12);for(var q=0;q<2;q++){var jj=wrapI(j-q*3);scen.push({x:T.x[jj]+T.nx[jj]*sg2*(rw(jj)+92),y:T.y[jj]+T.ny[jj]*sg2*(rw(jj)+92),k:7,rot:T.tg[jj],flip:c>0?1:-1,v:0,f:0})}}
   if(ac<1/1200&&i%28===7&&hash(i*3+1)<0.7){var s3=hash(i)<0.5?-1:1;for(var h=0;h<3;h++){var jh=wrapI(i+h);scen.push({x:T.x[jh]+T.nx[jh]*s3*(rw(jh)+98)+h*3,y:T.y[jh]+T.ny[jh]*s3*(rw(jh)+98)+(h%2)*9,k:5,rot:T.tg[jh],v:0,f:0})}var js=wrapI(i+6);scen.push({x:T.x[js]+T.nx[js]*s3*(rw(js)+112),y:T.y[js]+T.ny[js]*s3*(rw(js)+112),k:8,v:i,f:0})}}
  for(i=0;i<N;i++){if(Math.abs(T.cu[i])<1/1200&&i%28===21&&hash(i*5+2)<0.65){var s4=hash(i+7)<0.5?-1:1;scen.push({x:T.x[i]+T.nx[i]*s4*(rw(i)+26),y:T.y[i]+T.ny[i]*s4*(rw(i)+26),k:9,rot:T.tg[i]-Math.PI/2,v:i,f:0,ox:T.nx[i]*s4,oy:T.ny[i]*s4,tx:Math.sin(T.tg[i]),ty:-Math.cos(T.tg[i])})}}
- scen.sort(function(a,b){return a.y-b.y})}
+ tsPlace();scen.sort(function(a,b){return a.y-b.y})}
 var RIV={i:665,pts:[],lake:null,bb:null};
 function buildRiver(){var i=RIV.i,sx=T.x[i],sy=T.y[i],nx=T.nx[i],ny=T.ny[i],tx=-ny,ty=nx,t,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;RIV.pts=[];
  for(t=-1500;t<=440;t+=45){var w=Math.abs(t)<170?0:Math.sin(t*0.006)*70*Math.min(1,(Math.abs(t)-170)/200),px=sx+nx*t+tx*w,py=sy+ny*t+ty*w;RIV.pts.push([px,py]);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
@@ -3433,6 +3446,23 @@ function cldDraw(c){if(!CLD.on||!opt.amb)return;if(!CLD.img){var k=document.crea
   for(var j=0;j<b.length;j++){var gr=g.createRadialGradient(b[j][0],b[j][1],0,b[j][0],b[j][1],b[j][2]);gr.addColorStop(0,'rgba(52,44,58,.5)');gr.addColorStop(1,'rgba(52,44,58,0)');g.fillStyle=gr;g.fillRect(0,0,256,160)}CLD.img=k}
  c.globalAlpha=0.24;for(var i=0;i<3;i++)c.drawImage(CLD.img,CLD.x[i]-384,CLD.y[i]-240,768,480);c.globalAlpha=1}
 
+
+// v8.32 Prince Chimp's blimp drifts over Big Top Overnight. At night its searchlight sweeps the ground. Only for looks (Living weather switch).
+var BLP={cx:0,cy:0,r:0,k:-1};
+function blimpDraw(c){if(TSF!=='z'||!opt.amb||st==='boot')return;if(BLP.k!==SGEN){BLP.k=SGEN;var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(var i=0;i<N;i+=4){x0=Math.min(x0,T.x[i]);x1=Math.max(x1,T.x[i]);y0=Math.min(y0,T.y[i]);y1=Math.max(y1,T.y[i])}BLP.cx=(x0+x1)/2;BLP.cy=(y0+y1)/2;BLP.r=Math.max(260,Math.min(x1-x0,y1-y0)*0.34)}
+ var a=tAll*0.045,bx=BLP.cx+Math.cos(a)*BLP.r,by=BLP.cy+Math.sin(a)*BLP.r*0.75,dir=-Math.sin(a)>=0?1:-1;if(Math.abs(bx-cam.x)>VW/2+260||Math.abs(by-cam.y)>H/2+260)return;
+ var nt=nightAmt()>0.3||TSF==='z';c.save();
+ if(nt){var sw=Math.sin(tAll*0.6)*60,gx=bx+sw,gy=by+150,g=c.createRadialGradient(gx,gy,4,gx,gy,70);g.addColorStop(0,'rgba(255,250,200,.34)');g.addColorStop(1,'rgba(255,250,200,0)');c.globalCompositeOperation='lighter';c.fillStyle=g;c.beginPath();c.ellipse(gx,gy,70,46,0,0,7);c.fill();
+  c.fillStyle='rgba(255,250,210,.10)';c.beginPath();c.moveTo(bx-6,by+16);c.lineTo(gx-56,gy);c.lineTo(gx+56,gy);c.lineTo(bx+6,by+16);c.fill();c.globalCompositeOperation='source-over'}
+ c.fillStyle='rgba(20,10,30,.22)';c.beginPath();c.ellipse(bx+30,by+170,62,20,0,0,7);c.fill();
+ c.translate(bx,by);c.scale(dir,1);c.lineWidth=2.4;c.strokeStyle='#2a1a30';
+ c.fillStyle='#6a3aa0';c.beginPath();c.moveTo(-52,0);c.lineTo(-70,-20);c.lineTo(-60,0);c.lineTo(-70,20);c.closePath();c.fill();c.stroke();
+ var bg=c.createLinearGradient(0,-24,0,24);bg.addColorStop(0,'#e0c4ff');bg.addColorStop(0.5,'#b48af0');bg.addColorStop(1,'#7a4ab8');c.fillStyle=bg;c.beginPath();c.ellipse(0,0,62,24,0,0,7);c.fill();c.stroke();
+ c.fillStyle='#ffd23a';c.fillRect(-40,-8,70,16);c.strokeRect(-40,-8,70,16);c.fillStyle='#4a2a14';c.font='bold 10px sans-serif';c.textAlign='center';c.textBaseline='middle';if(dir<0)c.scale(-1,1);c.fillText('CHIMP AIR',dir<0?5:-5,0.5);if(dir<0)c.scale(-1,1);
+ c.fillStyle='#7a4a2a';c.beginPath();c.arc(46,0,13,0,7);c.fill();c.stroke();c.fillStyle='#e8c090';c.beginPath();c.ellipse(50,3,8,7,0,0,7);c.fill();
+ c.fillStyle='#2a1a10';c.beginPath();c.arc(46,-3,1.8,0,7);c.arc(53,-3,1.8,0,7);c.fill();c.lineWidth=1.6;c.beginPath();c.arc(50,4,3.4,0.2,2.9);c.stroke();
+ c.fillStyle='#ffd23a';c.lineWidth=1.4;c.beginPath();c.moveTo(40,-12);c.lineTo(42,-19);c.lineTo(45,-14);c.lineTo(48,-20);c.lineTo(51,-14);c.lineTo(54,-19);c.lineTo(55,-11);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#4a2a5a';c.fillRect(-12,20,24,8);c.fillStyle=Math.sin(tAll*3)>0?'#ffe88a':'#ff8a6a';c.fillRect(-9,22,4,3);c.fillRect(-2,22,4,3);c.fillRect(5,22,4,3);c.restore()}
 // v8.31 Golden visitor: one per race, floats over the road ahead; drive through it for coins. Rare Mapple (purple) pays double.
 var GLD={on:0,x:0,y:0,t:0,ttl:0,k:'',rare:0,due:0,got:0,out:0},FWK={t:0,n:0};
 function gldKind(){return TSF==='p'?'pine':(TSF==='b'||TSF==='c'?'balloon':'apple')}
@@ -3891,6 +3921,9 @@ function draw(){OPn=0;
   if(G&&o.k>=4&&o.k<=6){(OBQ=ob(),OBQ.m=o.k===4?'tire':(o.k===5?'hay':'cone'),OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=o.k===5?o.rot:0,OBQ.s=o.k===6?1.5:1.9,OBQ.out=0.4,OBQ.ink=o.k===5?INK3:null,OBQ.st=1,objs.push(OBQ));continue}
   if(G&&o.k===7){(OBQ=ob(),OBQ.m=o.flip>0?'signR':'signL',OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=o.rot,OBQ.out=0.45,OBQ.st=1,objs.push(OBQ));continue}
   if(o.k===10){if(G)(OBQ=ob(),OBQ.m='chimp',OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=Math.PI,OBQ.s=1.5,OBQ.out=0.4,OBQ.z=0,OBQ.st=1,objs.push(OBQ));else if(SPR.chimp)ctx.drawImage(SPR.chimp,Math.round(o.x-SPR.chimp.ax),Math.round(o.y-SPR.chimp.ay));continue}
+  if(o.k===11){if(G){(OBQ=ob(),OBQ.m='stand',OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=o.rot,OBQ.out=0.5,OBQ.ink=INK4,OBQ.st=1,objs.push(OBQ));for(var gk=0;gk<4;gk++)(OBQ=ob(),OBQ.m=CRK[gk],OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=o.rot,OBQ.z=Math.max(0,Math.sin(tAll*(4.6+(gk&1))+gk*1.7+o.v))*3*(0.35+crowd),OBQ.out=0.35,objs.push(OBQ))}
+   else if(SPR.stand){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.drawImage(SPR.stand,-60,-28);ctx.restore()}continue}
+  if(o.k===12){if(G){(OBQ=ob(),OBQ.m='spon'+o.v,OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=o.rot,OBQ.s=1.6,OBQ.out=0.45,OBQ.st=1,objs.push(OBQ))}else{ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.fillStyle=['#e24a3a','#ffd23a','#3a6ad0','#8a5ad6'][o.v];ctx.fillRect(-20,-3,40,6);ctx.fillStyle='#fff8ee';ctx.fillRect(-14,-1,28,2);ctx.restore()}continue}
   if(o.k===9){drawPhoto(o,G,objs);continue}
   if(G&&o.k===8){for(var fa=0;fa<2;fa++)(OBQ=ob(),OBQ.m=1?fnk(fa):'fans'+fa+FSF,OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=0,OBQ.s=1.35,OBQ.z=Math.max(0,Math.sin(tAll*(5+fa*2)+o.v+fa*1.9))*3*(0.3+crowd),OBQ.out=0.35,objs.push(OBQ));continue}
   if(G&&o.k<=3){(OBQ=ob(),OBQ.m=1?tbk(o):(o.k===0?'tree'+(o.v%3)+TSF:(o.k===3?'tree3'+TSF:(o.k===1?'bush'+(o.f?1:0)+BSF:(o.hm||'house'+(o.f?1:0))))),OBQ.x=o.x,OBQ.y=o.y,OBQ.rot=(o.k===1&&BSF==='p')?Math.PI:0,OBQ.s=o.hs||1,OBQ.ink=o.k===2?null:((o.k===0&&o.v%3===2)?INK2:INK1),OBQ.st=1,objs.push(OBQ));continue}
@@ -3910,7 +3943,7 @@ function draw(){OPn=0;
   ctx.fillStyle='rgba(60,50,20,.25)';ctx.beginPath();ctx.ellipse(p.x+2,p.y+7,6,2.5,0,0,7);ctx.fill();
   if(p.kind===3){var fr3=SPR.coin[Math.floor(tAll*6+i)%6];ctx.drawImage(fr3,Math.round(p.x-29),Math.round(p.y-(KV?48:36)+bob),58,72)}else if(p.kind===0){var fr=SPR.coin[Math.floor(tAll*8+i)%6];ctx.drawImage(fr,Math.round(p.x-16),Math.round(p.y-(KV?26:20)+bob))}else ctx.drawImage(p.kind===1?SPR.star:SPR.bolt,Math.round(p.x-16),Math.round(p.y-(KV?28:20)+bob))}
  if(st!=='boot'){ribDraw(ctx);ghDraw(ctx)}if(G&&st!=='boot')glowRing(ctx,car.x,car.y,car.th);cldDraw(ctx);if(G){ctx=fxx;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,VW,H);ctx.setTransform(1,0,0,1,Math.round(VW/2)-cX,Math.round(H/2)-cY)}
- slDraw(ctx,vx0,vy0,vx1,vy1,G);gldDraw(ctx);
+ slDraw(ctx,vx0,vy0,vx1,vy1,G);gldDraw(ctx);blimpDraw(ctx);
  for(i=0;i<flashL.length;i++){var fq=flashL[i];ctx.fillStyle='rgba(255,255,240,.35)';ctx.beginPath();ctx.arc(fq.x,fq.y,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fq.x,fq.y,3,0,7);ctx.fill();ctx.fillRect(fq.x-9,fq.y-0.6,18,1.2);ctx.fillRect(fq.x-0.6,fq.y-9,1.2,18)}flashL.length=0;
  if(G&&GLPT){if(pxc&&!pxHid){pxx.setTransform(1,0,0,1,0,0);pxx.clearRect(0,0,pxc.width,pxc.height);pxHid=1}}else if(G&&pxx){pxHid=0;drawP2(cX,cY)}else{ambDrawC();drawP();drawRings()}drawFx();
  // cars sorted by y
@@ -4043,6 +4076,12 @@ function glInit(){try{if(!GLR.init(glc))return;var k;for(k in CARDEF){GLR.addMes
   if(i===3&&fk==='')pp.push(P(sez([0.3,0.3,3],[x,y+1.6,9.6],0.4),dk,4,4),P(sez([3.6,0.3,2],[x,y+1.6,13.4],0.3),wh,6,8),P(sez([2.6,0.34,0.5],[x,y+1.45,13.4],0.3),red,5,6));
   if(i===4&&fk==='k')pp.push(P(SBk.sphere(3.4,[x+7,y,3]),wh,7,8),P(SBk.sphere(2.6,[x+7,y,7.6]),wh,7,8),P(SBk.sphere(1.9,[x+7,y,11.2]),wh,6,7),P(SBk.rod([x+7,y-1.6,11.1],[x+7,y-3.6,10.9],0.5,0.05),R('#ff9a2a'),4,4),P(sez([1.5,1.5,1.1],[x+7,y,13.6],0.7),dk,5,6),P(sez([2.3,2.3,0.2],[x+7,y,12.7],0.8),dk,5,6),P(se([2.1,1.9,0.5],[x+7,y,9.5],0.9),red,5,6));
   fa[i&1]=fa[i&1].concat(pp)}GLR.addMesh('fans0'+fk,fa[0]);GLR.addMesh('fans1'+fk,fa[1])});
+  (function(){var R=ART2.ramp,P=ART2.P,se=ART2.se,sez=ART2.sez,B=ART2.SB,wd3=R('#6a4a34'),wh3=R('#fff8ee'),cols=['#e24a3a','#ffd23a','#3a6ad0','#8a5ad6'],q;for(q=0;q<4;q++){var bp=[P(sez([0.9,0.9,2.4],[-17,-4,2.4],0.5),wd3,5,8),P(sez([0.9,0.9,2.4],[17,-4,2.4],0.5),wd3,5,8),P(sez([20,8,0.9],[0,0,3.4],0.3),R(cols[q]),10,12),P(sez([20.6,0.9,1.1],[0,8,3.6],0.3),wh3,8,8),P(sez([20.6,0.9,1.1],[0,-8,3.6],0.3),wh3,8,8)],y=1.6;
+   if(q===0){bp.push(P(se([3.6,3.4,1],[-11,-0,4.4],0.75),R('#fff3dc'),8,8),P(se([2.6,2.6,1],[-11,0.44,4.7],0.75),R('#c82a2a'),8,8),P(sez([7,1.2,0.4],[5,-1.54,5],0.3),wh3,6,6),P(sez([5,1.2,0.4],[4,1.98,5.3],0.3),wh3,6,6))}
+   else if(q===1){bp.push(P(B.capsule([-15,2.2,5.6],[-8,-2.75,4.4],1.6),R('#4a3228'),6,6),P(B.capsule([-14.6,1.76,4.7],[-8.4,-2.42,5],1.3),R('#ffe14a'),6,6),P(sez([7,1.2,0.4],[5,-1.54,5.3],0.3),R('#4a3228'),6,6),P(sez([5,1.2,0.4],[4,1.98,5.6],0.3),R('#4a3228'),6,6))}
+   else if(q===2){bp.push(P(se([2.6,3.4,1],[-11,1.1,4.4],0.8),R('#2a3a5a'),8,8),P(se([1.6,2.4,0.8],[-11,1.54,4.7],0.8),wh3,6,6),P(se([1.1,0.5,0.6],[-11,-1.1,5],0.8),R('#ff9a2a'),4,4),P(sez([7,1.2,0.4],[5,-1.54,5.3],0.3),wh3,6,6),P(sez([5,1.2,0.4],[4,1.98,5.6],0.3),wh3,6,6))}
+   else{bp.push(P(se([2.4,3.2,1],[-11,1.1,4.4],0.85),R('#f5b82e'),8,8),P(B.rod([-11,-2.2,4.7],[-12.6,-5.5,5],0.8,0.1),R('#4fb86a'),4,4),P(B.rod([-11,-2.2,5.3],[-9.4,-5.5,5.6],0.8,0.1),R('#4fb86a'),4,4),P(sez([7,1.2,0.4],[5,-1.54,4.4],0.3),wh3,6,6),P(sez([5,1.2,0.4],[4,1.98,4.7],0.3),wh3,6,6))}
+   GLR.addMesh('spon'+q,bp)}})();
  [1,-1].forEach(function(d){GLR.addMesh(d>0?'signR':'signL',[P(sez([0.9,0.9,5],[-9,0,5],0.5),dk,5,8),P(sez([0.9,0.9,5],[9,0,5],0.5),dk,5,8),P(sez([12,1,6.5],[0,0,15],0.35),R('#ffcf4a'),8,14),P(SBk.capsule([-5*d,0,19.5],[5*d,0,15],1.5),dk,6,8),P(SBk.capsule([-5*d,0,10.5],[5*d,0,15],1.5),dk,6,8)])});
  parts=[P(sez([3.2,3.2,15],[-76,0,15],0.4),red,8,12),P(sez([3.2,3.2,15],[76,0,15],0.4),red,8,12),P(sez([4.4,4.4,1.5],[-76,0,1.5],0.5),dk,6,10),P(sez([4.4,4.4,1.5],[76,0,1.5],0.5),dk,6,10)];
  for(i=0;i<16;i++)parts.push(P(sez([4.75,2.2,4],[-71.25+i*9.5,0,33],0.3),i&1?dk:wh,5,8));for(i=0;i<5;i++)parts.push(P(SBk.sphere(2.3,[-40+i*20,0,27.5]),ART2.LAMP,6,8));GLR.addMesh('gantry',parts,ART2.LAMP,ART2.TAIL)})();glReady=true}catch(e){glReady=false;glErr=String(e.message||e)}}
@@ -4089,7 +4128,7 @@ function report(){
  var a=Array.prototype.slice.call(frames,0,nf).sort(function(x,y){return x-y}),n=a.length,sum=0;for(var i=0;i<n;i++)sum+=a[i];
  var avg=n?sum/n:0,p95=n?a[Math.floor(n*0.95)]:0,worst=n?a[n-1]:0,fps=avg?1000/avg:0;
  var verdict=fps>=55?'smooth (about 60 FPS)':(fps>=40?'ok, some drops':'choppy');
- var t=['Thumb Circuit sample v8.31 results',
+ var t=['Thumb Circuit sample v8.32 results',
  'Car: '+opt.car+' (paint '+meCol(opt.car).join(' / ')+'), driver: '+pName()+', upgrades engine '+lv('eng')+' tires '+lv('tir')+' turbo '+lv('tur')+' body '+lv('bod')+', wallet '+wallet()+', level '+lvl()+' ('+(save.xp||0)+' XP, +'+xpGain+' this race, rivals x'+rivK().toFixed(2)+'), rivals: '+rivals.map(function(r){return r.pers.name+' ('+r.kind+')'}).join(', '),
  'Turns cost speed '+(opt.scr?'on':'off')+', Bouncy edges '+(opt.bnc?'on':'off')+', Rivals: '+(DIFN[opt.dif]||'Normal')+' (rewards x'+(DIFM[opt.dif]||1)+' for a top 3 finish, bonus coins this race '+difB+'), '+'Steering: '+(opt.steer===1?'1 slide thumb':'2 drag a target')+', thumb reach '+['short','medium','long'][opt.sens|0]+', road help '+(opt.assist?'on':'off (coins and fans x1.5)'),
  'Track: '+TRACKS[curTrk].n+', view: '+(opt.view?'tilted':'top-down')+', time of day: '+TOD[opt.tod].n,
@@ -4222,10 +4261,10 @@ document.getElementById('logo').innerHTML='<svg viewBox="0 0 320 206" aria-hidde
  '<g fill="#efe8dc" stroke="#4a3228" stroke-width="2"><circle cx="40" cy="45" r="6"/><circle cx="280" cy="45" r="6"/></g><path d="M37 45h6M277 45h6" stroke="#4a3228" stroke-width="1.6"/>'+
  '<g clip-path="url(#pcl)"><rect class="shine" x="-90" y="0" width="46" height="220" fill="#fff" opacity=".5" transform="skewX(-20)"/></g></g></svg>';
 try{back=BackClose.watchWhen(function(){return !!curCard},function(){closeCard()})}catch(e){}
-var TKN=['Apple Press mascot denies running for office, waves anyway','Cider Mill reports record donut sales on race day','Roadside apple stand is still cash only and still on the honor system','Orchard Ring apples rated crunchy by an independent panel of one','Scientists confirm the Multiverse of Mapples is mostly applesauce','Penguins at the Glacier fruit stand say they are just browsing','Coach Waddles files a complaint about the Golden Pineapple, again','Sir Slidealot sets a belly-slide record, still refuses to get in a car','Pineapple Pete reminds everyone that nobody gets hurt','Banana friends practice their wave on the Banana Beach dune','Purple boat spotted off Banana Beach, crew says it is a fishing trip','Candy Shop opens early, Fancy the Banana says it is not about the sprinkles','Potassium Power slogan dispute enters week four','Little known fact: a vanilla wafer once finished a lap of Candy Ridge','Little known fact: penguins cannot drive, but they can absolutely cheer','RUMOR: something golden floats over the track on race day','RUMOR: a purple apple has been seen, but only by people who were not looking','RUMOR: the penguins want their pineapple back','RUMOR: the Candy Shop roof has a lollipop the size of a car','RUMOR: the Apple Press mascot waves back if you wave first','Local hatchback insists it is a race car','Sheep at the pasture deny cheering for Blaze','Hay bales ask drivers to please brake sooner','Careful sets a record for most turn signals in one lap','Mellow seen waving at fans in the middle of a drift','Tire stack rebuilt for the ninth time this week','Weather today: sunny, with a chance of confetti','Dirt shortcut is not a real road, says map','Pond ducks rate the last race 4 quacks out of 5','Truck promises to try turning earlier next time',
+var TKXN=20,TKN=['Apple Press mascot denies running for office, waves anyway','Cider Mill reports record donut sales on race day','Roadside apple stand is still cash only and still on the honor system','Orchard Ring apples rated crunchy by an independent panel of one','Scientists confirm the Multiverse of Mapples is mostly applesauce','Penguins at the Glacier fruit stand say they are just browsing','Coach Waddles files a complaint about the Golden Pineapple, again','Sir Slidealot sets a belly-slide record, still refuses to get in a car','Pineapple Pete reminds everyone that nobody gets hurt','Banana friends practice their wave on the Banana Beach dune','Purple boat spotted off Banana Beach, crew says it is a fishing trip','Candy Shop opens early, Fancy the Banana says it is not about the sprinkles','Potassium Power slogan dispute enters week four','Little known fact: a vanilla wafer once finished a lap of Candy Ridge','Little known fact: penguins cannot drive, but they can absolutely cheer','RUMOR: something golden floats over the track on race day','RUMOR: a purple apple has been seen, but only by people who were not looking','RUMOR: the penguins want their pineapple back','RUMOR: the Candy Shop roof has a lollipop the size of a car','RUMOR: the Apple Press mascot waves back if you wave first','Local hatchback insists it is a race car','Sheep at the pasture deny cheering for Blaze','Hay bales ask drivers to please brake sooner','Careful sets a record for most turn signals in one lap','Mellow seen waving at fans in the middle of a drift','Tire stack rebuilt for the ninth time this week','Weather today: sunny, with a chance of confetti','Dirt shortcut is not a real road, says map','Pond ducks rate the last race 4 quacks out of 5','Truck promises to try turning earlier next time',
  'Photographers request one lap at walking speed, please','Marshal waves flag, flag waves back','Blaze denies owning a brake pedal','Cone union votes to stand a little farther from the road','Grandstand wave reaches the far end, takes a bow','Kart says size is a state of mind','Sports car spotted practicing drifts in the parking lot','Fence thanks drivers for the visits but prefers waving','Twin Pines squirrels open a pit stop for acorns','Oil puddle apologizes, says it was just resting','Big coin sighted again, witnesses say it was huge','Bridge trolls report zero tolls collected this season','Speed pad voted most helpful rectangle of the year','Mellow finishes third, calls it a personal podium','Fans asked to keep hats on during the wave','Taxi paint now legal on all cars, taxis unsure','Rocket start tip: go on green, not on hope','Hard rivals pay 50 percent more, rivals confirm they are worth it','Ramp promises a soft landing, makes no guarantees','Lake ducks petition for a boat class'];
 function tickerFill(){var n=TKN.slice(),d=[];if(save.best)d.push('Meadow Loop record stands at '+save.best.toFixed(1)+' seconds');if(save.best2)d.push('Twin Pines record stands at '+save.best2.toFixed(1)+' seconds');if(save.wins)d.push(pName()+' has '+save.wins+' win'+(save.wins>1?'s':'')+' and counting');if(save.races)d.push('Race number '+(save.races+1)+' starts whenever you are ready');if(save.gold)d.push(pName()+' has caught '+save.gold+' golden visitor'+(save.gold>1?'s':'')+(save.mapple?', including '+save.mapple+' Mapple'+(save.mapple>1?'s':'')+', which officials still cannot explain':''));d.push(pName()+' is level '+lvl()+' with '+wallet()+' coins in the glove box');
- for(var k=n.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=n[k];n[k]=n[r];n[r]=t}n=n.slice(0,14);d.forEach(function(x,q){n.splice(Math.min(n.length,q*3),0,x)});if(typeof HDL!=='undefined'&&HDL&&opt.rhl&&HDL.txt&&HDL.ev)n.unshift(HDL.txt);
+ for(var k=n.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=n[k];n[k]=n[r];n[r]=t}n=n.slice(0,14);for(var xq=0,xs=TKN.slice(0,TKXN);xq<2;xq++){var xl=xs[Math.floor(Math.random()*xs.length)];if(n.indexOf(xl)<0)n.splice(2+xq*6,0,xl)}d.forEach(function(x,q){n.splice(Math.min(n.length,q*3),0,x)});if(typeof HDL!=='undefined'&&HDL&&opt.rhl&&HDL.txt&&HDL.ev)n.unshift(HDL.txt);
  var s2=n.join('     +++     ')+'     +++     ',e=document.getElementById('tk');e.textContent=s2;e.style.animationDuration=Math.round(s2.length*0.115)+'s'}
 tickerFill();
 glInit();if(!glReady){opt.gl=0;var gr=document.getElementById('glrow');if(gr)gr.textContent='Graphics: WebGL2 is not available in this browser, so the canvas look is used.'}SH=TOD[opt.tod].sh;bakeGlow();bakeScenery();todBaked=opt.tod+'_'+opt.view+'_'+thm();setup();loadTrack(opt.trk);reset();count=0;st='boot';sync();bestLine();try{draw()}catch(e){}requestAnimationFrame(frame);applyOpts();
