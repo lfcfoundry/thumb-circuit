@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.42
+- Speed tester v8.42: compare runs show a clear view. The start lights, banners, messages, HUD, goals card and story and help pop-ups are hidden, so only the track and the minimap show. They are hidden, not removed, so both builds still do the same page work. Add ui=1 to the link to keep the game's UI.
+- The #gldnow look link puts a golden visitor just ahead at the green light, for 30 seconds, with a GOLDEN VISITOR AHEAD message.
+
 ## v8.41
 - Fixed: the car could drive through the side fence near shortcuts. The fence was drawn wherever it is more than 66 units from a shortcut, but the car only hit it beyond 125, so a visible stretch on each side of every shortcut was solid only in looks. The car now checks the fence piece beside it with the same rule the drawing uses.
 - Speed tester v8.41.
