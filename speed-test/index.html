@@ -48,6 +48,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 var(--mono);padd
 /* game window: only while a run is going */
 #gw{display:none;position:fixed;left:0;top:30px;width:100%;height:calc(100% - 30px);z-index:5;background:#000}
 #gw iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:700px){#strip{padding:4px 8px}#strip .r{gap:6px}#strip #sl2{display:none}#strip .v,#strip .fps{font-size:15px}#strip .fps{padding:4px 7px}#strip #st2{font-size:13px;flex-basis:100%;order:3}#strip #stop2{min-height:0!important;padding:4px 10px!important;font-size:14px!important;width:auto!important}#strip #stop2 small{display:none}}
 #strip{display:block;position:fixed;left:0;right:0;top:0;z-index:10;background:var(--hero);color:var(--hero-fg);padding:6px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #strip .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 body:not(.running) #stop2{display:none}
@@ -94,9 +95,12 @@ body.running header,body.running main{display:none}
 <script>
 (function(){
 'use strict';
-var VER='v8.36',VDATE='2026.12.22.2105'; // tester version = the game build it ships with; bump both together
+var VER='v8.36',VDATE='2026.12.22.2125'; // tester version = the game build it ships with; bump both together
 var Q=new URLSearchParams(location.search),GAME=Q.get('game')||'../play/';
 function $(i){return document.getElementById(i)}
+// v8.36: the game frame starts below the status bar, however tall the bar wraps, so nothing in the game (like the minimap) is hidden under it.
+function fitGw(){var s=$('strip'),g=$('gw');if(!s||!g)return;var h=Math.ceil(s.getBoundingClientRect().height);if(h<1)return;g.style.top=h+'px';g.style.height='calc(100% - '+h+'px)'}
+addEventListener('resize',fitGw);if(window.ResizeObserver)document.addEventListener('DOMContentLoaded',function(){new ResizeObserver(fitGw).observe($('strip'))});
 $('ver').firstChild.nodeValue='Tester '+VER;$('vdate').textContent=VDATE;$('v2').textContent='Tester '+VER;
 $('fresh').href=location.pathname+'?v='+Date.now();
 var LOG=[],T0=performance.now(),RES=null,stopped=false,busy=false,ENV=null,MINE='';

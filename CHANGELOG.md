@@ -6,7 +6,7 @@ Short, plain lines. Each version is one playable sample page in `play/`.
 - The minimap is tinted to each track's ground (grass, sand, snow, candy pink), marks the landmarks and grandstands, and has a little checkered flag at the start.
 - On the minimap, rivals show in their car colors, a ring pulses around you, and a gold blip shows where a golden visitor is floating.
 - Menu cards pop in gently, and buttons press down when tapped. Both stay still if your device asks for reduced motion.
-- Speed tester v8.36: the tester's version now moves with every build.
+- Speed tester v8.36: the tester's version now moves with every build, and during a run the game sits below the status bar instead of under it, so the minimap and the top of the screen stay visible on phones. On narrow screens the bar is shorter.
 
 ## v8.35
 - Coins, stars and bolts glow softly on the road, and a sparkle glints off them now and then, so they are easier to spot.
