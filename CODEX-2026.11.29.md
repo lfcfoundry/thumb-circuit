@@ -1,6 +1,6 @@
 # Codex notes for Thumb Circuit
 
-Last updated 10:52 PM Detroit (Fri Dec 4). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 9:18 PM Detroit (Wed Dec 16). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
@@ -54,7 +54,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - Ruled out by the owner's runs: a v8.13 to v8.20 regression (v8.13 was just as slow at full screen), crash slow motion in v8.21 (no more costly than none), and the tester's own hooks.
 
 ## Where to hunt bugs, and what a bug looks like
-- **Speed guard** (in `frame()`): 30-frame windows. A window is slow if its average is over 21 ms or more than 8% of its frames are over 20 ms, and two slow windows in a row lower the picture size. Raising it needs under 4% slow frames. Save field `rsd` remembers the size. Bugs look like the picture size bouncing up and down, a switch to the canvas look on hitches alone (only a high average may do that), or a 30 Hz display dropping to the lowest size.
+- **Speed guard** (in `frame()`): windows of 30 frames or about 1 second, whichever comes first (v8.26). A window averaging 45 ms or more with at least half its frames slow acts at once: first the picture size drops to x1, then the next such window switches to canvas. Canvas is kept in memory for the next two races, then WebGL2 is tried again at the saved size (`rsd`), never at x3; nothing about canvas is saved, so a reload starts in WebGL2. Otherwise: A window is slow if its average is over 21 ms or more than 8% of its frames are over 20 ms, and two slow windows in a row lower the picture size. Raising it needs under 4% slow frames. Save field `rsd` remembers the size. Bugs look like the picture size bouncing up and down, a switch to the canvas look on hitches alone (only a high average may do that), or a 30 Hz display dropping to the lowest size.
 - **`startRace()`**: applies `save.rsd`, or caps a fresh save at x1.25. Check the first race, a second race after a reload, and tour races.
 - **Crash slow motion** (`fpGo`, `fp`, layer `#fpl`): the layer must be hidden between crashes and must never fire during the countdown.
 - **Duel rewards** (`tourEnd()`): stars only go up. The cup, car reward and loss counter apply once, on the first win. Best duel time (v8.22, save field `tour.bt`) is only set on a win and never gets worse.
@@ -63,6 +63,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Saves:** old saves without `rsd` or `tour.bt` must load cleanly.
 - **Rematch records (v8.25, `recordsShow`):** button shows only after one rival cup; rows for all 7 towns; Race again must start the right duel (`tourSel=q*4+3`); check 320 px and saves with no `tour.bt`.
 - **Podium photo (v8.24):** gold step must be tallest and in front; check 320 px width, all three medals, and tracks with no medal.
+- **WebKitGTK track copy (v8.26, `wkLinux`):** on Linux WebKit browsers only, the main 2D canvas is made with `willReadFrequently`, so the per-frame copy into WebGL2 skips a read-back from graphics memory (about 12 to 16 ms down to about 3 ms a frame in the 2.54.5 test). The ground texture is updated with `texSubImage2D` when its size has not changed. Check the picture still matches in WebKitGTK and that other browsers are untouched.
 - **Picture gate script:** `codex/tools/gate8.js` hard-codes `/root/browsers/...`; if the browsers live elsewhere, change that path. Firefox needs `QA_NODE_MODULES` with a `puppeteer` entry pointing at puppeteer-core, and runs under `xvfb-run`. WebKitGTK reads about 99.3% on identical files, so run a same-file control.
 - **Tester:** in `speed-test/index.html`, look at `cmp()`, `CMPV` and `CRASH`. A bug would be a staged leg recording 0 crashes on a real device, or a leg compared against the wrong baseline.
 
@@ -74,6 +75,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - 2026.12.03 1:13 AM: the owner tapped "Ship v8.23" for the corrected Time of day text.
 - 2026.12.03 6:38 PM: after tester 2.15, the owner tapped "Keep current edges" (no M2 or M0).
 - 2026.12.04 10:48 PM: the owner tapped "Ship v8.25" for the Rematch records page.
+- 2026.12.16 9:03 PM: after a WebKitGTK 2.54.5 test, the owner chose "Fix the speed guard" on a branch with a pull request, and asked that WebKitGTK run as well as other browsers (v8.26).
 - 2026.12.03 7:57 PM: the owner said "ship" for v8.24 Podium photo (third build: steps side by side, gold tallest and drawn last).
 - 2026.11.30 evening: the README and landing page were brought up to v8.22 (nine tracks, seven towns, newer features, the known full-screen issue stated plainly). Screenshots were retaken from the live v8.22 at 390 by 844 in Chromium: title, Banana Beach, The Suburbs, Big Top Overnight, campaign, garage, upgrades and drivers. The old v8.01 shots were removed.
 
