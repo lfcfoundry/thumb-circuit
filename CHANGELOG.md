@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.43
+- Fewer fireflies at night: 12 instead of 44, and each one blinks, lit about a third of the time, so three or four glow at once instead of a screen full.
+- Speed tester v8.43.
+
 ## v8.42
 - Speed tester v8.42: compare runs show a clear view. The start lights, banners, messages, HUD, goals card and story and help pop-ups are hidden, so only the track and the minimap show. They are hidden, not removed, so both builds still do the same page work. Add ui=1 to the link to keep the game's UI.
 - The #gldnow look link puts a golden visitor just ahead at the green light, for 30 seconds, with a GOLDEN VISITOR AHEAD message.
