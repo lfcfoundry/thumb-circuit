@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.38
+- Fair duels, first step: in the Candy duel, Careful no longer gets the extra speed on straights that only the regular race's Careful (the slowest rival) should have. That duel took the campaign robot five tries; it should now be about as hard as its neighbors.
+- Speed tester v8.38: the compare clip is now a highlight stretch instead of the race start, and the default track is Big Top Overnight. The countdown is skipped. Each pass starts at a different point in the lap (30%, 55% or 80%, the same three for every build), with the rivals bunched around you, a golden visitor ahead and a boost 1.5 s in. Add clip=start to the link for the old race-start clip. Numbers from the new clip are not comparable with older runs.
+
 ## v8.37
 - Rival arcs: once you beat a rival's duel, they keep turning up on your tour. Nine one-time postcard scenes appear after the first or third race of later towns: Blaze discovers braking, Mellow's family at the Cider Mill spots a shiny truck under a tarp, Careful crashes into a hay bale on purpose (and loves it), Pineapple Pete brings the penguins to the Big Top, and Prince Chimp buys a purple blimp.
 - The title ticker carries news about every rival you have beaten.
