@@ -2,6 +2,11 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.39
+- Golden visitors (the golden apple, golden pineapple and banana balloon, plus the rare purple Mapple) are now lit 3D models that float, turn and glow like the coins and stars, instead of a flat outlined sticker on top of the world. The canvas look keeps the drawn version, which matches its drawn pickups.
+- Add #gldnow to the game link to get a golden visitor right after the start, for a quick look.
+- Speed tester v8.39: on phones the bar during a run is two thin lines (about 44 px instead of 134), so the game keeps nearly the whole screen and its own HUD no longer piles up under the bar. The highlight clip also clears the race's goals card.
+
 ## v8.38
 - Fair duels, first step: in the Candy duel, Careful no longer gets the extra speed on straights that only the regular race's Careful (the slowest rival) should have. That duel took the campaign robot five tries; it should now be about as hard as its neighbors.
 - Speed tester v8.38: the compare clip is now a highlight stretch instead of the race start, and the default track is Big Top Overnight. The countdown is skipped. Each pass starts at a different point in the lap (30%, 55% or 80%, the same three for every build), with the rivals bunched around you, a golden visitor ahead and a boost 1.5 s in. Add clip=start to the link for the old race-start clip. Numbers from the new clip are not comparable with older runs.
