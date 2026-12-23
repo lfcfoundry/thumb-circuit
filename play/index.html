@@ -3158,11 +3158,11 @@ function fnOn(ni,lat){var fq=wrapI(ni-(((ni%4)+4)%4)+2),fs=lat<0?-1:1,fw=rw(fq)+
 function shortDist(x,y){for(var s=0;s<SHORT.length;s++){var a=SHORT[s][0],b=SHORT[s][1],ax=T.x[a],ay=T.y[a],bx=T.x[b],by=T.y[b],dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1),px=ax+dx*t-x,py=ay+dy*t-y;if(px*px+py*py<46*46&&t>0.1&&t<0.9)return s}return -1}
 
 // v8.39 Golden 3D: golden visitors (apple, pineapple, banana balloon; purple Mapple when rare) are lit 3D models like the coins, not a flat outlined sticker.
-function gldParts(k,rare){var R=ART2.ramp,P=ART2.P,se=ART2.se,SBk=ART2.SB,body=R(rare?'#a45ad8':'#f5b82a'),hi=R(rare?'#d8a8ff':'#ffe58a'),lf=R('#4fb86a'),lf2=R('#3fa856'),br=R('#7a5034');
+function gldParts(k,rare){var R=ART2.ramp,P=ART2.P,se=ART2.se,SBk=ART2.SB,body=R(rare?'#a45ad8':'#eea21a'),hi=R(rare?'#e8c8ff':'#fff0a8'),lf=R('#1c6a2a'),lf2=R('#15561f'),br=R('#4a2a18');
  if(k==='pine'){var o=[P(se([4,4,5.2],[0,0,6.2],0.85),body,10,12),P(se([1.4,1.2,1.6],[-1.6,-3.2,7.6],0.8),hi,5,5)];for(var i=0;i<6;i++){var a=i/6*6.283;o.push(P(SBk.rod([0,0,10.2],[Math.cos(a)*4.2,Math.sin(a)*4.2,15.4],1.4,0.1),i%2?lf2:lf,4,4))}return o}
  if(k==='balloon')return [P(SBk.rod([0,0,1.5],[0,0,10.5],0.25,0.25),R('#fff3dc'),3,6),P(se([4.6,4.6,5.4],[0,0,15.6],0.85),rare?body:R('#ff5a7a'),12,14),P(se([1.5,1.2,1.8],[-1.8,-3.6,17.4],0.8),R(rare?'#d8a8ff':'#ffb0c0'),5,5),
   P(SBk.capsule([-2.6,-4.3,13.4],[0.2,-4.9,15.6],1.15),rare?hi:R('#ffe14a'),6,6),P(SBk.capsule([0.2,-4.9,15.6],[2.8,-4.3,18],1.15),rare?hi:R('#ffe14a'),6,6)];
- return [P(se([5.2,4.9,4.7],[0,0,6.7],0.72),body,14,16),P(se([1.8,1.6,1.3],[-1.8,-2.9,8.6],0.8),hi,6,6),P(SBk.rod([0,0,10.4],[0.7,0.2,13.6],0.7,0.5),br,5,6),P(se([3.6,1.6,0.5],[3.4,0.4,13.2],0.75),lf,8,8),P(se([2,1,0.4],[-1.8,1.2,12.4],0.75),lf2,6,6)]}
+ return [P(SBk.sphere([5.4,5.4,4.9],[0,0,6.3]),body,18,14),P(SBk.sphere([1.7,1.5,1.4],[-2,-2.6,9]),hi,8,8),P(SBk.rod([0,0,10.6],[0.6,0.2,14.2],0.75,0.55),br,6,6),P(se([2.6,1.15,0.4],[2.3,0.5,12.2],0.85),lf,10,8)]}
 function bonusParts(k){var R=ART2.ramp,P=ART2.P,se=ART2.se,SBk=ART2.SB,q,o=[];
  if(k===0){var g=R('#f5b82a'),g2=R('#ffdf6a');return [P(function(u,v){var a=u*6.2832,b=v*6.2832,rr2=4.9+1.3*Math.cos(b);return [rr2*Math.cos(a),1.7*Math.sin(b),8+rr2*Math.sin(a)]},g,18,8),P(se([4.9,1.15,4.9],[0,0,8],0.95),g2,10,14),P(se([1.5,1.5,2.4],[0,0,8],0.8),R('#e09a1a'),6,8)]}
  if(k===1){var pk=R('#ff6fa8'),wh=R('#fff3dc');return [P(se([3.1,2.3,1.3],[0,0,1.7],0.6),wh,6,10),P(se([3.7,2.7,3.3],[0,0,6],0.6),pk,10,12),P(SBk.capsule([-1.2,0,8.2],[-2.6,0,14.6],1.8),pk,8,10),P(se([0.5,2.8,0.5],[1,0,7.2],0.7),R('#d84a86'),5,8),P(se([0.5,2.8,0.5],[1,0,5.2],0.7),R('#d84a86'),5,8)]}
@@ -3503,7 +3503,7 @@ var GLD={on:0,x:0,y:0,t:0,ttl:0,k:'',rare:0,due:0,got:0,out:0},FWK={t:0,n:0};
 function gldKind(){return TSF==='p'?'pine':(TSF==='b'||TSF==='c'?'balloon':'apple')}
 function gldStep(dt){if(st!=='run'||demo||!opt.gld||finished||!L){GLD.on=0;return}
  if(!GLD.due){GLD.due=/gldnow/.test(location.hash)?0.03:(car.lap>=2?0.15:0.35)+Math.random()*0.4;GLD.got=0}
- if(!GLD.on&&!GLD.got&&count<=0&&/gldnow/.test(location.hash)){var gi=wrapI(Math.round((car.p+300)/DSs));GLD.on=1;GLD.t=0;GLD.ttl=30;GLD.out=0;GLD.k=gldKind();GLD.rare=0;GLD.x=T.x[gi];GLD.y=T.y[gi];GLD.due=9;showMsg('GOLDEN VISITOR AHEAD')}
+ if(!GLD.on&&!GLD.got&&count<=0&&/gldnow/.test(location.hash)){var gi=wrapI(Math.round((car.p+900)/DSs));GLD.on=1;GLD.t=0;GLD.ttl=30;GLD.out=0;GLD.k=gldKind();GLD.rare=0;GLD.x=T.x[gi];GLD.y=T.y[gi];GLD.due=9;showMsg('GOLDEN VISITOR AHEAD')}
  if(!GLD.on&&!GLD.got&&GLD.due<2){var u=(car.p/L)-(car.lap-1);if(u>GLD.due){var i=wrapI(Math.round((car.p+520)/DSs)),lat=(Math.random()-0.5)*RW*0.7;GLD.on=1;GLD.t=0;GLD.ttl=14;GLD.out=0;GLD.k=gldKind();GLD.rare=Math.random()<0.12?1:0;GLD.x=T.x[i]+T.nx[i]*lat;GLD.y=T.y[i]+T.ny[i]*lat;GLD.due=9}}
  if(!GLD.on)return;GLD.t+=dt;if(GLD.out){if(!glOn())GLD.y-=60*dt;if(GLD.t>GLD.ttl+2)GLD.on=0;return}if(GLD.t>GLD.ttl){GLD.out=1;return}
  var dx=GLD.x-car.x,dy=GLD.y-12-car.y;if(dx*dx+dy*dy<40*40){var pay=GLD.rare?16:8,q,nm=GLD.rare?'A MAPPLE':({apple:'GOLDEN APPLE',pine:'GOLDEN PINEAPPLE',balloon:'BANANA BALLOON'})[GLD.k];
@@ -3981,7 +3981,7 @@ function draw(){OPn=0;
   if(o.k>=4){if(o.k===4)ctx.drawImage(SPR.prop.tire,Math.round(o.x-17),Math.round(o.y-17));else if(o.k===6)ctx.drawImage(SPR.prop.cone,Math.round(o.x-10),Math.round(o.y-10));else if(o.k===5){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.drawImage(SPR.prop.hay,-20,-14);ctx.restore()}else{ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.scale(o.flip,1);ctx.drawImage(SPR.prop.sign,-22,-17);ctx.restore()}continue}
   var im=o.k===0||o.k===3?SPR.tree[o.k===3?3:o.v%3]:(o.k===1?SPR.bush[o.f]:(o.k===2?(o.sp?subSpr(o.sp):(o.f?SPR.barn:SPR.house)):null));if(!im)continue;var sw=(o.k===0||o.k===3)?Math.sin(tAll*1.4+o.x*0.011+o.y*0.013)*1.3:0;if(o.sp&&o.hs){ctx.drawImage(im,Math.round(o.x-im.ax*o.hs),Math.round(o.y-im.ay*o.hs),Math.round(im.width*o.hs),Math.round(im.height*o.hs));continue}if(im.ax!==undefined)ctx.drawImage(im,Math.round(o.x-im.ax+sw),Math.round(o.y-im.ay));else ctx.drawImage(im,Math.round(o.x-im.width/2+sw),Math.round(o.y-im.height/2))}
  drawDyn(vx0,vy0,vx1,vy1,G,objs);
- if(G&&GLD.on&&GLD.k){var gu=GLD.out?Math.max(0,GLD.t-GLD.ttl):0;(OBQ=ob(),OBQ.m='gld_'+GLD.k+(GLD.rare?'r':''),OBQ.x=GLD.x,OBQ.y=GLD.y,OBQ.z=14+Math.sin(GLD.t*2.4)*3+gu*40,OBQ.s=3.2*(1-gu*0.35),OBQ.rot=0.6+Math.sin(GLD.t*1.3)*0.45,OBQ.out=0.4,OBQ.ink=GLD.rare?INKS:INKF,objs.push(OBQ))}
+ if(G&&GLD.on&&GLD.k){var gu=GLD.out?Math.max(0,GLD.t-GLD.ttl):0;(OBQ=ob(),OBQ.m='gld_'+GLD.k+(GLD.rare?'r':''),OBQ.x=GLD.x,OBQ.y=GLD.y,OBQ.z=14+Math.sin(GLD.t*2.4)*3+gu*40,OBQ.s=4.2*(1-gu*0.35),OBQ.rot=0.6+Math.sin(GLD.t*1.3)*0.45,OBQ.out=0.4,OBQ.ink=GLD.rare?INKS:INKF,objs.push(OBQ))}
  // pickups
  for(i=0;i<pk.length;i++){var p=pk[i];if(p.got||p.x<vx0-20||p.x>vx1+20||p.y<vy0-20||p.y>vy1+20)continue;var bob=Math.sin(tAll*5+i)*1.5;
   if(G){(OBQ=ob(),OBQ.m=(p.kind===0||p.kind===3)?'coin':(p.kind===1?'star':'bolt'),OBQ.x=p.x,OBQ.y=p.y,OBQ.z=2+bob+(p.kind===3?2:0)+(p.hz||0),OBQ.s=p.kind===3?3.1:(p.kind===0?1.7:2.1),OBQ.rot=tAll*(p.kind===0?4:(p.kind===3?2.6:1.6))+i,OBQ.out=p.kind===3?0.3:0.4,OBQ.ink=(p.kind===0||p.kind===3)?INKC:(p.kind===1?INKS:INKB),objs.push(OBQ));continue}
