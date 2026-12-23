@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.33
+- Every car has twin exhaust pipes, and each named rival brings something of their own: Blaze a racing wing, Mellow a crate of apples, Careful an amber safety beacon, Prince Chimp a gold crown and a purple pennant, Pineapple Pete a pineapple riding along, and Mayor Maple a maple-leaf flag. The extras follow the car through jumps and flips.
+- On the starting grid, the cars idle with a little shake and puff exhaust until the lights go green.
+
 ## v8.32
 - Two more grandstands with waving crowds on the longest straights of each track.
 - Sponsor boards along the straights for made-up sponsors with an apple, banana, penguin or pineapple logo.
