@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.41
+- Fixed: the car could drive through the side fence near shortcuts. The fence was drawn wherever it is more than 66 units from a shortcut, but the car only hit it beyond 125, so a visible stretch on each side of every shortcut was solid only in looks. The car now checks the fence piece beside it with the same rule the drawing uses.
+- Speed tester v8.41.
+
 ## v8.40
 - Slide thumb is now the default steering for new players. With a fresh save, "drag a target" made every touch steer hard right on the owner's phone; that mode stays available in Settings and still needs fixing.
 - The golden apple is rebuilt from the Apple Press mascot's apple (the v8.31 landmark), and the golden pineapple from Pineapple Pete's pineapple, both in gold, smaller and lower. The v8.39 versions, made without a screenshot, looked wrong.
