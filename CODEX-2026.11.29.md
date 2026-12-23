@@ -1,6 +1,6 @@
 # Codex notes for Thumb Circuit
 
-Last updated 8:20 PM Detroit (Tue Dec 22). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 8:45 PM Detroit (Tue Dec 22). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
@@ -98,6 +98,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - Change this repo only through a branch, a PR and a merge. No model names in commits, PRs or pages. Do not change other repos.
 - The game is original, with no sounds, no punishing mechanics, no offline service worker and no pinch zoom.
 - Owner-facing text is plain American English with no jargon. Say "FPS" and "tester version". Times are Detroit time.
+- 2026.12.22 8:45 PM: the owner asked that the tester version match the build version. From v8.35 on, `VER` in `speed-test/index.html` is the game build it ships with (for example `v8.35`); bump it with every build's labels. Compare links carry a `what=` line that names what is new.
 
 ## How to report back
 Add a short .md file under `codex/results/` in a PR, or paste the same text to the owner. Include what you ran (browser and version), the exact numbers, what you could not check, and PR links. Claude reads it on Thursday.
