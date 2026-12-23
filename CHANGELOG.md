@@ -2,6 +2,11 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.37
+- Rival arcs: once you beat a rival's duel, they keep turning up on your tour. Nine one-time postcard scenes appear after the first or third race of later towns: Blaze discovers braking, Mellow's family at the Cider Mill spots a shiny truck under a tarp, Careful crashes into a hay bale on purpose (and loves it), Pineapple Pete brings the penguins to the Big Top, and Prince Chimp buys a purple blimp.
+- The title ticker carries news about every rival you have beaten.
+- Speed tester v8.37.
+
 ## v8.36
 - The minimap is tinted to each track's ground (grass, sand, snow, candy pink), marks the landmarks and grandstands, and has a little checkered flag at the start.
 - On the minimap, rivals show in their car colors, a ring pulses around you, and a gold blip shows where a golden visitor is floating.
