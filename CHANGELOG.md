@@ -2,6 +2,12 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.32
+- Two more grandstands with waving crowds on the longest straights of each track.
+- Sponsor boards along the straights for made-up sponsors with an apple, banana, penguin or pineapple logo.
+- Prince Chimp's purple blimp drifts over Big Top Overnight, sweeping the ground with a searchlight. It follows the Living weather switch.
+- The news ticker always shows at least two headlines about the other LFC Foundry games.
+
 ## v8.31
 - Living weather: snow on Glacier Party, blossoms drifting over Orchard Ring, sprinkles on Candy Ridge, sun glints at Banana Beach, falling leaves at Twin Pines, fireflies at night and slow cloud shadows on sunny days. It is only for looks, and Settings has an off switch.
 - Landmarks from the other LFC Foundry games: the Apple Press mascot, the Cider Mill and a roadside apple stand at Orchard Ring; a fruit stand with two jealous penguins and the Golden Pineapple on its podium at Glacier Party; Fancy the Banana's friends at Banana Beach; and the Candy Shop at Candy Ridge.
