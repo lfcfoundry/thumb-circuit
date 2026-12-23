@@ -1,6 +1,6 @@
 # Codex notes for Thumb Circuit
 
-Last updated 9:18 PM Detroit (Wed Dec 16). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
+Last updated 10:20 PM Detroit (Wed Dec 16). This file was first written 2026.11.29 and is kept current. Claude work here is paused until Thursday 2026.12.03 because the week's compute is used up, so this file tells Codex what it can do in the meantime. It assumes no prior context.
 
 **Every path below is in this repo** (`lfcfoundry/thumb-circuit`, branch `main`). Codex does not need the private shared folder; everything it needs was copied into `codex/` and `speed-test/games/` on 2026.11.30.
 
@@ -64,6 +64,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - **Rematch records (v8.25, `recordsShow`):** button shows only after one rival cup; rows for all 7 towns; Race again must start the right duel (`tourSel=q*4+3`); check 320 px and saves with no `tour.bt`.
 - **Podium photo (v8.24):** gold step must be tallest and in front; check 320 px width, all three medals, and tracks with no medal.
 - **WebKitGTK track copy (v8.26, `wkLinux`):** on Linux WebKit browsers only, the main 2D canvas is made with `willReadFrequently`, so the per-frame copy into WebGL2 skips a read-back from graphics memory (about 12 to 16 ms down to about 3 ms a frame in the 2.54.5 test). The ground texture is updated with `texSubImage2D` when its size has not changed. Check the picture still matches in WebKitGTK and that other browsers are untouched.
+- **One-sided shadows (v8.27):** the shadow mask draws each model with front faces culled (`gl.cullFace(gl.FRONT)`, winding from `F.ccw`), then turns culling off before the mask blur. A closed shape's shadow covers the same ground from either side, so the mask is unchanged (picture gate 99.95% or better by day, 100% at night and dusk in Chromium) while the shadow step draws half as much. Culling BACK instead scored lower (99.77%). Lighter shadow-only models were tried and rejected: 91% by day.
 - **Picture gate script:** `codex/tools/gate8.js` hard-codes `/root/browsers/...`; if the browsers live elsewhere, change that path. Firefox needs `QA_NODE_MODULES` with a `puppeteer` entry pointing at puppeteer-core, and runs under `xvfb-run`. WebKitGTK reads about 99.3% on identical files, so run a same-file control.
 - **Tester:** in `speed-test/index.html`, look at `cmp()`, `CMPV` and `CRASH`. A bug would be a staged leg recording 0 crashes on a real device, or a leg compared against the wrong baseline.
 
@@ -76,6 +77,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - 2026.12.03 6:38 PM: after tester 2.15, the owner tapped "Keep current edges" (no M2 or M0).
 - 2026.12.04 10:48 PM: the owner tapped "Ship v8.25" for the Rematch records page.
 - 2026.12.16 9:03 PM: after a WebKitGTK 2.54.5 test, the owner chose "Fix the speed guard" on a branch with a pull request, and asked that WebKitGTK run as well as other browsers (v8.26).
+- 2026.12.16 10:14 PM: the owner asked to tune the 3D lighting; tests showed the shadow step, not the lamps, costs the most. After "Keep looking" and research on fast shading, the owner chose "Ship one-sided shadows" (v8.27).
 - 2026.12.03 7:57 PM: the owner said "ship" for v8.24 Podium photo (third build: steps side by side, gold tallest and drawn last).
 - 2026.11.30 evening: the README and landing page were brought up to v8.22 (nine tracks, seven towns, newer features, the known full-screen issue stated plainly). Screenshots were retaken from the live v8.22 at 390 by 844 in Chromium: title, Banana Beach, The Suburbs, Big Top Overnight, campaign, garage, upgrades and drivers. The old v8.01 shots were removed.
 
