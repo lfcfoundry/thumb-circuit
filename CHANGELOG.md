@@ -2,6 +2,13 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.45
+- The golden apple is rebuilt: one round, richer gold body with a dark stem and leaf, instead of the pale block v8.44 showed on a phone; it also appears farther ahead, so you can see it coming.
+- Fair duels on the Road to the Big Top: each town's duel rival now has its own speed, matched to the car you have won by then (the bike and the truck are slower cars, so Candy's and Big Top's rivals are slower too). Big Top was about 15 s out of reach in the truck; now it is a close race. Each loss eases the rival 3%, down to 85% of its town speed.
+- A duel rival who blocks you (Beach onward) now gives up after 2.5 s and holds its own line for 4 s, so a slower car can still get past instead of being stuck behind it all race.
+- Checked with the campaign robot, which goes off the road for 15–50 s a race: it now wins every duel, in 1–6 tries. By its numbers, a driver who stays on the road should win on try 1 or 2.
+- Speed tester v8.45.
+
 ## v8.44
 - The golden apple no longer passes for a coin: it is about half again bigger, floats higher, sways gently instead of spinning, has an orange outline instead of the coin's, and a big green leaf and thicker stem so its shape from above says apple.
 - Speed tester v8.44.

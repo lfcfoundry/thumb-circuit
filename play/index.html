@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>Thumb Circuit sample page v8.44</title>
+<title>Thumb Circuit sample page v8.45</title>
 <style>
 html,body{margin:0;height:100%;background:#5a3d30;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:ui-rounded,"Trebuchet MS",Verdana,sans-serif;color:#4a3228}
 #wrap{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -273,7 +273,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 <div class="trow2"><button class="tb" id="bHow" type="button">How to play</button><button class="tb" id="bDrv" type="button">Drivers</button><button class="tb" id="bStk" type="button">Stickers</button><button class="tb" id="bSet" type="button">Settings</button></div>
 <div class="lvrow" id="lvRow"></div>
 <p class="best" id="best"></p>
-<p class="legal">Sample v8.44 &middot; Forged by LFC Foundry &middot; MIT License</p>
+<p class="legal">Sample v8.45 &middot; Forged by LFC Foundry &middot; MIT License</p>
 </div>
 </div>
 <div id="panel" style="display:none"><div class="card"><button id="cx" type="button" aria-label="Close">X</button>
@@ -2947,7 +2947,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ok=false;lost=true});cv.addEventListener('webglcontextrestored',function(){lost=false;restore()});
    ok=true}catch(e){info=String(e.message||e);ok=false}return ok}
  var lost=false,restore=function(){};
- function resize(lw,lh,rs){ // v8.44: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
+ function resize(lw,lh,rs){ // v8.45: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
   LW=lw;LH=lh;RS=rs;W=lw*rs;H=lh*rs;cv.width=W;cv.height=H;
   for(var k in fb){if(fb[k].f)gl.deleteFramebuffer(fb[k].f);if(fb[k].t)gl.deleteTexture(fb[k].t);if(fb[k].rb)gl.deleteRenderbuffer(fb[k].rb);if(fb[k].db)gl.deleteRenderbuffer(fb[k].db)}
   var mk=0.5*Math.min(2,Math.max(1,rs)),mw=Math.round(lw*mk),mh=Math.round(lh*mk);fb.m0=target(mw,mh);fb.m1=target(mw,mh);SC.ok=false;SC.pad=Math.round(Math.min(mw,mh)*0.25);SC.mw=mw;SC.mh=mh;SC.cw=mw+SC.pad*2;SC.ch=mh+SC.pad*2;SC.on=Math.max(SC.cw,SC.ch)<=(gl.getParameter(gl.MAX_TEXTURE_SIZE)||0);if(SC.on){fb.c0=targetRG(SC.cw,SC.ch);fb.c1=targetRG(SC.cw,SC.ch);SC.a=fb.c0;SC.b=fb.c1}fb.scene=target(W,H);var bw=Math.max(8,W>>2),bh=Math.max(8,H>>2);fb.b0=target(bw,bh);fb.b1=target(bw,bh);
@@ -3084,7 +3084,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
  var w=A.WH;w.hatch=[w.hatch[0]*1.08,[w.hatch[1][0]*0.82,w.hatch[1][1]*0.82]].concat(w.hatch.slice(2));w.sedan=[w.sedan[0]*0.94,[w.sedan[1][0]*1.2,w.sedan[1][1]*1.2]].concat(w.sedan.slice(2))})();
 // v8.26: WebKitGTK and WPE copy a graphics-memory 2D canvas into WebGL2 by reading it back first, every frame; a canvas kept in plain memory skips that
 var wkLinux=(function(){var u=navigator.userAgent;return /AppleWebKit/.test(u)&&!/Chrome|Chromium|CriOS|Android|iPhone|iPad|Macintosh/.test(u)&&/Linux|X11|BSD|WPE/.test(u)})();
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.44: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.45: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
 var mini=document.getElementById('mini'),mctx=mini.getContext('2d'),gauge=document.getElementById('gauge'),gctx=gauge.getContext('2d');
 var W=360,VW=360,H=640,SC=3,dpr=1,RW=97,LAPS=2,L=0,WX=null;
 function rw(i){return WX?RW+WX[i]:RW}
@@ -3695,12 +3695,17 @@ function rivK(){return demo?1:(1+Math.min(0.1,0.012*(lvl()-1)))*(DIF[opt.dif]||1
 // ---- rivals ----
 var PERS=[{name:'Blaze',v:1.04,c:0.55,mist:0.07,block:true,line:0.2},{name:'Mellow',v:1.0,c:0.8,mist:0,block:false,line:-0.55},{name:'Careful',v:0.93,c:1.25,mist:0,block:false,line:0.3}];
 var POOL=['sports','sedan','truck','kart','hatch'];
+// v8.45 Fair duels: each town's duel rival speed, set from campaign-robot runs with the car a player has won by then (Meadow hatch, Orchard sedan,
+// Beach trike, Candy bike, Glacier van, Big Top truck, Suburbs F1) at the level a player has by then. Was 1.0 + 0.012 x town, which made Big Top (truck) about 15 s out of reach.
+// Set so the rival finishes level with a driver's own pace (no slipstream: raced against a very slow rival), minus half the robot's off-road losses. Slipstream and the rocket
+// meter help whoever is behind, so a rival 3% slower is not 3% easier; that is why each loss eases the rival 3% of its town speed, down to 85%.
+var DUELV=[1.02,0.93,0.98,0.95,1.01,0.85,1.10];
 function reset(){FIN.t=0;GLD.on=0;GLD.due=0;GLD.got=0;FWK.t=0;hhApply();clashGuard();buildCond();condT=0;ug=0;ugT=0;ugSaid=0;nRk=0;car.lpA=-1;car.lpC=0;nLoop=0;
  var i,p0=-40;car.p=p0;car.idx=wrapI(Math.round(p0/DSs));car.x=T.x[car.idx];car.y=T.y[car.idx];car.th=T.tg[car.idx];car.dl=0;car.vx=0;car.vy=0;car.sv=0;car.uS=0;dBins=[0,0,0,0,0,0,0,0,0,0];leanL=0;leanR=0;RG=[];rgMet=0;rgPay=0;rgCons=0;if(!demo&&tour<0){RG=pickGoals();goalChip(RG.map(function(g){return g.t}).join('  \u00b7  '))}else goalChip('');car.lap=1;cup=!!(opt.cup&&save.cupOpen&&opt.trk===6);cupTot=0;cupHits=0;cupStage=0;cupNew=0;car.lat=0;car.inShort=-1;car.drift=0;car.wsp=0;car.burn=0;car.brk=0;car.pit=0;car.air=0;car.airD=1;car.airH=20;car.slipT=0;car.slipD=1;nAir=0;nPad=0;nSB=0;nOil=0;FEAT.forEach(function(f){f.cd=0});resetDyn();nSmash=0;smC=0;ramT=0;nClose=0;nChain=0;
  cam.x=car.x;cam.y=car.y;coins=0;crowd=0;meter=0;boostT=0;bumpT=0;coastT=0;car.upT=0;nHop=0;car.hop=0;car.hopD=0;nRcv=0;car.rcv=0;nFlk=0;TRC='';trcT=0;offT=0;offSp=[];offOn=0;driftTime=0;maxDrift=0;driftHold=0;nBumps=0;nPick=0;nShort=0;spunT=0;finished=false;finishT=0;order=[];chaseD=(demo||tour>=0||!save.races)?0:(opt.chs|0);chaseW=chaseD;minLook=9;nRA=0;nBow=0;nFool=0;nLift=0;nChev=0;liftZ=0;liftOn=0;coolT=0;nGrudge=0;grudgeHit={};nTurbo=0;turboT=0;nClean=0;nBst=0;hlpL=0;hlpT=0;lastDr=-9;lastTurn=-9;skid.length=0;ns=0;scuff.length=0;nsc=0;gripW=0;gripOn=0;gripT=0;nScuff=0;nRam=0;finPos=0;startUsed=chaseD>0?3:0;draftT=0;draftOn=0;nDraft=0;shakeT=0;windN=0;windMax=0;windT=0;car.wnd=0;car.wOn=0;if(rivals)rivals.forEach(function(r){r.wnd=0});if(GCC){GCC[0]=GCC[1]=GCC[2]=0;TS.ev=TS.s=0}if(RIB){RIB[0].length=0;RIB[1].length=0}if(PPK){PPK.a=-1;PPK.t=0;PPK.got=[];if(PPK.el)PPK.el.className=''}ribN=0;ribOn=0;spPk=0;srkN=0;spI=0;if(fp&&fp.t>0){fp.t=0;fpE=0;if(fp.el)fp.el.className='';fxLog('focus-pull','end','headline')}pops.length=0;rings.length=0;flies.length=0;combo=0;var fdEl=document.getElementById('feed');if(fdEl)fdEl.textContent='';nf=0;runTime=0;count=3.2;fanPts=0;bHits=0;dftB=0;fanGain=0;mxReset();curtW=0;
  pk.forEach(function(p){p.got=false});
  var mods=POOL.filter(function(m){return m!==opt.car}).slice(0,3);rivals=[];
- var tn=(!demo&&tour>=0)?tNode(tour):null,nRv=tn&&tn.duel?1:3;for(i=0;i<nRv;i++){var pp=-110-i*75,ix=wrapI(Math.round(pp/DSs)),d=(i%2?1:-1)*38,pr=PERS[i];if(tn&&tn.duel)pr={name:tn.who,v:Math.max(0.9,1.0+0.012*tn.tw-0.02*((tSave().loss[tn.tw])||0)),c:0.6,mist:0.03,block:tn.tw>1,line:0.1};rivals.push({kind:mods[i],pers:pr,p:pp,d:d,dT:d,v:0,idx:ix,x:0,y:0,th:T.tg[ix],spin:0,fin:false,finT:0,blk:0,wob:hash(i+3)*6,wsp:0,brk:0,tum:0,st:0,dv:0,air:0,padT:0,fcd:0})}
+ var tn=(!demo&&tour>=0)?tNode(tour):null,nRv=tn&&tn.duel?1:3;for(i=0;i<nRv;i++){var pp=-110-i*75,ix=wrapI(Math.round(pp/DSs)),d=(i%2?1:-1)*38,pr=PERS[i];if(tn&&tn.duel)pr={name:tn.who,v:(DUELV[tn.tw]||1)*Math.max(0.85,1-0.03*((tSave().loss[tn.tw])||0)),c:0.6,mist:0.03,block:tn.tw>1,duel:1,line:0.1};rivals.push({kind:mods[i],pers:pr,p:pp,d:d,dT:d,v:0,idx:ix,x:0,y:0,th:T.tg[ix],spin:0,fin:false,finT:0,blk:0,wob:hash(i+3)*6,wsp:0,brk:0,tum:0,st:0,dv:0,air:0,padT:0,fcd:0})}
  els.msg.textContent='';
 }
 function startRun(){setup();var t=performance.now();els.panel.style.display='none';showMsg('Loading...');setTimeout(function(){try{if(todBaked!==opt.tod+'_'+opt.view+'_'+thm()){SH=TOD[opt.tod].sh;bakeScenery();todBaked=opt.tod+'_'+opt.view+'_'+thm()}getCar(opt.car);for(var i=0;i<3;i++)getCar(POOL.filter(function(m){return m!==opt.car})[i])}catch(e){els.out.value='bake error '+e.message}bakeMs=performance.now()-t;reset();st='run';last=performance.now();els.msg.textContent=''},20)}
@@ -3799,7 +3804,8 @@ function moveRival(r,dt,go){
  if(r.bowT>0)lineD+=(r.bowS||1)*RW*0.5;var dT=lineD;
  // block / avoid
  var dpPl=car.p-r.p,pl=Math.abs(dpPl)<160;
- if(pr.block&&dpPl<-10&&dpPl>-170&&Math.abs(car.lat-r.d)<70){var bt0=clamp(car.lat,-RW*0.7,RW*0.7);if(!r.blk)r.bt=r.d;r.bt+=(bt0-r.bt)*Math.min(1,dt*5);r.blk=1;dT=r.bt}else r.blk=0;
+ if(r.bcd>0)r.bcd-=dt; // v8.45 Fair duels: a duel rival blocks for at most 2.5 s, then holds its own line for 4 s so a slower car can still pass
+  if(pr.block&&!(r.bcd>0)&&dpPl<-10&&dpPl>-170&&Math.abs(car.lat-r.d)<70){var bt0=clamp(car.lat,-RW*0.7,RW*0.7);if(!r.blk)r.bt=r.d;r.bt+=(bt0-r.bt)*Math.min(1,dt*5);r.blk=1;dT=r.bt;if(pr.duel){r.bkT=(r.bkT||0)+dt;if(r.bkT>2.5){r.bkT=0;r.bcd=4}}}else{r.blk=0;r.bkT=Math.max(0,(r.bkT||0)-dt)}
  var avq0=r.avq;r.avq=null;for(var o=0;o<rivals.length;o++){var q=rivals[o];if(q===r)continue;var dq=q.p-r.p;if(dq>(avq0===q?-12:0)&&dq<(avq0===q?86:80)&&Math.abs(q.d-r.d)<(avq0===q?50:34)){r.avq=q;dT=r.d>q.d?Math.max(dT,q.d+44):Math.min(dT,q.d-44);if(dq<45)vt=Math.min(vt,q.v*0.96)}}
  var avc0=r.avc;r.avc=0;if(car.p>r.p-(avc0?12:0)&&car.p-r.p<(avc0?76:70)&&Math.abs(car.lat-r.d)<(avc0?50:30)&&pr.name!=='Blaze'){r.avc=1;dT=r.d>car.lat?Math.max(dT,car.lat+46):Math.min(dT,car.lat-46)}
  if(LOOP){var dlp=LOOP.i-ni;if(dlp>0&&dlp<45)dT=LOOP.l0}
@@ -4190,7 +4196,7 @@ function report(){
  var a=Array.prototype.slice.call(frames,0,nf).sort(function(x,y){return x-y}),n=a.length,sum=0;for(var i=0;i<n;i++)sum+=a[i];
  var avg=n?sum/n:0,p95=n?a[Math.floor(n*0.95)]:0,worst=n?a[n-1]:0,fps=avg?1000/avg:0;
  var verdict=fps>=55?'smooth (about 60 FPS)':(fps>=40?'ok, some drops':'choppy');
- var t=['Thumb Circuit sample v8.44 results',
+ var t=['Thumb Circuit sample v8.45 results',
  'Car: '+opt.car+' (paint '+meCol(opt.car).join(' / ')+'), driver: '+pName()+', upgrades engine '+lv('eng')+' tires '+lv('tir')+' turbo '+lv('tur')+' body '+lv('bod')+', wallet '+wallet()+', level '+lvl()+' ('+(save.xp||0)+' XP, +'+xpGain+' this race, rivals x'+rivK().toFixed(2)+'), rivals: '+rivals.map(function(r){return r.pers.name+' ('+r.kind+')'}).join(', '),
  'Turns cost speed '+(opt.scr?'on':'off')+', Bouncy edges '+(opt.bnc?'on':'off')+', Rivals: '+(DIFN[opt.dif]||'Normal')+' (rewards x'+(DIFM[opt.dif]||1)+' for a top 3 finish, bonus coins this race '+difB+'), '+'Steering: '+(opt.steer===1?'1 slide thumb':'2 drag a target')+', thumb reach '+['short','medium','long'][opt.sens|0]+', road help '+(opt.assist?'on':'off (coins and fans x1.5)'),
  'Track: '+TRACKS[curTrk].n+', view: '+(opt.view?'tilted':'top-down')+', time of day: '+TOD[opt.tod].n,

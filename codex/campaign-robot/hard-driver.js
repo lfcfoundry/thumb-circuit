@@ -12,8 +12,9 @@ function drv(dt){if(count>0){kL=kR=0;return}
  if(typeof ug!=='undefined'&&ug>=1&&boostT<=0&&count<=0){ugTap=performance.now();useBoost();D.b++}
  var rdy=meter>=BMIN(),rv=null,bg=1e9;if(boostT>0.15||rdy)for(var q=0;q<rivals.length;q++){var r=rivals[q],g=r.p-car.p;if(g>-20&&g<900&&!(r.spin>0)&&g<bg){bg=g;rv=r}}
  /* boost when the meter allows; with a rival close ahead, save it until within ramming range */
- if(boostT<=0&&((!startUsed&&runTime<550)||(rdy&&(!rv||bg<260||meter>=0.98)))){useBoost();D.b++}
- if(rv&&(boostT>0.1||bg<500)){var rf=fw(rv.idx||0),ld=Math.min(0.35,bg/Math.max(sp,100));tx=rv.x+rf[0]*(rv.v||0)*ld;ty=rv.y+rf[1]*(rv.v||0)*ld;D.tr++;var dd=Math.hypot(rv.x-car.x,rv.y-car.y);if(dd<D.md)D.md=dd}else rv=null
+ if(boostT<=0&&((!startUsed&&runTime<550)||(rdy&&(D.nr||!rv||bg<260||meter>=0.98)))){useBoost();D.b++}
+ /* D.nr=1 (duel robot): race the line instead of ramming */
+ if(rv&&!D.nr&&(boostT>0.1||bg<500)){var rf=fw(rv.idx||0),ld=Math.min(0.35,bg/Math.max(sp,100));tx=rv.x+rf[0]*(rv.v||0)*ld;ty=rv.y+rf[1]*(rv.v||0)*ld;D.tr++;var dd=Math.hypot(rv.x-car.x,rv.y-car.y);if(dd<D.md)D.md=dd}else rv=null
  /* stay with the pack so collisions keep coming (worst case): ease off when far ahead of every rival */
  var nb=1e9;for(var q2=0;q2<rivals.length;q2++){var g2=car.p-rivals[q2].p;if(g2<nb)nb=g2}var ah=0;for(var q3=0;q3<rivals.length;q3++){var g3=rivals[q3].p-car.p;if(g3>30&&g3<900)ah=1}if(!ah&&nb>(D.pk||-60)&&boostT<=0){car.vx*=Math.exp(-dt*1.2);car.vy*=Math.exp(-dt*1.2);D.ez+=dt}
  var want=Math.atan2(tx-car.x,-(ty-car.y)),er=wrapA(want-car.th),s=Math.max(-1,Math.min(1,er*2.6));
