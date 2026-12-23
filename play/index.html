@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>Thumb Circuit sample page v8.39</title>
+<title>Thumb Circuit sample page v8.40</title>
 <style>
 html,body{margin:0;height:100%;background:#5a3d30;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:ui-rounded,"Trebuchet MS",Verdana,sans-serif;color:#4a3228}
 #wrap{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -273,7 +273,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 <div class="trow2"><button class="tb" id="bHow" type="button">How to play</button><button class="tb" id="bDrv" type="button">Drivers</button><button class="tb" id="bStk" type="button">Stickers</button><button class="tb" id="bSet" type="button">Settings</button></div>
 <div class="lvrow" id="lvRow"></div>
 <p class="best" id="best"></p>
-<p class="legal">Sample v8.39 &middot; Forged by LFC Foundry &middot; MIT License</p>
+<p class="legal">Sample v8.40 &middot; Forged by LFC Foundry &middot; MIT License</p>
 </div>
 </div>
 <div id="panel" style="display:none"><div class="card"><button id="cx" type="button" aria-label="Close">X</button>
@@ -2947,7 +2947,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ok=false;lost=true});cv.addEventListener('webglcontextrestored',function(){lost=false;restore()});
    ok=true}catch(e){info=String(e.message||e);ok=false}return ok}
  var lost=false,restore=function(){};
- function resize(lw,lh,rs){ // v8.39: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
+ function resize(lw,lh,rs){ // v8.40: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
   LW=lw;LH=lh;RS=rs;W=lw*rs;H=lh*rs;cv.width=W;cv.height=H;
   for(var k in fb){if(fb[k].f)gl.deleteFramebuffer(fb[k].f);if(fb[k].t)gl.deleteTexture(fb[k].t);if(fb[k].rb)gl.deleteRenderbuffer(fb[k].rb);if(fb[k].db)gl.deleteRenderbuffer(fb[k].db)}
   var mk=0.5*Math.min(2,Math.max(1,rs)),mw=Math.round(lw*mk),mh=Math.round(lh*mk);fb.m0=target(mw,mh);fb.m1=target(mw,mh);SC.ok=false;SC.pad=Math.round(Math.min(mw,mh)*0.25);SC.mw=mw;SC.mh=mh;SC.cw=mw+SC.pad*2;SC.ch=mh+SC.pad*2;SC.on=Math.max(SC.cw,SC.ch)<=(gl.getParameter(gl.MAX_TEXTURE_SIZE)||0);if(SC.on){fb.c0=targetRG(SC.cw,SC.ch);fb.c1=targetRG(SC.cw,SC.ch);SC.a=fb.c0;SC.b=fb.c1}fb.scene=target(W,H);var bw=Math.max(8,W>>2),bh=Math.max(8,H>>2);fb.b0=target(bw,bh);fb.b1=target(bw,bh);
@@ -3084,14 +3084,14 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
  var w=A.WH;w.hatch=[w.hatch[0]*1.08,[w.hatch[1][0]*0.82,w.hatch[1][1]*0.82]].concat(w.hatch.slice(2));w.sedan=[w.sedan[0]*0.94,[w.sedan[1][0]*1.2,w.sedan[1][1]*1.2]].concat(w.sedan.slice(2))})();
 // v8.26: WebKitGTK and WPE copy a graphics-memory 2D canvas into WebGL2 by reading it back first, every frame; a canvas kept in plain memory skips that
 var wkLinux=(function(){var u=navigator.userAgent;return /AppleWebKit/.test(u)&&!/Chrome|Chromium|CriOS|Android|iPhone|iPad|Macintosh/.test(u)&&/Linux|X11|BSD|WPE/.test(u)})();
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.39: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.40: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
 var mini=document.getElementById('mini'),mctx=mini.getContext('2d'),gauge=document.getElementById('gauge'),gctx=gauge.getContext('2d');
 var W=360,VW=360,H=640,SC=3,dpr=1,RW=97,LAPS=2,L=0,WX=null;
 function rw(i){return WX?RW+WX[i]:RW}
 function ow(i,off){return WX&&(off>=RW-10||off<=10-RW)?off+(off>0?WX[i]:-WX[i]):off}
 function wxInit(TR){WX=null;if(!TR.wx||!WXK.on)return;WX=new Float32Array(N);var sc=N/(TR.wn||N);TR.wx.forEach(function(b){var a=Math.round(b[0]*sc),e=Math.round(b[1]*sc),B=WXK.blend,v=b[2]*WXK.k;for(var j=a-B;j<=e+B;j++){var f=j<a?(j-a+B)/B:(j>e?(e+B-j)/B:1);f=f*f*(3-2*f);var q=((j%N)+N)%N;WX[q]=Math.max(WX[q],v*f)}})}
 var WXK={on:1,k:1,blend:30};
-var opt={tif:0,pzs:1,sks:1,cli:1,fab:0,nfd:0,nsr:1,stp:0,alm:1,rmt:1,hun:1,wrp:1,gsp:1,pcn:1,rhl:1,pdm:1,stk:1,srb:1,rcs:1,abh:0,gpk:1,scb:1,trm:1,bch:1,bmp:0,fpo:1,fss:1,svr:1,grm:1,cfl:1,ppk:1,steer:2,assist:1,vib:1,car:'hatch',tod:0,view:1,gl:1,drv:'pip',trk:0,col:'',str:'',dif:1,bnc:1,scr:1,sens:1,cup:0,rs:0,hh:1,chs:0,trb:1,ltl:1,pb:1,ge:0,cyc:1,bcv:3,cbo:1,glw:1,pcg:1,gfh:1,sav:1,rov:1,sls:1,rail:1,fp:1,phd:1,srk:1,spi:1,fps:1,rib:1,hls:1,dial:1,gcc:1,dka:1,orw:0,one:0,plp:1,gho:1,sbk:1,amb:1,gld:1}
+var opt={tif:0,pzs:1,sks:1,cli:1,fab:0,nfd:0,nsr:1,stp:0,alm:1,rmt:1,hun:1,wrp:1,gsp:1,pcn:1,rhl:1,pdm:1,stk:1,srb:1,rcs:1,abh:0,gpk:1,scb:1,trm:1,bch:1,bmp:0,fpo:1,fss:1,svr:1,grm:1,cfl:1,ppk:1,steer:1,assist:1,vib:1,car:'hatch',tod:0,view:1,gl:1,drv:'pip',trk:0,col:'',str:'',dif:1,bnc:1,scr:1,sens:1,cup:0,rs:0,hh:1,chs:0,trb:1,ltl:1,pb:1,ge:0,cyc:1,bcv:3,cbo:1,glw:1,pcg:1,gfh:1,sav:1,rov:1,sls:1,rail:1,fp:1,phd:1,srk:1,spi:1,fps:1,rib:1,hls:1,dial:1,gcc:1,dka:1,orw:0,one:0,plp:1,gho:1,sbk:1,amb:1,gld:1}
 var DIF=[0.93,1.01,1.08],DIFN=['Easy','Normal','Hard'],DIFM=[1,1.25,1.5],difB=0;;var ctx2=ctx,glc=document.getElementById('glc'),fxc=document.getElementById('fxc'),fxx=fxc.getContext('2d'),pxc=document.getElementById('pxc'),pxx=pxc?pxc.getContext('2d'):null,PXS=2,glReady=false,RS=2,rsCap=3,wasG=null,gov={on:1,n:0,sum:0,note:'none'};
 function glOn(){return opt.gl===1&&glReady&&GLR.ok()}
 var NF=72,KV=0,SHA=0.34,STAT={hatch:{v:1,a:1.3,g:1,s:1},sedan:{v:1,a:1.2,g:1.1,s:0.95},sports:{v:1.06,a:1.5,g:0.92,s:1},truck:{v:0.96,a:1.05,g:1.15,s:0.88},kart:{v:0.95,a:1.6,g:1.25,s:1.1},monster:{v:0.98,a:1.1,g:1.12,s:0.92},bike:{v:1.04,a:1.7,g:0.95,s:1.22},trike:{v:1.02,a:1.45,g:1.04,s:1.12},van:{v:1.1,a:1.75,g:0.84,s:1.15},robo:{v:0.9,a:0.9,g:0.82,s:0.8},f1:{v:1.12,a:1.7,g:1.3,s:1.06}};
@@ -3156,12 +3156,11 @@ function latOf(x,y,i){return (x-T.x[i])*T.nx[i]+(y-T.y[i])*T.ny[i]}
 function shortDist(x,y){for(var s=0;s<SHORT.length;s++){var a=SHORT[s][0],b=SHORT[s][1],ax=T.x[a],ay=T.y[a],bx=T.x[b],by=T.y[b],dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1),px=ax+dx*t-x,py=ay+dy*t-y;if(px*px+py*py<46*46&&t>0.1&&t<0.9)return s}return -1}
 
 // v8.39 Golden 3D: golden visitors (apple, pineapple, banana balloon; purple Mapple when rare) are lit 3D models like the coins, not a flat outlined sticker.
-function gldParts(k,rare){var R=ART2.ramp,P=ART2.P,se=ART2.se,SBk=ART2.SB,body=R(rare?'#b06ae0':'#f5b82a'),hi=R(rare?'#d8a8ff':'#ffdf6a'),lf=R('#4fb86a'),br=R('#8a5a3a');
- if(k==='pine')return [P(se([4.1,4.1,5.6],[0,0,7.6],0.92),body,12,14),P(se([3.2,3.2,0.9],[0,0,12.6],0.9),hi,8,10),
-  P(SBk.capsule([0,0,12.8],[0,0,18.4],1.1),lf,6,6),P(SBk.capsule([0,0,12.8],[2.6,0,17],0.9),lf,5,6),P(SBk.capsule([0,0,12.8],[-2.6,0,17],0.9),lf,5,6),P(SBk.capsule([0,0,12.8],[0,2.6,16.6],0.9),lf,5,6),P(SBk.capsule([0,0,12.8],[0,-2.6,16.6],0.9),lf,5,6)];
- if(k==='balloon')return [P(SBk.rod([0,0,1.5],[0,0,10.5],0.25,0.25),R('#fff3dc'),3,6),P(se([4.6,4.6,5.4],[0,0,15.6],0.95),rare?body:R('#ff5a7a'),12,14),P(se([1,1,0.8],[0,0,10.2],0.8),rare?body:R('#e0405e'),5,6),
+function gldParts(k,rare){var R=ART2.ramp,P=ART2.P,se=ART2.se,SBk=ART2.SB,body=R(rare?'#a45ad8':'#f5b82a'),hi=R(rare?'#d8a8ff':'#ffe58a'),lf=R('#4fb86a'),lf2=R('#3fa856'),br=R('#7a5034');
+ if(k==='pine'){var o=[P(se([4,4,5.2],[0,0,6.2],0.85),body,10,12),P(se([1.4,1.2,1.6],[-1.6,-3.2,7.6],0.8),hi,5,5)];for(var i=0;i<6;i++){var a=i/6*6.283;o.push(P(SBk.rod([0,0,10.2],[Math.cos(a)*4.2,Math.sin(a)*4.2,15.4],1.4,0.1),i%2?lf2:lf,4,4))}return o}
+ if(k==='balloon')return [P(SBk.rod([0,0,1.5],[0,0,10.5],0.25,0.25),R('#fff3dc'),3,6),P(se([4.6,4.6,5.4],[0,0,15.6],0.85),rare?body:R('#ff5a7a'),12,14),P(se([1.5,1.2,1.8],[-1.8,-3.6,17.4],0.8),R(rare?'#d8a8ff':'#ffb0c0'),5,5),
   P(SBk.capsule([-2.6,-4.3,13.4],[0.2,-4.9,15.6],1.15),rare?hi:R('#ffe14a'),6,6),P(SBk.capsule([0.2,-4.9,15.6],[2.8,-4.3,18],1.15),rare?hi:R('#ffe14a'),6,6)];
- return [P(se([5.1,5.1,4.6],[0,0,7.8],0.96),body,14,14),P(se([3.4,3.4,1.2],[0,0,11.6],0.9),hi,8,10),P(SBk.rod([0,0,11.8],[0.7,0,15],0.45,0.35),br,4,6),P(se([2.6,1.1,0.45],[2.4,0,14.4],0.9),lf,6,6)]}
+ return [P(se([5.2,4.9,4.7],[0,0,6.7],0.72),body,14,16),P(se([1.8,1.6,1.3],[-1.8,-2.9,8.6],0.8),hi,6,6),P(SBk.rod([0,0,10.8],[0.6,0.15,13.1],0.47,0.32),br,5,6),P(se([1.95,0.86,0.32],[1.95,0.15,12.8],0.75),lf,6,6)]}
 function bonusParts(k){var R=ART2.ramp,P=ART2.P,se=ART2.se,SBk=ART2.SB,q,o=[];
  if(k===0){var g=R('#f5b82a'),g2=R('#ffdf6a');return [P(function(u,v){var a=u*6.2832,b=v*6.2832,rr2=4.9+1.3*Math.cos(b);return [rr2*Math.cos(a),1.7*Math.sin(b),8+rr2*Math.sin(a)]},g,18,8),P(se([4.9,1.15,4.9],[0,0,8],0.95),g2,10,14),P(se([1.5,1.5,2.4],[0,0,8],0.8),R('#e09a1a'),6,8)]}
  if(k===1){var pk=R('#ff6fa8'),wh=R('#fff3dc');return [P(se([3.1,2.3,1.3],[0,0,1.7],0.6),wh,6,10),P(se([3.7,2.7,3.3],[0,0,6],0.6),pk,10,12),P(SBk.capsule([-1.2,0,8.2],[-2.6,0,14.6],1.8),pk,8,10),P(se([0.5,2.8,0.5],[1,0,7.2],0.7),R('#d84a86'),5,8),P(se([0.5,2.8,0.5],[1,0,5.2],0.7),R('#d84a86'),5,8)]}
@@ -3979,7 +3978,7 @@ function draw(){OPn=0;
   if(o.k>=4){if(o.k===4)ctx.drawImage(SPR.prop.tire,Math.round(o.x-17),Math.round(o.y-17));else if(o.k===6)ctx.drawImage(SPR.prop.cone,Math.round(o.x-10),Math.round(o.y-10));else if(o.k===5){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.drawImage(SPR.prop.hay,-20,-14);ctx.restore()}else{ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.scale(o.flip,1);ctx.drawImage(SPR.prop.sign,-22,-17);ctx.restore()}continue}
   var im=o.k===0||o.k===3?SPR.tree[o.k===3?3:o.v%3]:(o.k===1?SPR.bush[o.f]:(o.k===2?(o.sp?subSpr(o.sp):(o.f?SPR.barn:SPR.house)):null));if(!im)continue;var sw=(o.k===0||o.k===3)?Math.sin(tAll*1.4+o.x*0.011+o.y*0.013)*1.3:0;if(o.sp&&o.hs){ctx.drawImage(im,Math.round(o.x-im.ax*o.hs),Math.round(o.y-im.ay*o.hs),Math.round(im.width*o.hs),Math.round(im.height*o.hs));continue}if(im.ax!==undefined)ctx.drawImage(im,Math.round(o.x-im.ax+sw),Math.round(o.y-im.ay));else ctx.drawImage(im,Math.round(o.x-im.width/2+sw),Math.round(o.y-im.height/2))}
  drawDyn(vx0,vy0,vx1,vy1,G,objs);
- if(G&&GLD.on&&GLD.k){var gu=GLD.out?Math.max(0,GLD.t-GLD.ttl):0;(OBQ=ob(),OBQ.m='gld_'+GLD.k+(GLD.rare?'r':''),OBQ.x=GLD.x,OBQ.y=GLD.y,OBQ.z=12+Math.sin(GLD.t*2.4)*2.5+gu*40,OBQ.s=1.9*(1-gu*0.35),OBQ.rot=GLD.t*1.8,OBQ.out=0.35,OBQ.ink=GLD.rare?INKS:INKC,objs.push(OBQ))}
+ if(G&&GLD.on&&GLD.k){var gu=GLD.out?Math.max(0,GLD.t-GLD.ttl):0;(OBQ=ob(),OBQ.m='gld_'+GLD.k+(GLD.rare?'r':''),OBQ.x=GLD.x,OBQ.y=GLD.y,OBQ.z=10+Math.sin(GLD.t*2.4)*2.5+gu*40,OBQ.s=2*(1-gu*0.35),OBQ.rot=GLD.t*1.8,OBQ.out=0.35,OBQ.ink=GLD.rare?INKS:INKC,objs.push(OBQ))}
  // pickups
  for(i=0;i<pk.length;i++){var p=pk[i];if(p.got||p.x<vx0-20||p.x>vx1+20||p.y<vy0-20||p.y>vy1+20)continue;var bob=Math.sin(tAll*5+i)*1.5;
   if(G){(OBQ=ob(),OBQ.m=(p.kind===0||p.kind===3)?'coin':(p.kind===1?'star':'bolt'),OBQ.x=p.x,OBQ.y=p.y,OBQ.z=2+bob+(p.kind===3?2:0)+(p.hz||0),OBQ.s=p.kind===3?3.1:(p.kind===0?1.7:2.1),OBQ.rot=tAll*(p.kind===0?4:(p.kind===3?2.6:1.6))+i,OBQ.out=p.kind===3?0.3:0.4,OBQ.ink=(p.kind===0||p.kind===3)?INKC:(p.kind===1?INKS:INKB),objs.push(OBQ));continue}
@@ -4188,7 +4187,7 @@ function report(){
  var a=Array.prototype.slice.call(frames,0,nf).sort(function(x,y){return x-y}),n=a.length,sum=0;for(var i=0;i<n;i++)sum+=a[i];
  var avg=n?sum/n:0,p95=n?a[Math.floor(n*0.95)]:0,worst=n?a[n-1]:0,fps=avg?1000/avg:0;
  var verdict=fps>=55?'smooth (about 60 FPS)':(fps>=40?'ok, some drops':'choppy');
- var t=['Thumb Circuit sample v8.39 results',
+ var t=['Thumb Circuit sample v8.40 results',
  'Car: '+opt.car+' (paint '+meCol(opt.car).join(' / ')+'), driver: '+pName()+', upgrades engine '+lv('eng')+' tires '+lv('tir')+' turbo '+lv('tur')+' body '+lv('bod')+', wallet '+wallet()+', level '+lvl()+' ('+(save.xp||0)+' XP, +'+xpGain+' this race, rivals x'+rivK().toFixed(2)+'), rivals: '+rivals.map(function(r){return r.pers.name+' ('+r.kind+')'}).join(', '),
  'Turns cost speed '+(opt.scr?'on':'off')+', Bouncy edges '+(opt.bnc?'on':'off')+', Rivals: '+(DIFN[opt.dif]||'Normal')+' (rewards x'+(DIFM[opt.dif]||1)+' for a top 3 finish, bonus coins this race '+difB+'), '+'Steering: '+(opt.steer===1?'1 slide thumb':'2 drag a target')+', thumb reach '+['short','medium','long'][opt.sens|0]+', road help '+(opt.assist?'on':'off (coins and fans x1.5)'),
  'Track: '+TRACKS[curTrk].n+', view: '+(opt.view?'tilted':'top-down')+', time of day: '+TOD[opt.tod].n,
