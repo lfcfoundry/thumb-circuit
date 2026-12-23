@@ -2,6 +2,11 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.40
+- Slide thumb is now the default steering for new players. With a fresh save, "drag a target" made every touch steer hard right on the owner's phone; that mode stays available in Settings and still needs fixing.
+- The golden apple is rebuilt from the Apple Press mascot's apple (the v8.31 landmark), and the golden pineapple from Pineapple Pete's pineapple, both in gold, smaller and lower. The v8.39 versions, made without a screenshot, looked wrong.
+- Speed tester v8.40: compare results now include game work per frame (update plus draw time, and graphics card time where the browser allows), so a heavier build shows even when both hold 60 FPS. The results text describes the highlight clip correctly.
+
 ## v8.39
 - Golden visitors (the golden apple, golden pineapple and banana balloon, plus the rare purple Mapple) are now lit 3D models that float, turn and glow like the coins and stars, instead of a flat outlined sticker on top of the world. The canvas look keeps the drawn version, which matches its drawn pickups.
 - Add #gldnow to the game link to get a golden visitor right after the start, for a quick look.
