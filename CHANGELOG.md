@@ -2,6 +2,17 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.31
+- Living weather: snow on Glacier Party, blossoms drifting over Orchard Ring, sprinkles on Candy Ridge, sun glints at Banana Beach, falling leaves at Twin Pines, fireflies at night and slow cloud shadows on sunny days. It is only for looks, and Settings has an off switch.
+- Landmarks from the other LFC Foundry games: the Apple Press mascot, the Cider Mill and a roadside apple stand at Orchard Ring; a fruit stand with two jealous penguins and the Golden Pineapple on its podium at Glacier Party; Fancy the Banana's friends at Banana Beach; and the Candy Shop at Candy Ridge.
+- Golden visitors: once a race, a golden apple, a golden pineapple or a banana balloon floats over the road ahead. Drive through it for 8 coins. A rare purple Mapple pays 16. Settings has an off switch.
+- A short fireworks show after a win.
+- The news ticker has new headlines and rumors about the other games, and counts the golden visitors you have caught.
+
+## v8.30
+- About twice as fast in WebKitGTK with a graphics card (29 to 57 FPS on Orchard Ring): the track picture stays in graphics memory again. Other browsers are unchanged.
+- Speed tester 2.16: can compare any builds, pick the track, and send results back to the computer that served the page.
+
 ## v8.29
 - Faster 3D view in every browser, about 12 to 20%: the shadow map is drawn at half its old size. Shadow edges are a little softer.
 
