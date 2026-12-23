@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>Thumb Circuit sample page v8.34</title>
+<title>Thumb Circuit sample page v8.35</title>
 <style>
 html,body{margin:0;height:100%;background:#5a3d30;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:ui-rounded,"Trebuchet MS",Verdana,sans-serif;color:#4a3228}
 #wrap{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -273,7 +273,7 @@ body.dial #boost{display:none!important}body.dial #rk{top:250px!important}body.d
 <div class="trow2"><button class="tb" id="bHow" type="button">How to play</button><button class="tb" id="bDrv" type="button">Drivers</button><button class="tb" id="bStk" type="button">Stickers</button><button class="tb" id="bSet" type="button">Settings</button></div>
 <div class="lvrow" id="lvRow"></div>
 <p class="best" id="best"></p>
-<p class="legal">Sample v8.34 &middot; Forged by LFC Foundry &middot; MIT License</p>
+<p class="legal">Sample v8.35 &middot; Forged by LFC Foundry &middot; MIT License</p>
 </div>
 </div>
 <div id="panel" style="display:none"><div class="card"><button id="cx" type="button" aria-label="Close">X</button>
@@ -2947,7 +2947,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ok=false;lost=true});cv.addEventListener('webglcontextrestored',function(){lost=false;restore()});
    ok=true}catch(e){info=String(e.message||e);ok=false}return ok}
  var lost=false,restore=function(){};
- function resize(lw,lh,rs){ // v8.34: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
+ function resize(lw,lh,rs){ // v8.35: the shadow map is drawn at half the old size; it is blurred anyway, and every browser draws it about twice as fast
   LW=lw;LH=lh;RS=rs;W=lw*rs;H=lh*rs;cv.width=W;cv.height=H;
   for(var k in fb){if(fb[k].f)gl.deleteFramebuffer(fb[k].f);if(fb[k].t)gl.deleteTexture(fb[k].t);if(fb[k].rb)gl.deleteRenderbuffer(fb[k].rb);if(fb[k].db)gl.deleteRenderbuffer(fb[k].db)}
   var mk=0.5*Math.min(2,Math.max(1,rs)),mw=Math.round(lw*mk),mh=Math.round(lh*mk);fb.m0=target(mw,mh);fb.m1=target(mw,mh);SC.ok=false;SC.pad=Math.round(Math.min(mw,mh)*0.25);SC.mw=mw;SC.mh=mh;SC.cw=mw+SC.pad*2;SC.ch=mh+SC.pad*2;SC.on=Math.max(SC.cw,SC.ch)<=(gl.getParameter(gl.MAX_TEXTURE_SIZE)||0);if(SC.on){fb.c0=targetRG(SC.cw,SC.ch);fb.c1=targetRG(SC.cw,SC.ch);SC.a=fb.c0;SC.b=fb.c1}fb.scene=target(W,H);var bw=Math.max(8,W>>2),bh=Math.max(8,H>>2);fb.b0=target(bw,bh);fb.b1=target(bw,bh);
@@ -3084,7 +3084,7 @@ var VS_PT='in vec2 aP;in vec4 j0;in vec4 j1;in vec4 j2;uniform vec2 uCam;uniform
  var w=A.WH;w.hatch=[w.hatch[0]*1.08,[w.hatch[1][0]*0.82,w.hatch[1][1]*0.82]].concat(w.hatch.slice(2));w.sedan=[w.sedan[0]*0.94,[w.sedan[1][0]*1.2,w.sedan[1][1]*1.2]].concat(w.sedan.slice(2))})();
 // v8.26: WebKitGTK and WPE copy a graphics-memory 2D canvas into WebGL2 by reading it back first, every frame; a canvas kept in plain memory skips that
 var wkLinux=(function(){var u=navigator.userAgent;return /AppleWebKit/.test(u)&&!/Chrome|Chromium|CriOS|Android|iPhone|iPad|Macintosh/.test(u)&&/Linux|X11|BSD|WPE/.test(u)})();
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.34: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false}); // v8.35: no willReadFrequently on Linux WebKit; with a real graphics card and DMA-BUF it made the 3D view about half as fast (WebKitGTK 2.54.5: 29 FPS, 57 FPS without it)
 var mini=document.getElementById('mini'),mctx=mini.getContext('2d'),gauge=document.getElementById('gauge'),gctx=gauge.getContext('2d');
 var W=360,VW=360,H=640,SC=3,dpr=1,RW=97,LAPS=2,L=0,WX=null;
 function rw(i){return WX?RW+WX[i]:RW}
@@ -3383,7 +3383,7 @@ function ptI(add,x,y,rx,ry,rot,sh,k,al,col,w){if(al<=0)return;var A=add?PTA:PTN,
 function blI(k,x,y,r,al,add){ptI(add,x,y,r,r,0,0,PTK[k],al,null,0)}
 var PCF=['#e85446','#ffcf4a','#5aa0e6','#7fcf6a','#ff9ab5'].map(hx3),PCD=[hx3('#9a7a5a'),hx3('#6e5238'),hx3('#6ab04c'),hx3('#4f9040')],PCS=[hx3('#8fd8ff'),hx3('#ffb04a'),hx3('#ff6fb4')],PCW=hx3('#7cc8f0'),PCW2=hx3('#f4fcff'),PCT=hx3('#fffbe8'),PCV=hx3('#fff8d0');
 function lineI(add,x0,y0,x1,y1,w,al,col){var dx=x1-x0,dy=y1-y0,l=Math.sqrt(dx*dx+dy*dy);ptI(add,(x0+x1)/2,(y0+y1)/2,l/2+w/2,w/2,Math.atan2(dy,dx),3,0,al,col,0)}
-function buildPT(){var i,j;ptn=0;pta=0;ambBuild();
+function buildPT(){var i,j;ptn=0;pta=0;ambBuild();pkGlow();
  for(i=0;i<PN;i++){if(pL[i]<=0)continue;var a=Math.min(1,pL[i]*2.2),k=pK[i],x=pX[i],y=pY[i];
   if(k===0)blI('dust',x,y,6+(1-a)*11,0.62*a);
   else if(k===1)blI('white',x,y,5+(1-a)*13,0.7*a);
@@ -3448,6 +3448,19 @@ function cldDraw(c){if(!CLD.on||!opt.amb)return;if(!CLD.img){var k=document.crea
 
 
 
+
+// v8.35 Pickups and finish: glows and glints under pickups, a waving checkered flag on the final lap, confetti cannons at the finish.
+var FIN={t:0};
+function pkGlow(){if(st==='boot')return;var hw=VW/2+30,hh=H/2+30,i,p,c,ph,g;for(i=0;i<pk.length;i++){p=pk[i];if(p.got||Math.abs(p.x-cam.x)>hw||Math.abs(p.y-cam.y)>hh)continue;
+  c=p.kind===1?'pink':(p.kind===2?'blue':'gold');ph=Math.sin(tAll*3+i*1.7);blI(c,p.x,p.y+4,(p.kind===3?22:14)+ph*2.5,0.32+0.12*ph,1);
+  g=((tAll*0.7+i*0.37)%2.2);if(g<0.25){var a=Math.sin(g/0.25*3.1416),r=(p.kind===3?9:6)*a;ptI(1,p.x+5,p.y-(p.kind===3?26:16),r,r,tAll,4,0,a,PCV,0)}}}
+function finStep(dt){if(FIN.t>0){FIN.t-=dt;for(var fz=0;fz<2;fz++)if(Math.random()<dt*70){var s=Math.random()<0.5?-1:1,ox=T.x[0]+T.nx[0]*s*(RW+40),oy=T.y[0]+T.ny[0]*s*(RW+40),v=200+Math.random()*120,sp=(Math.random()-0.5)*0.5;
+  emit(ox,oy,-T.nx[0]*s*v+(-T.ny[0])*v*sp,-T.ny[0]*s*v+T.nx[0]*v*sp-60,0.9+Math.random()*0.5,5)}}}
+function flagDraw(c){if(st!=='run'||demo||!L)return;var fl=finished||car.lap>=LAPS;if(!fl)return;var s=1,px=T.x[0]+T.nx[0]*s*(RW+52)+T.ny[0]*14,py=T.y[0]+T.ny[0]*s*(RW+52)-T.nx[0]*14;if(Math.abs(px-cam.x)>VW/2+80||Math.abs(py-cam.y)>H/2+80)return;
+ c.save();c.fillStyle='rgba(30,20,10,.25)';c.beginPath();c.ellipse(px+4,py+3,6,2.5,0,0,7);c.fill();c.strokeStyle='#4a3228';c.lineWidth=2.4;c.beginPath();c.moveTo(px,py);c.lineTo(px,py-46);c.stroke();
+ var w=26,h=16,n=6,m=4,i,j,sp=finished?9:6;for(i=0;i<n;i++)for(j=0;j<m;j++){var u0=i/n,u1=(i+1)/n,wv=function(u){return Math.sin(tAll*sp-u*5)*5*u},x0=px+u0*w,x1=px+u1*w,y0=py-46+j*h/m+wv(u0),y1=py-46+j*h/m+wv(u1);
+  c.fillStyle=(i+j)%2?'#2a2024':'#fff8ee';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x1,y1+h/m+0.6);c.lineTo(x0,y0+h/m+0.6);c.closePath();c.fill()}
+ c.fillStyle='#ffd23a';c.beginPath();c.arc(px,py-47,2.6,0,7);c.fill();c.restore()}
 // v8.34 Race effects: boost burst and taillight trails, jump dust, ground-tinted drift puffs, tumble sparkles and dizzy stars.
 var RFX={bp:0};
 function rfxGround(){return TSF==='p'?1:(TSF==='c'?5:0)}
@@ -3664,7 +3677,7 @@ function rivK(){return demo?1:(1+Math.min(0.1,0.012*(lvl()-1)))*(DIF[opt.dif]||1
 // ---- rivals ----
 var PERS=[{name:'Blaze',v:1.04,c:0.55,mist:0.07,block:true,line:0.2},{name:'Mellow',v:1.0,c:0.8,mist:0,block:false,line:-0.55},{name:'Careful',v:0.93,c:1.25,mist:0,block:false,line:0.3}];
 var POOL=['sports','sedan','truck','kart','hatch'];
-function reset(){GLD.on=0;GLD.due=0;GLD.got=0;FWK.t=0;hhApply();clashGuard();buildCond();condT=0;ug=0;ugT=0;ugSaid=0;nRk=0;car.lpA=-1;car.lpC=0;nLoop=0;
+function reset(){FIN.t=0;GLD.on=0;GLD.due=0;GLD.got=0;FWK.t=0;hhApply();clashGuard();buildCond();condT=0;ug=0;ugT=0;ugSaid=0;nRk=0;car.lpA=-1;car.lpC=0;nLoop=0;
  var i,p0=-40;car.p=p0;car.idx=wrapI(Math.round(p0/DSs));car.x=T.x[car.idx];car.y=T.y[car.idx];car.th=T.tg[car.idx];car.dl=0;car.vx=0;car.vy=0;car.sv=0;car.uS=0;dBins=[0,0,0,0,0,0,0,0,0,0];leanL=0;leanR=0;RG=[];rgMet=0;rgPay=0;rgCons=0;if(!demo&&tour<0){RG=pickGoals();goalChip(RG.map(function(g){return g.t}).join('  \u00b7  '))}else goalChip('');car.lap=1;cup=!!(opt.cup&&save.cupOpen&&opt.trk===6);cupTot=0;cupHits=0;cupStage=0;cupNew=0;car.lat=0;car.inShort=-1;car.drift=0;car.wsp=0;car.burn=0;car.brk=0;car.pit=0;car.air=0;car.airD=1;car.airH=20;car.slipT=0;car.slipD=1;nAir=0;nPad=0;nSB=0;nOil=0;FEAT.forEach(function(f){f.cd=0});resetDyn();nSmash=0;smC=0;ramT=0;nClose=0;nChain=0;
  cam.x=car.x;cam.y=car.y;coins=0;crowd=0;meter=0;boostT=0;bumpT=0;coastT=0;car.upT=0;nHop=0;car.hop=0;car.hopD=0;nRcv=0;car.rcv=0;nFlk=0;TRC='';trcT=0;offT=0;offSp=[];offOn=0;driftTime=0;maxDrift=0;driftHold=0;nBumps=0;nPick=0;nShort=0;spunT=0;finished=false;finishT=0;order=[];chaseD=(demo||tour>=0||!save.races)?0:(opt.chs|0);chaseW=chaseD;minLook=9;nRA=0;nBow=0;nFool=0;nLift=0;nChev=0;liftZ=0;liftOn=0;coolT=0;nGrudge=0;grudgeHit={};nTurbo=0;turboT=0;nClean=0;nBst=0;hlpL=0;hlpT=0;lastDr=-9;lastTurn=-9;skid.length=0;ns=0;scuff.length=0;nsc=0;gripW=0;gripOn=0;gripT=0;nScuff=0;nRam=0;finPos=0;startUsed=chaseD>0?3:0;draftT=0;draftOn=0;nDraft=0;shakeT=0;windN=0;windMax=0;windT=0;car.wnd=0;car.wOn=0;if(rivals)rivals.forEach(function(r){r.wnd=0});if(GCC){GCC[0]=GCC[1]=GCC[2]=0;TS.ev=TS.s=0}if(RIB){RIB[0].length=0;RIB[1].length=0}if(PPK){PPK.a=-1;PPK.t=0;PPK.got=[];if(PPK.el)PPK.el.className=''}ribN=0;ribOn=0;spPk=0;srkN=0;spI=0;if(fp&&fp.t>0){fp.t=0;fpE=0;if(fp.el)fp.el.className='';fxLog('focus-pull','end','headline')}pops.length=0;rings.length=0;flies.length=0;combo=0;var fdEl=document.getElementById('feed');if(fdEl)fdEl.textContent='';nf=0;runTime=0;count=3.2;fanPts=0;bHits=0;dftB=0;fanGain=0;mxReset();curtW=0;
  pk.forEach(function(p){p.got=false});
@@ -3729,7 +3742,7 @@ function update(dt){
  if(boostT>0&&go&&!demo&&car.air<=0){var fS=Math.sin(car.th),fC=Math.cos(car.th),fq;if(Math.random()<dt*42){var sa=Math.random()*6.283,sr=40+Math.random()*170;emit(car.x+Math.cos(sa)*sr+car.vx*0.4,car.y+Math.sin(sa)*sr+car.vy*0.4,-car.vx*1.2,-car.vy*1.2,0.3,13)}if(ugT>0&&Math.random()<dt*40)emit(car.x-fS*14,car.y+fC*14,-fS*40+(Math.random()-0.5)*90,fC*40+(Math.random()-0.5)*90,0.45,11)}
  if(grass&&sp>W*0.2&&Math.random()<dt*70)emit(car.x+(Math.random()-0.5)*14,car.y+(Math.random()-0.5)*14,(Math.random()-0.5)*40-car.vx*0.15,(Math.random()-0.5)*40-car.vy*0.15,0.5+Math.random()*0.4,Math.random()<0.5?0:4);
  if(boostT>0&&Math.random()<dt*80)emit(car.x-sT*14,car.y+cT*14,(Math.random()-0.5)*30-car.vx*0.4,(Math.random()-0.5)*30-car.vy*0.4,0.35,3);
- if(st==='run'&&count>0&&Math.random()<dt*6){var gq=Math.random()<0.25?car:rivals[Math.floor(Math.random()*rivals.length)];if(gq){var gs=Math.sin(gq.th),gc=Math.cos(gq.th),gk=gq===car?opt.car:gq.kind,gl=((CSH[gk]||[0,12])[1])+3;emit(gq.x-gs*gl,gq.y+gc*gl,-gs*30+(Math.random()-0.5)*14,gc*30+(Math.random()-0.5)*14,0.6,1)}}stepP(dt);ambStep(dt);gldStep(dt);rfxStep(dt,go);fwStep(dt);featStep(dt,go);dynStep(dt,go);
+ if(st==='run'&&count>0&&Math.random()<dt*6){var gq=Math.random()<0.25?car:rivals[Math.floor(Math.random()*rivals.length)];if(gq){var gs=Math.sin(gq.th),gc=Math.cos(gq.th),gk=gq===car?opt.car:gq.kind,gl=((CSH[gk]||[0,12])[1])+3;emit(gq.x-gs*gl,gq.y+gc*gl,-gs*30+(Math.random()-0.5)*14,gc*30+(Math.random()-0.5)*14,0.6,1)}}stepP(dt);ambStep(dt);gldStep(dt);rfxStep(dt,go);finStep(dt);fwStep(dt);featStep(dt,go);dynStep(dt,go);
  // rivals
  for(i=0;i<rivals.length;i++){r=rivals[i];moveRival(r,dt,go)}
  var dft=0;for(i=0;i<rivals.length;i++){var gpd=rivals[i].p-car.p;if(gpd>26&&gpd<125&&Math.abs(rivals[i].d-car.lat)<24&&rivals[i].spin<=0)dft=1}
@@ -3746,7 +3759,7 @@ function update(dt){
  if(onRoad&&bumpT<=0)crowd=Math.min(1,crowd+(drvK==='pip'?0.01:0.008)*dt);
  var lapN=Math.floor(car.p/L)+1;
  if(lapN>car.lap&&!finished){if(lapN>car.lap)pcnLap();ghLap();sbBank();car.lap=lapN;if(lapN>LAPS){}else{ppGo();var b2=5+Math.floor(crowd*10);coins+=b2;if(lapN===LAPS){TRB.bh=rank()>1?1:0;turboOn()?(banner('TURBO LAP!',((chaseD>0||trbK.you&&TRB.bh)?'You 8% faster':'Everyone 8% faster')+', fans x1.5   +'+b2+' coins',1),nTurbo++):banner('FINAL LAP!','Lap '+(lapN-1)+' done   +'+b2+' coins',1);shakeT=0.3;flashT=0.4;flashK=0}else banner('LAP '+(lapN-1)+' DONE','+'+b2+' coins',0);for(var lq=0;lq<30;lq++)emit(car.x+(Math.random()-0.5)*200,car.y+(Math.random()-0.5)*200,(Math.random()-0.5)*80,(Math.random()-0.5)*80,0.8+Math.random()*0.6,5);vib(25);pk.forEach(function(p){p.got=false});resetDyn();plpLap()}}
- if(car.p>=LAPS*L&&!finished&&!demo){finished=true;phReq=opt.phd?1:0;if(opt.trk===6&&!save.cupOpen){save.cupOpen=1;cupNew=1;store()}finishT=runTime;var b=10+Math.floor(crowd*20);coins+=b;var pos=rank();finPos=pos;var gpf=1e9;rivals.forEach(function(q){gpf=Math.min(gpf,Math.abs(q.p-car.p))});banner(pos===1?'YOU WIN!':['','','2nd PLACE','3rd PLACE','4th PLACE'][pos],(gpf<70?'PHOTO FINISH!':'FINISH!')+'   +'+b+' coins',2);bchFin();for(var cf=0;cf<90;cf++)emit(car.x+(Math.random()-0.5)*260,car.y+(Math.random()-0.5)*300,(Math.random()-0.5)*60+car.vx*0.5,(Math.random()-0.5)*60+car.vy*0.5,1.2+Math.random()*1.2,5);vib([40,40,80]);setTimeout(finale,1900)}
+ if(car.p>=LAPS*L&&!finished&&!demo){finished=true;FIN.t=1.6;phReq=opt.phd?1:0;if(opt.trk===6&&!save.cupOpen){save.cupOpen=1;cupNew=1;store()}finishT=runTime;var b=10+Math.floor(crowd*20);coins+=b;var pos=rank();finPos=pos;var gpf=1e9;rivals.forEach(function(q){gpf=Math.min(gpf,Math.abs(q.p-car.p))});banner(pos===1?'YOU WIN!':['','','2nd PLACE','3rd PLACE','4th PLACE'][pos],(gpf<70?'PHOTO FINISH!':'FINISH!')+'   +'+b+' coins',2);bchFin();for(var cf=0;cf<90;cf++)emit(car.x+(Math.random()-0.5)*260,car.y+(Math.random()-0.5)*300,(Math.random()-0.5)*60+car.vx*0.5,(Math.random()-0.5)*60+car.vy*0.5,1.2+Math.random()*1.2,5);vib([40,40,80]);setTimeout(finale,1900)}
  // camera lookahead
  zoomStep(dt);
  var spf0=Math.hypot(car.vx,car.vy)/(W*0.9),ldk=opt.ltl&&st==='run'&&!demo?0.52+0.06*clamp((spf0-0.8)/0.2,0,1)*Math.abs(Math.sin(car.th)):0.52,lx=car.x+car.vx*ldk,ly=car.y+car.vy*ldk,k=1-Math.exp(-dt*7);chevStep(dt,spf0);cam.x+=(lx-cam.x)*k;cam.y+=(ly-cam.y)*k;if(shakeT>0)shakeT-=dt;
@@ -3956,7 +3969,7 @@ function draw(){OPn=0;
   ctx.fillStyle='rgba(60,50,20,.25)';ctx.beginPath();ctx.ellipse(p.x+2,p.y+7,6,2.5,0,0,7);ctx.fill();
   if(p.kind===3){var fr3=SPR.coin[Math.floor(tAll*6+i)%6];ctx.drawImage(fr3,Math.round(p.x-29),Math.round(p.y-(KV?48:36)+bob),58,72)}else if(p.kind===0){var fr=SPR.coin[Math.floor(tAll*8+i)%6];ctx.drawImage(fr,Math.round(p.x-16),Math.round(p.y-(KV?26:20)+bob))}else ctx.drawImage(p.kind===1?SPR.star:SPR.bolt,Math.round(p.x-16),Math.round(p.y-(KV?28:20)+bob))}
  if(st!=='boot'){ribDraw(ctx);ghDraw(ctx)}if(G&&st!=='boot')glowRing(ctx,car.x,car.y,car.th);cldDraw(ctx);if(G){ctx=fxx;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,VW,H);ctx.setTransform(1,0,0,1,Math.round(VW/2)-cX,Math.round(H/2)-cY)}
- slDraw(ctx,vx0,vy0,vx1,vy1,G);gldDraw(ctx);blimpDraw(ctx);dizzyDraw(ctx);
+ slDraw(ctx,vx0,vy0,vx1,vy1,G);gldDraw(ctx);blimpDraw(ctx);dizzyDraw(ctx);flagDraw(ctx);
  for(i=0;i<flashL.length;i++){var fq=flashL[i];ctx.fillStyle='rgba(255,255,240,.35)';ctx.beginPath();ctx.arc(fq.x,fq.y,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fq.x,fq.y,3,0,7);ctx.fill();ctx.fillRect(fq.x-9,fq.y-0.6,18,1.2);ctx.fillRect(fq.x-0.6,fq.y-9,1.2,18)}flashL.length=0;
  if(G&&GLPT){if(pxc&&!pxHid){pxx.setTransform(1,0,0,1,0,0);pxx.clearRect(0,0,pxc.width,pxc.height);pxHid=1}}else if(G&&pxx){pxHid=0;drawP2(cX,cY)}else{ambDrawC();drawP();drawRings()}drawFx();
  // cars sorted by y
@@ -4158,7 +4171,7 @@ function report(){
  var a=Array.prototype.slice.call(frames,0,nf).sort(function(x,y){return x-y}),n=a.length,sum=0;for(var i=0;i<n;i++)sum+=a[i];
  var avg=n?sum/n:0,p95=n?a[Math.floor(n*0.95)]:0,worst=n?a[n-1]:0,fps=avg?1000/avg:0;
  var verdict=fps>=55?'smooth (about 60 FPS)':(fps>=40?'ok, some drops':'choppy');
- var t=['Thumb Circuit sample v8.34 results',
+ var t=['Thumb Circuit sample v8.35 results',
  'Car: '+opt.car+' (paint '+meCol(opt.car).join(' / ')+'), driver: '+pName()+', upgrades engine '+lv('eng')+' tires '+lv('tir')+' turbo '+lv('tur')+' body '+lv('bod')+', wallet '+wallet()+', level '+lvl()+' ('+(save.xp||0)+' XP, +'+xpGain+' this race, rivals x'+rivK().toFixed(2)+'), rivals: '+rivals.map(function(r){return r.pers.name+' ('+r.kind+')'}).join(', '),
  'Turns cost speed '+(opt.scr?'on':'off')+', Bouncy edges '+(opt.bnc?'on':'off')+', Rivals: '+(DIFN[opt.dif]||'Normal')+' (rewards x'+(DIFM[opt.dif]||1)+' for a top 3 finish, bonus coins this race '+difB+'), '+'Steering: '+(opt.steer===1?'1 slide thumb':'2 drag a target')+', thumb reach '+['short','medium','long'][opt.sens|0]+', road help '+(opt.assist?'on':'off (coins and fans x1.5)'),
  'Track: '+TRACKS[curTrk].n+', view: '+(opt.view?'tilted':'top-down')+', time of day: '+TOD[opt.tod].n,

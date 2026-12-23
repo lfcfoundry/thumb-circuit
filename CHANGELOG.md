@@ -2,6 +2,11 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.35
+- Coins, stars and bolts glow softly on the road, and a sparkle glints off them now and then, so they are easier to spot.
+- On the final lap, a checkered flag waves beside the finish line, faster once you finish.
+- Crossing the finish fires confetti cannons from both sides of the line.
+
 ## v8.34
 - Boosting now starts with a burst of rings and sparks, and two glowing trails stream from your taillights while it lasts.
 - Ramps kick up dust on takeoff, and every landing throws a ring of dust: snow on Glacier Party, sprinkles on Candy Ridge.
