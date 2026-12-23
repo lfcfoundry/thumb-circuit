@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.46
+- Calmer rival bumps: a touch now throws a few white and orange sparks instead of gold ones that looked like coins spilling out of your car. The screen shakes (less) only on a hard hit, and your crowd and boost meters drop 10% only when you drove into the rival; when a rival hits you, you lose nothing (was 25% each, every touch).
+- Speed tester v8.46.
+
 ## v8.45
 - The golden apple is rebuilt: one round, richer gold body with a dark stem and leaf, instead of the pale block v8.44 showed on a phone; it also appears farther ahead, so you can see it coming.
 - Fair duels on the Road to the Big Top: each town's duel rival now has its own speed, matched to the car you have won by then (the bike and the truck are slower cars, so Candy's and Big Top's rivals are slower too). Big Top was about 15 s out of reach in the truck; now it is a close race. Each loss eases the rival 3%, down to 85% of its town speed.
