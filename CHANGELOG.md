@@ -2,6 +2,12 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.34
+- Boosting now starts with a burst of rings and sparks, and two glowing trails stream from your taillights while it lasts.
+- Ramps kick up dust on takeoff, and every landing throws a ring of dust: snow on Glacier Party, sprinkles on Candy Ridge.
+- Drifting on a themed track throws up its ground too: sand at Banana Beach, ice glitter at Glacier Party, sprinkles at Candy Ridge.
+- A rival you flip leaves a trail of sparkles, and a rival that spins out sees stars for a moment.
+
 ## v8.33
 - Every car has twin exhaust pipes, and each named rival brings something of their own: Blaze a racing wing, Mellow a crate of apples, Careful an amber safety beacon, Prince Chimp a gold crown and a purple pennant, Pineapple Pete a pineapple riding along, and Mayor Maple a maple-leaf flag. The extras follow the car through jumps and flips.
 - On the starting grid, the cars idle with a little shake and puff exhaust until the lights go green.
