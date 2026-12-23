@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.44
+- The golden apple no longer passes for a coin: it is about half again bigger, floats higher, sways gently instead of spinning, has an orange outline instead of the coin's, and a big green leaf and thicker stem so its shape from above says apple.
+- Speed tester v8.44.
+
 ## v8.43
 - Fewer fireflies at night: 12 instead of 44, and each one blinks, lit about a third of the time, so three or four glow at once instead of a screen full.
 - Speed tester v8.43.
