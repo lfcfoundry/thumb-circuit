@@ -121,7 +121,7 @@ window.__tc.bmp=function(){return {bumps:BMP.n,paybacks:BMP.pb,bumpsDropped:BMP.
 
 // ---- v7.37 Fancy's Pace Notes (M21; on by default from v7.43, switch in Settings): about 2 s before each corner a small chip under the speedometer
 // shows the call as a picture: an arrow bent left or right by how sharp the corner is (gentle, medium, sharp, hairpin) and a dot if it tightens.
-// First lap on a track with no notes yet: "pencil" (dashed grey); after one lap the notes are in "ink". Never over the road or the Boost button.
+// First lap on a track with no notes yet: "pencil" (dashed gray); after one lap the notes are in "ink". Never over the road or the Boost button.
 var PCN={el:null,on:0,cls:'',acc:0,sev:-1,dir:0,tt:0,n:0,calls:[],pen:1,cur:null};
 function pcnReset(){PCN.on=0;PCN.cls='';PCN.acc=0;PCN.n=0;PCN.calls=[];PCN.cur=null;PCN.pen=!(save.pcn&&save.pcn[opt.trk]);if(PCN.el)PCN.el.className=''}
 function pcnLap(){if(!opt.pcn||demo)return;save.pcn=save.pcn||{};if(!save.pcn[opt.trk]){save.pcn[opt.trk]=1;store()}PCN.pen=0}
