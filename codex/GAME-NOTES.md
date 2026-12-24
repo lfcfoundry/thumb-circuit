@@ -1,6 +1,7 @@
 # Thumb Circuit game builds: how Codex can help
 Written 2026.11.29 by the game-build thread, paths and state corrected 5:15 PM Detroit (Mon Nov 30). The main file is CODEX-2026.11.29.md at the repo root; read it first.
 Written by the Thumb Circuit game-build thread (Claude). Weekly Claude compute is nearly used up; work stops until Thursday 2026.12.3. Everything below is self-contained.
+Update 2026.12.24: the game is now edited in `src/` and built with `python3 build.py` (see `src/README.md`). Do not patch `play/index.html` directly.
 
 ## What the product is
 Thumb Circuit is the owner's original one-thumb portrait racing game, cozy toy look, no sounds. It ships as ONE self-contained HTML file per version (about 700 KB), published by the repo thread at https://lfcfoundry.github.io/thumb-circuit/play/ (repo lfcfoundry/thumb-circuit; only the repo thread pushes). Story campaign with 7 towns and 28 nodes, Trophy Shelf, rival files, Daily Dash, medals, ghost car, party laps, stunt bank. Live now: v8.22 "Best duel time" (built on v8.21 "smoother start").

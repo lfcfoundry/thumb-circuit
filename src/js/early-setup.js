@@ -1,0 +1,1 @@
+(function(){try{var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios||(/AppleWebKit/.test(u)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(u)))document.documentElement.classList.add('nobd');if(/Firefox\//.test(u))document.documentElement.classList.add('fxv')}catch(e){}})()
