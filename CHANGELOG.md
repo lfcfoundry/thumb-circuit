@@ -2,6 +2,12 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.48
+- Leaving the game in the middle of a race (a call, a message) now brings you back to the pause card.
+- If your device will not let the game save, it now says so.
+- A damaged saved game no longer leaves the game stuck before the title.
+- Speed tester v8.48.
+
 ## v8.47
 - With the game open twice (two tabs, or a tab and the home screen icon), changing a setting in the older copy no longer erases coins, levels or vehicles won in the other one.
 - Speed tester v8.47.
