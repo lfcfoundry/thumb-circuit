@@ -31,7 +31,7 @@ Thumb Circuit is an original top-down racing game for all ages: one-thumb portra
 - The live version is not in `games/`; it is `play/index.html`.
 
 ## How to run and check
-- There is no build step. Serve the repo root with `python3 -m http.server 8811` and open `/play/` or `/speed-test/`.
+- Edit the game in `src/`, then run `python3 build.py` to write `play/index.html` (never edit that file by hand). Serve the repo root with `python3 -m http.server 8811` and open `/play/` or `/speed-test/`.
 - Test only in the three test browsers: **Firefox 158, ungoogled Chromium 156 and WebKitGTK 2.52.6**, from the `browsers` branch of `lfcfoundry/knowledge-base` (run its `install.sh`).
   - Chromium runs through Playwright with `executablePath`.
   - Firefox runs through puppeteer-core over WebDriver BiDi.

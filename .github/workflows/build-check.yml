@@ -1,0 +1,15 @@
+name: Build check
+
+on:
+  pull_request:
+    paths: [src/**, play/index.html, build.py]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py --check
