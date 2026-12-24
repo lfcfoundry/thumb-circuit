@@ -20,7 +20,7 @@ var ART2=(function(){
  var STEEL=ramp3('#5a6068','#b4bac2','#f2f6fa',{specular:0.8});
  var WH={hatch:[8.2,[-8,8],3.6,2.3],sedan:[8.4,[-10.5,10.5],3.6,2.3],sports:[8.8,[-10,10.5],3.5,2.7],truck:[9,[-10,10.5],4.4,2.8],kart:[8,[-7.5,8],3.9,2.9],monster:[10.5,[-10.5,10.5],6.6,4.2],bike:[0,[-10,10],4.7,1.7,[0,0,0,0]],trike:[8.6,[-9,10.5],3.9,2.6,[-8.6,8.6,0,0]],van:[8.8,[-10.5,10.5],3.8,2.5],robo:[9.2,[-11.5,11.5],4.6,3],f1:[8.6,[-12,12.5],4.2,3.2]};
  function wfn(r,w,e){return function(u,v){var ph=(u-0.5)*Math.PI,th=v*Math.PI*2,cp=sg(Math.cos(ph),e);return [w*sg(Math.sin(ph),e),r*cp*Math.cos(th),r*cp*Math.sin(th)]}}
- // one free wheel centred on its axle (x), for live spinning and steering in WebGL
+ // one free wheel centered on its axle (x), for live spinning and steering in WebGL
  function wheel(kind){var q=WH[kind],r=q[2],w=q[3];return [P(wfn(r,w,0.6),TIRE,10,14),P(SB.sphere([w+0.5,r*0.56,r*0.56],[0,0,0]),HUB,8,12),P(se([w+0.95,r*0.86,r*0.2],[0,0,0],0.6),DARK,6,10)]}
  var models={
   hatch:function(col,st){var b=rampM(col),s=ramp(st);return [].concat(wheels(8.2,[-8,8],3.6),[
