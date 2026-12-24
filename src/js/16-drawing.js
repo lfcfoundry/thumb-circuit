@@ -340,6 +340,8 @@ wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
 window.addEventListener('keydown',function(e){if(st!=='run')return;var k=e.key;if(k==='ArrowLeft'){kL=1,kUsed=1}else if(k==='ArrowRight'){kR=1,kUsed=1}else if(k===' '||k==='Spacebar'){if(!e.repeat)useBoost()}else return;e.preventDefault()});
 window.addEventListener('keyup',function(e){var k=e.key;if(k==='ArrowLeft'){kL=0}else if(k==='ArrowRight'){kR=0}else if(k===' '||k==='Spacebar'){if(st==='run')e.preventDefault();return}else return;if(st==='run')e.preventDefault()});
 window.addEventListener('blur',function(){kL=kR=0});
+// Leaving the app mid-race (a call, a message) pauses it, so you come back to the pause card instead of a moving car.
+document.addEventListener('visibilitychange',function(){if(document.hidden&&st==='run'){touch.id=-1;kL=kR=0;report();st='pause';wk.want(false);openCard('pause')}});
 document.getElementById('menuBtn').addEventListener('click',function(){if(st==='run'){report();st='pause';wk.want(false);openCard('pause')}});
 document.getElementById('copy').addEventListener('click',function(){flash(this,'Copied');copyText(st==='done'?report():(els.out.value||report()))});
 function flash(b,t){var o=b.getAttribute('data-t')||b.textContent;b.setAttribute('data-t',o);b.textContent=t;clearTimeout(b._f);b._f=setTimeout(function(){b.textContent=o},1600)}
