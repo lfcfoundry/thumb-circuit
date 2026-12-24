@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.47
+- With the game open twice (two tabs, or a tab and the home screen icon), changing a setting in the older copy no longer erases coins, levels or vehicles won in the other one.
+- Speed tester v8.47.
+
 ## v8.46
 - Calmer rival bumps: a touch now throws a few white and orange sparks instead of gold ones that looked like coins spilling out of your car. The screen shakes (less) only on a hard hit, and your crowd and boost meters drop 10% only when you drove into the rival; when a rival hits you, you lose nothing (was 25% each, every touch).
 - Speed tester v8.46.
