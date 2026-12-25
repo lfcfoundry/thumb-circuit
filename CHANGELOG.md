@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.49
+- Changes are now kept when the storage our apps share in the browser is full.
+- Speed tester v8.49.
+
 ## v8.48
 - Leaving the game in the middle of a race (a call, a message) now brings you back to the pause card.
 - If your device will not let the game save, it now says so.
