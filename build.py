@@ -17,6 +17,7 @@ PARTS = [
     "html/between-style-and-script.html",
     "js/early-setup.js",
     "html/body.html",
+    "js/00-save-kit.js",
     "js/01-sprite-baker.js",
     "js/02-wake-keeper.js",
     "js/03-back-close.js",

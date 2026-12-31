@@ -2,6 +2,10 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.51
+- Your newest progress now survives a crash, even if the browser is slow or unable to open its second copy of your save.
+- A setting changed in a second open copy is no longer forgotten.
+
 ## v8.50
 
 - A much shorter freeze if the game has to switch to its simpler drawing during a race.
