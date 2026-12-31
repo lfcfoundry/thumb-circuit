@@ -2,6 +2,11 @@
 
 Short, plain lines. Each version is one playable sample page in `play/`.
 
+## v8.50
+
+- A much shorter freeze if the game has to switch to its simpler drawing during a race.
+- Speed tester v8.50.
+
 ## v8.49
 - Changes are now kept when the storage our apps share in the browser is full.
 - Speed tester v8.49.
